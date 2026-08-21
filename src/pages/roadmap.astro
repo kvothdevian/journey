@@ -1,26 +1,24 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import roadmap from "../data/roadmap.json";
+
+const routeColors = ["var(--l0)", "var(--l1)", "var(--l2)", "var(--l3)", "var(--l4)", "var(--l5)"];
 ---
 
 <Layout title="Roadmap · अ Man Learns Things">
   <h1>Roadmap</h1>
   <p class="page-intro">
-    Agent workflow → systems literacy → full product stack → agentic engineering →
-    product practice → capstone. Checkboxes flip as checkpoints complete.
+    Six planned lines. Filled stops are done; hollow stops are ahead.
   </p>
 
   {
     roadmap.phases.map((phase, i) => (
-      <section class="phase-block">
+      <section class="route-block" style={`--route-color:${routeColors[i]};`}>
         <h2>
-          <span style={`color:${["#f2a03d", "#e8604c", "#9bbf65", "#4db690", "#c084fc", "#e4572e"][i]};`}>
-            {String(phase.id).padStart(2, "0")}
-          </span>
-          {phase.title}
+          Line {phase.id} — {phase.title}
           <span class={`badge ${phase.status}`}>{phase.status.replace("-", " ")}</span>
         </h2>
-        <p class="phase-goal">{phase.goal}</p>
+        <p class="route-goal">{phase.goal}</p>
         <ul class="checklist">
           {phase.checkpoints.map((c) => (
             <li class={c.done ? "done" : ""}><span class="txt">{c.text}</span></li>

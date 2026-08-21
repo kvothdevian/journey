@@ -13,19 +13,19 @@ const { project } = Astro.props;
 ---
 
 <Layout title={`${project.name} · अ Man Learns Things`}>
-  <p class="backlink"><a href="../">← all projects</a></p>
+  <p class="backlink"><a href="../">← all lines</a></p>
   <h1 style="margin-top:0.6rem;">{project.name}</h1>
   <p class="page-intro" style="font-size:1.05rem;">{project.tagline}</p>
   <p>
-    <span class={`badge ${project.status.toLowerCase().replace(/\s+/g, "-")}`}>{project.status}</span>
-    <span class="muted" style="margin-left:0.6rem;font-family:var(--font-mono);font-size:0.78rem;">{project.period}</span>
+    <span class={`badge ${project.status.toLowerCase().replace(/\s+/g, "-")}`}>{project.status.replace(/-/g, " ")}</span>
+    <span class="muted" style="margin-left:0.6rem;font-family:var(--font-mono);font-size:0.76rem;">{project.period}</span>
   </p>
 
   <div class="meta-grid">
     {
       project.repo && (
         <div class="card">
-          <strong>repo</strong><br />
+          <strong>repo</strong>
           <a href={project.repo}>{project.repo.split("/").slice(-2).join("/")}</a>
         </div>
       )
@@ -33,8 +33,8 @@ const { project } = Astro.props;
     {
       project.live && (
         <div class="card">
-          <strong>live</strong><br />
-          <a href={project.live}>visit site ↗</a>
+          <strong>live</strong>
+          <a href={project.live}>visit ↗</a>
         </div>
       )
     }
@@ -46,16 +46,24 @@ const { project } = Astro.props;
   <h2>The problem</h2>
   <p>{project.problem}</p>
 
-  <h2>Key decisions & why</h2>
+  <h2>Major decisions & why</h2>
   <ul style="line-height:1.8;">
     {project.decisions.map((d) => <li>{d}</li>)}
   </ul>
 
+  <h2>What I learned</h2>
+  <p class="muted" style="margin-top:-0.4rem;font-size:0.92rem;">Major points only — experiments I ran and the things that broke badly enough to change how I work.</p>
+  <div class="learned-groups">
+    <div class="learned-group tried">
+      <h3>Things I tried</h3>
+      <ul>{project.learned.tried.map((t) => <li>{t}</li>)}</ul>
+    </div>
+    <div class="learned-group broke">
+      <h3>What broke hard</h3>
+      <ul>{project.learned.broke.map((b) => <li>{b}</li>)}</ul>
+    </div>
+  </div>
+
   <h2>Outcome</h2>
   <p>{project.outcome}</p>
-
-  <h2>Lessons learned</h2>
-  <ul style="line-height:1.8;">
-    {project.lessons.map((l) => <li>{l}</li>)}
-  </ul>
 </Layout>

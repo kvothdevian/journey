@@ -10,14 +10,19 @@
   "problem": "Producing a podcast episode involves many mechanical steps — scripting, voice generation, music beds, mixing, metadata — that should be a pipeline, not manual work.",
   "decisions": [
     "Multi-stage pipeline: script_generator → audio_generator → mixer → metadata_generator",
-    "Separate usage_tracker module — track API/resource consumption from day one",
-    "Pre-recorded interjection assets ('mhm', 'right', 'yeah') for natural listening feel",
-    "Pronunciation test script — validate TTS output on tricky words before full runs"
+    "Usage tracker module from day one — watch API/resource consumption early",
+    "Pre-recorded interjections ('mhm', 'right') for natural listening feel",
+    "Pronunciation test script before committing to full TTS runs"
   ],
-  "outcome": "Working prototype generating complete episodes from a topic. First taste of agentic-style multi-stage orchestration.",
-  "lessons": [
-    "Pipelines need per-stage testing, not just end-to-end runs",
-    "Audio is unforgiving: small level mismatches are obvious to listeners",
-    "Tracking usage/costs early prevents surprise bills later"
-  ]
+  "learned": {
+    "tried": [
+      "Treating one big script as separate stages with their own files — my first real orchestration shape",
+      "Testing TTS output on hard words before burning API quota on full episodes"
+    ],
+    "broke": [
+      "I ran stages end-to-end without per-stage checks, so when audio came out wrong I couldn't tell which stage failed — debugging cost me more than building did",
+      "I ignored volume levels between generated speech and music until the mix was unlistenable; 'it compiles' is not 'it works' in audio"
+    ]
+  },
+  "outcome": "Working prototype generating complete episodes from a topic. First taste of agentic-style orchestration."
 }

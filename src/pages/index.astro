@@ -15,106 +15,91 @@ const learned = skills.nodes.filter((n) => n.status === "learned").length;
 const learning = skills.nodes.filter((n) => n.status === "learning").length;
 const activePhase = roadmap.phases.find((p) => p.status === "in-progress");
 
-const phaseColors = Object.fromEntries(skills.phases.map((p) => [p.id, p.color]));
+const routeColors = ["var(--l0)", "var(--l1)", "var(--l2)", "var(--l3)", "var(--l4)", "var(--l5)"];
 
-const learningNames = skills.nodes
-  .filter((n) => n.status === "learning")
-  .map((n) => n.name);
+const learningNames = skills.nodes.filter((n) => n.status === "learning").map((n) => n.name);
 
 const milestones = [
-  {
-    title: "FMCG Insights Mailer",
-    body: "First automation — a Python script mailing daily FMCG insights. Crude, but it ran.",
-    phase: 1,
-  },
-  {
-    title: "Podcastmaker",
-    body: "Multi-stage pipeline: script → TTS → mixing → metadata. First taste of orchestration.",
-    phase: 3,
-  },
-  {
-    title: "K-pop News Aggregator",
-    body: "RSS → LLM → Next.js → cron → Vercel. First complete AI-powered product.",
-    phase: 2,
-  },
-  {
-    title: "अ Man Learns Things goes live",
-    body: "This site. Public journey, governed AI sessions, skill tree as a living record.",
-    phase: 0,
-  },
+  { title: "FMCG Insights Mailer", body: "First automation — a Python script mailing daily FMCG insights." },
+  { title: "Podcastmaker", body: "Multi-stage pipeline: script → TTS → mixing → metadata. First orchestration." },
+  { title: "K-pop News Aggregator", body: "RSS → LLM → Next.js → cron → Vercel. First complete AI-powered product." },
+  { title: "अ Man Learns Things goes live", body: "This network. Public journey, governed AI sessions, living skill map." },
 ];
 ---
 
 <Layout>
   <section class="hero">
-    <span class="hero-glyph" aria-hidden="true">अ</span>
-    <p class="hero-kicker">Learning in public · building with agents</p>
-    <h1 class="hero-title">अ Man Learns Things</h1>
-    <p class="hero-sub">
-      I'm Aman. I'm becoming a builder-product-person by shipping real projects —
-      <strong>I write the specs and review the work; AI agents write the code.</strong>
-      Everything below was made that way.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#work">View the work ↓</a>
-      <a class="btn btn-ghost" href="https://github.com/kvothdevian">GitHub ↗</a>
+    <div class="hero-inner">
+      <p class="board-strip">
+        NETWORK STATUS: <b>EXPANDING</b> · 6 LINES PLANNED · NEXT STOP — PHASE 0 COMPLETE
+      </p>
+      <h1 class="hero-title">अ Man<br />Learns Things</h1>
+      <p class="hero-sub">
+        I'm Aman. I'm becoming a builder-product-person by shipping real projects —
+        <strong>I write the specs and review the work; AI agents write the code.</strong>
+        Everything on this map was made that way.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work">View the lines ↓</a>
+        <a class="btn btn-ghost" href="https://github.com/kvothdevian">GitHub ↗</a>
+      </div>
     </div>
 
     <div class="stat-strip">
-      <span><b>{learned}</b> skills learned</span>
-      <span class="sep">/</span>
-      <span><b>{learning}</b> in progress</span>
-      <span class="sep">/</span>
-      <span><b>{projects.length + 1}</b> projects shipped</span>
-      <span class="sep">/</span>
-      <span>phase <b>{activePhase?.id}</b> active — {activePhase?.title.toLowerCase()}</span>
+      <span><b>{learned}</b> stations reached</span>
+      <span class="sep">·</span>
+      <span><b>{learning}</b> in transit</span>
+      <span class="sep">·</span>
+      <span><b>{projects.length + 1}</b> lines opened</span>
+      <span class="sep">·</span>
+      <span>now riding: line {activePhase?.id} — {activePhase?.title.toLowerCase()}</span>
     </div>
   </section>
 
-  <h2 id="work">Selected work</h2>
-  <p class="muted" style="margin-top:-0.4rem;">Every project is a case study: problem → decisions → outcome → lessons.</p>
+  <h2 id="work">Lines opened</h2>
+  <p class="muted" style="margin-top:-0.5rem;">Every project is a case study: problem → decisions → what broke.</p>
   <div class="work-grid" style="margin-top:1.2rem;">
     {
-      projects.map((p) => (
-        <a
-          class="work-card"
-          href={`${base}/projects/${p.slug}/`}
-          style={`--accent-color:${phaseColors[projects.indexOf(p)] ?? "var(--saffron)"};`}
-        >
-          <span class={`badge ${p.status.toLowerCase().replace(/\s+/g, "-")}`}>{p.status}</span>
+      projects.map((p, i) => (
+        <a class="work-card" href={`${base}/projects/${p.slug}/`} style={`--route-color:${routeColors[i % routeColors.length]};`}>
+          <div class="line-head">
+            <span class="route-plate">{p.slug.slice(0, 4).toUpperCase()}</span>
+            <span class={`badge ${p.status.toLowerCase().replace(/\s+/g, "-")}`}>{p.status.replace(/-/g, " ")}</span>
+          </div>
           <h3>{p.name}</h3>
           <p>{p.tagline}</p>
           <span class="go">read case study →</span>
         </a>
       ))
     }
-    <a class="work-card" href={`${base}/`} style="--accent-color: var(--jade);">
-      <span class="badge live">this site</span>
+    <a class="work-card" href={`${base}/projects/journey/`} style="--route-color: var(--l3);">
+      <div class="line-head">
+        <span class="route-plate">THIS SITE</span>
+        <span class="badge live">live</span>
+      </div>
       <h3>अ Man Learns Things</h3>
       <p>The portfolio you're on — its own best demo. Data-driven, CI/CD, agent-governed.</p>
       <span class="go">see how it works →</span>
     </a>
   </div>
 
-  <h2>Currently learning</h2>
+  <h2>In transit right now</h2>
   <div class="chip-cloud" style="margin-top:0.9rem;">
-    {learningNames.map((name) => <span class="chip"><span class="dot">●</span>{name}</span>)}
+    {learningNames.map((name) => <span class="chip">{name}</span>)}
   </div>
   <p class="muted" style="font-size:0.9rem;">
-    The full map of what's done, in progress, and locked lives on the{" "}
+    The full network map — reached, in-transit, and not-yet-built — lives on the{" "}
     <a href={`${base}/skill-tree/`}>skill tree</a>.
   </p>
 
-  <h2>Milestones</h2>
-  <ul class="milestones">
+  <h2>Stations opened so far</h2>
+  <ul class="stations-opened">
     {
-      milestones.map((m, i) => (
+      milestones.map((m) => (
         <li>
-          <span class="mark">{String(i + 1).padStart(2, "0")}</span>
-          <div>
-            <h3>{m.title}</h3>
-            <p>{m.body}</p>
-          </div>
+          <span class="stop" />
+          <h3>{m.title}</h3>
+          <p>{m.body}</p>
         </li>
       ))
     }

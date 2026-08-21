@@ -70,16 +70,34 @@ so they work in any project. Setup details: `docs/skills.md`.
 
 - `src/data/skills.json` — skill tree: nodes with id, name, description, phase,
   prerequisites (ids), status (`locked` / `learning` / `learned`), evidence link.
-- `src/data/projects/*.json` — one case study per project: problem, decisions,
-  tech stack, outcome, repo link, live link.
+- `src/data/projects/*.json` — one case study per project. The `learned` object
+  holds ONLY major points, always first-person about Aman's own process:
+  `tried` (experiments/decisions he made) and `broke` (things that failed badly
+  enough to change how he works). Never generic engineering aphorisms.
+- Detailed per-project build logs live in `docs/project-logs/<slug>.md` —
+  internal only, never rendered on the site. Append to them as projects evolve.
 - `src/data/roadmap.json` — phases and checkpoints with status.
 - `src/data/learnings.json` — TIL entries feeding the Learnings tab.
 - The site renders entirely from these files. Updating progress = editing JSON =
   git history of the whole journey.
 
+## Pipeline ritual (non-negotiable)
+
+1. **Dependency changes:** after adding/removing any package, delete
+   `node_modules` + regenerate the lockfile with a clean `npm install`.
+   CI runs `npm ci`, which fails on lock drift.
+2. **Node version:** pinned by `.nvmrc` and `engines.node`. Local, CI, everywhere.
+3. **Before every push:** run `npm run build` locally — it must pass.
+4. **After every push:** immediately watch the workflow run (`gh run watch`).
+   If it fails: STOP. Diagnose fully before making any other change.
+   Never stack speculative fix commits.
+5. **Infra changes** (Pages settings, branch policies, default branch) are code:
+   plan → apply → verify end-to-end once before moving on.
+
 ## Site identity
 
 - Title: **अ Man Learns Things** (the Hindi letter अ plays on "Aman"/"a man")
+- Visual identity: **Transit Map** — warm paper theme, metro-map skill tree,
+  roundel logo, route-line project cards, ticket-style learnings. No blue.
 - Tone for public copy: honest, first-person, progress-over-polish.
-- Dark theme, minimal, mobile-friendly. Accessibility basics required
-  (semantic HTML, contrast, focus states).
+- Accessibility basics required (semantic HTML, contrast, focus states).

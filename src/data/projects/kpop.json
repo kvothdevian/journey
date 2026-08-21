@@ -10,15 +10,19 @@
   "problem": "K-pop news is scattered across Soompi, Koreaboo and Pannchoa; checking them daily is tedious and repetitive stories waste time.",
   "decisions": [
     "RSS feeds as the source layer — cheap, reliable, no scraping fragility",
-    "LLM (Qwen via OpenRouter) for summarization + categorization instead of keyword rules",
-    "Deduplication across sources before display so repeat stories don't pile up",
-    "GitHub Actions cron at 08:00 IST — zero-cost automation, no server to babysit",
-    "Static frontend fed by generated JSON, deployed on Vercel"
+    "LLM (Qwen via OpenRouter) for summarization instead of keyword rules",
+    "Deduplication across sources before display",
+    "GitHub Actions cron at 08:00 IST — zero-cost automation, no server to babysit"
   ],
-  "outcome": "Fully automated pipeline that has run daily since launch: fetch → summarize → dedupe → publish. First end-to-end AI-powered product.",
-  "lessons": [
-    "Automation without error handling fails silently — retries and alerts matter",
-    "API keys belong in GitHub secrets, never in the repo",
-    "A cron job you don't monitor will eventually stop working without telling you"
-  ]
+  "learned": {
+    "tried": [
+      "My first end-to-end AI product: spec → agent-built pipeline → deployed frontend",
+      "Letting an LLM do editorial work (summarizing, categorizing) instead of writing rules myself"
+    ],
+    "broke": [
+      "I set up the cron and stopped watching it — I don't actually know how many days ran clean. Unmonitored automation is a guess, not a system",
+      "I committed API-key handling as an afterthought and only caught the risk later; secrets should be designed in on day one"
+    ]
+  },
+  "outcome": "Fully automated pipeline: fetch → summarize → dedupe → publish daily. First complete AI-powered product."
 }
