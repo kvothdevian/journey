@@ -1,0 +1,55 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+export function getStaticPaths() {
+  const mods = import.meta.glob("../../data/projects/*.json", { eager: true });
+  return Object.values(mods).map((mod) => ({
+    params: { slug: mod.default.slug },
+    props: { project: mod.default },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<Layout title={`${project.name} · अ Man Learns Things`}>
+  <p><a href="../">← All projects</a></p>
+  <h1>{project.name}</h1>
+  <p class="muted" style="font-size:1.05rem;">{project.tagline}</p>
+  <p>
+    <span class={`badge ${project.status.toLowerCase().replace(/\s+/g, "-")}`}>{project.status}</span>
+    <span class="muted" style="margin-left:0.6rem;">{project.period}</span>
+  </p>
+
+  <div class="meta-grid">
+    {
+      project.repo && (
+        <div class="card"><strong>Repo</strong><br /><a href={project.repo}>{project.repo.split("/").slice(-2).join("/")}</a></div>
+      )
+    }
+    {
+      project.live && (
+        <div class="card"><strong>Live</strong><br /><a href={project.live}>visit site</a></div>
+      )
+    }
+  </div>
+
+  <h2>Stack</h2>
+  <div class="stack-tags">{project.stack.map((s) => <span>{s}</span>)}</div>
+
+  <h2>The problem</h2>
+  <p>{project.problem}</p>
+
+  <h2>Key decisions & why</h2>
+  <ul>
+    {project.decisions.map((d) => <li>{d}</li>)}
+  </ul>
+
+  <h2>Outcome</h2>
+  <p>{project.outcome}</p>
+
+  <h2>Lessons learned</h2>
+  <ul>
+    {project.lessons.map((l) => <li>{l}</li>)}
+  </ul>
+</Layout>

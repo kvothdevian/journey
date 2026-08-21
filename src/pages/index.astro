@@ -1,0 +1,83 @@
+---
+import Layout from "../layouts/Layout.astro";
+import skills from "../data/skills.json";
+import roadmap from "../data/roadmap.json";
+const projectMods = import.meta.glob("../data/projects/*.json", { eager: true });
+const projects = Object.values(projectMods).map((m) => m.default);
+
+const base = import.meta.env.BASE_URL;
+
+const learned = skills.nodes.filter((n) => n.status === "learned").length;
+const learning = skills.nodes.filter((n) => n.status === "learning").length;
+const total = skills.nodes.length;
+
+const milestones = [
+  {
+    date: "2025",
+    title: "FMCG Insights Mailer",
+    body: "First automation: Python script mailing daily FMCG insights. Crude, but it ran.",
+  },
+  {
+    date: "May 2026",
+    title: "Podcastmaker",
+    body: "Multi-stage Python pipeline: script → TTS → mixing → metadata. First taste of agentic orchestration.",
+  },
+  {
+    date: "Aug 2026",
+    title: "K-pop News Aggregator",
+    body: "RSS → LLM summarization → Next.js frontend → GitHub Actions cron → Vercel. First complete AI-powered product.",
+  },
+  {
+    date: "Aug 21, 2026",
+    title: "अ Man Learns Things goes live",
+    body: "This site. Public journey, skill tree, and governance-driven AI-assisted development begins in earnest.",
+  },
+];
+---
+
+<Layout>
+  <section class="hero">
+    <h1 class="title"><span class="deva">अ</span> Man Learns Things</h1>
+    <p class="tagline">
+      I'm Aman. I'm learning programming and product building by shipping real
+      projects — directed through specs and review, built by AI agents.
+      This site is my portfolio and my revision notebook at once.
+    </p>
+  </section>
+
+  <div class="grid" style="margin-top:2rem;">
+    <div class="card">
+      <span class="badge live">{learned} learned</span>
+      <p style="margin:0.5rem 0 0;" class="muted">skills locked in</p>
+    </div>
+    <div class="card">
+      <span class="badge learning">{learning} in progress</span>
+      <p style="margin:0.5rem 0 0;" class="muted">currently leveling up</p>
+    </div>
+    <div class="card">
+      <span class="badge">{projects.length} projects</span>
+      <p style="margin:0.5rem 0 0;" class="muted">
+        case studies on the <a href={`${base}/projects/`}>Projects tab</a>
+      </p>
+    </div>
+    <div class="card">
+      <span class="badge in-progress">Phase {roadmap.phases.find((p) => p.status === "in-progress")?.id}: active</span>
+      <p style="margin:0.5rem 0 0;" class="muted">
+        see the <a href={`${base}/roadmap/`}>full roadmap</a>
+      </p>
+    </div>
+  </div>
+
+  <h2>The journey so far</h2>
+  <ul class="timeline">
+    {
+      milestones.map((m) => (
+        <li>
+          <time>{m.date}</time>
+          <h3>{m.title}</h3>
+          <p>{m.body}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Layout>

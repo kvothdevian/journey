@@ -1,0 +1,80 @@
+{
+  "phases": [
+    {
+      "id": 0,
+      "title": "Agent Workflow Mastery",
+      "goal": "Direct coding agents like a senior engineer directs juniors.",
+      "status": "in-progress",
+      "checkpoints": [
+        { "text": "GitHub CLI authenticated, skills installed", "done": true },
+        { "text": "journey repo created with AGENTS.md governance", "done": true },
+        { "text": "Journey site live on GitHub Pages with CI/CD", "done": false },
+        { "text": "First full branch → PR → review → merge cycle", "done": false },
+        { "text": "Can explain every part of the deploy workflow", "done": false }
+      ]
+    },
+    {
+      "id": 1,
+      "title": "Systems Literacy (read, don't write)",
+      "goal": "Fluency in how web systems work — enough to verify, not to hand-write.",
+      "status": "locked",
+      "checkpoints": [
+        { "text": "HTTP/REST/JSON fluency — trace a request through Kpop's stack", "done": false },
+        { "text": "Data modeling basics — entities, relations, schema-first", "done": false },
+        { "text": "Auth concepts — sessions vs JWT vs OAuth", "done": false },
+        { "text": "Debug one production bug purely from logs", "done": false },
+        { "text": "Checkpoint: draw own project's architecture from memory", "done": false }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Full Product Stack",
+      "goal": "A real multi-user product skeleton — state, users, persistence, payments.",
+      "status": "locked",
+      "checkpoints": [
+        { "text": "Postgres via Supabase/Neon — schema designed first", "done": false },
+        { "text": "Auth wired in (Clerk or NextAuth)", "done": false },
+        { "text": "Stripe test-mode checkout", "done": false },
+        { "text": "Analytics (PostHog free tier)", "done": false },
+        { "text": "5 real people sign up and use core flows", "done": false }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Agentic Engineering",
+      "goal": "From 'call an LLM' to real agents. Vehicle: FMCG autonomous analyst rebuild.",
+      "status": "locked",
+      "checkpoints": [
+        { "text": "Tool/function calling + structured outputs", "done": false },
+        { "text": "RAG: embeddings + vector DB", "done": false },
+        { "text": "MCP server exposure", "done": false },
+        { "text": "Orchestration (LangGraph / Agents SDK)", "done": false },
+        { "text": "Evals improving over ≥3 iterations", "done": false },
+        { "text": "Defend agent vs non-agent per pipeline step", "done": false }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Product Practice",
+      "goal": "PM craft applied to real shipped things. Parallel track, ongoing.",
+      "status": "in-progress",
+      "checkpoints": [
+        { "text": "5+ user interviews on a shipped thing", "done": false },
+        { "text": "One full PRD that drove a shipped feature", "done": false },
+        { "text": "Weekly build-in-public habit", "done": false },
+        { "text": "Metrics-driven pivot decision, articulated in writing", "done": false }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Capstone: Ship & Monetize",
+      "goal": "One product with real users and live revenue.",
+      "status": "locked",
+      "checkpoints": [
+        { "text": "Waitlist → launch", "done": false },
+        { "text": "Stripe live payments", "done": false },
+        { "text": "First paying customer OR 100 signups", "done": false }
+      ]
+    }
+  ]
+}

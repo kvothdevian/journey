@@ -1,0 +1,23 @@
+{
+  "slug": "journey",
+  "name": "अ Man Learns Things",
+  "period": "2026 — ongoing",
+  "status": "live",
+  "tagline": "This site. Portfolio + revision place + proof of method.",
+  "repo": "https://github.com/kvothdevian/journey",
+  "live": "https://kvothdevian.github.io/journey/",
+  "stack": ["Astro", "JSON data model", "GitHub Actions", "GitHub Pages", "OpenCode agent skills"],
+  "problem": "Learning in public needs one place that is simultaneously a portfolio for others and a revision tool for me — and updating it must cost minutes, not hours.",
+  "decisions": [
+    "Everything data-driven: skills, projects, roadmap, learnings are JSON files — progress updates are git commits",
+    "AGENTS.md governance file so every AI session teaches, offers options, and follows workflow discipline",
+    "Skill tree rendered as phase columns with prerequisite edges from data, no heavy graph library yet",
+    "GitHub Actions CI/CD to Pages — free forever, full pipeline visibility"
+  ],
+  "outcome": "You're looking at it. Every future session ends with a journal entry and, when projects ship, a PR that updates this tree.",
+  "lessons": [
+    "Governance files (AGENTS.md) make AI behavior consistent across sessions",
+    "Data-as-content means git history literally IS your journey history",
+    "Base-path configuration matters the moment you deploy under a subpath"
+  ]
+}

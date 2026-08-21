@@ -1,0 +1,288 @@
+{
+  "updated": "2026-08-21",
+  "phases": [
+    { "id": 0, "name": "Agent Workflow", "color": "#f97316" },
+    { "id": 1, "name": "Systems Literacy", "color": "#eab308" },
+    { "id": 2, "name": "Full Product Stack", "color": "#22c55e" },
+    { "id": 3, "name": "Agentic Engineering", "color": "#06b6d4" },
+    { "id": 4, "name": "Product Practice", "color": "#a78bfa" },
+    { "id": 5, "name": "Ship & Monetize", "color": "#f43f5e" }
+  ],
+  "nodes": [
+    {
+      "id": "git",
+      "name": "Git & GitHub",
+      "phase": 0,
+      "description": "Branches, PRs, conventional commits, history as revision material",
+      "requires": [],
+      "status": "learned",
+      "evidence": "https://github.com/kvothdevian"
+    },
+    {
+      "id": "agents-md",
+      "name": "Agent Governance",
+      "phase": 0,
+      "description": "AGENTS.md rules, personas, skill routing for AI sessions",
+      "requires": ["git"],
+      "status": "learning",
+      "evidence": "/journey/AGENTS.md"
+    },
+    {
+      "id": "ci-cd",
+      "name": "CI/CD",
+      "phase": 0,
+      "description": "GitHub Actions: lint → build → deploy on every push",
+      "requires": ["git"],
+      "status": "learning",
+      "evidence": ".github/workflows/deploy.yml"
+    },
+    {
+      "id": "spec-writing",
+      "name": "Spec Writing",
+      "phase": 0,
+      "description": "PRD-style specs that agents implement reliably",
+      "requires": [],
+      "status": "learning",
+      "evidence": null
+    },
+    {
+      "id": "code-review",
+      "name": "Code Review",
+      "phase": 0,
+      "description": "Reading diffs critically; catching agent mistakes",
+      "requires": ["git"],
+      "status": "learning",
+      "evidence": null
+    },
+    {
+      "id": "astro",
+      "name": "Astro",
+      "phase": 0,
+      "description": "Static site framework powering this very site",
+      "requires": ["git"],
+      "status": "learning",
+      "evidence": "/"
+    },
+    {
+      "id": "gh-pages",
+      "name": "GitHub Pages Deploy",
+      "phase": 0,
+      "description": "Static hosting with base paths and workflow permissions",
+      "requires": ["ci-cd"],
+      "status": "learning",
+      "evidence": null
+    },
+
+    {
+      "id": "http-rest",
+      "name": "HTTP & REST",
+      "phase": 1,
+      "description": "Requests, responses, status codes, tracing a call through a stack",
+      "requires": ["git"],
+      "status": "learning",
+      "evidence": "Kpop aggregator uses RSS + LLM APIs"
+    },
+    {
+      "id": "data-modeling",
+      "name": "Data Modeling",
+      "phase": 1,
+      "description": "Entities, relations, schema-first thinking",
+      "requires": [],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "auth-concepts",
+      "name": "Auth Concepts",
+      "phase": 1,
+      "description": "Sessions vs JWT vs OAuth",
+      "requires": ["http-rest"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "debugging-logs",
+      "name": "Debugging from Logs",
+      "phase": 1,
+      "description": "Diagnosing production issues without guessing",
+      "requires": [],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "secrets-hygiene",
+      "name": "Secrets Hygiene",
+      "phase": 1,
+      "description": "Env vars, gitignore discipline, secret scanning",
+      "requires": ["git"],
+      "status": "learning",
+      "evidence": null
+    },
+
+    {
+      "id": "postgres",
+      "name": "Postgres (Supabase)",
+      "phase": 2,
+      "description": "Real database behind a real product",
+      "requires": ["data-modeling"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "auth-real",
+      "name": "Auth in Production",
+      "phase": 2,
+      "description": "Clerk or NextAuth wired into an app",
+      "requires": ["auth-concepts"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "payments",
+      "name": "Payments (Stripe)",
+      "phase": 2,
+      "description": "Checkout flows, test mode → live",
+      "requires": ["postgres"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "analytics",
+      "name": "Analytics",
+      "phase": 2,
+      "description": "Funnels, retention, event tracking",
+      "requires": ["http-rest"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "multi-user-app",
+      "name": "Multi-user Product",
+      "phase": 2,
+      "description": "The capstone of phase 2: state + users + persistence",
+      "requires": ["postgres", "auth-real"],
+      "status": "locked",
+      "evidence": null
+    },
+
+    {
+      "id": "llm-apis",
+      "name": "LLM APIs",
+      "phase": 3,
+      "description": "Prompting, structured outputs, cost awareness",
+      "requires": ["http-rest"],
+      "status": "learned",
+      "evidence": "Kpop uses Qwen via OpenRouter for summarization"
+    },
+    {
+      "id": "tool-calling",
+      "name": "Tool Calling",
+      "phase": 3,
+      "description": "Functions agents can invoke reliably",
+      "requires": ["llm-apis"],
+      "status": "learning",
+      "evidence": "Podcastmaker pipeline stages"
+    },
+    {
+      "id": "rag",
+      "name": "RAG",
+      "phase": 3,
+      "description": "Embeddings, vector search, grounding answers",
+      "requires": ["llm-apis"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "mcp",
+      "name": "MCP Servers",
+      "phase": 3,
+      "description": "Exposing tools any agent can use",
+      "requires": ["tool-calling"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "orchestration",
+      "name": "Agent Orchestration",
+      "phase": 3,
+      "description": "Multi-step graphs, retries, human-in-the-loop",
+      "requires": ["tool-calling"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "evals",
+      "name": "Evals",
+      "phase": 3,
+      "description": "Measuring agent output quality over iterations",
+      "requires": ["orchestration"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "fmcg-agent",
+      "name": "FMCG Analyst Agent",
+      "phase": 3,
+      "description": "Autonomous research agent rebuild of the FMCG scripts",
+      "requires": ["orchestration", "evals", "rag"],
+      "status": "locked",
+      "evidence": null
+    },
+
+    {
+      "id": "discovery",
+      "name": "User Discovery",
+      "phase": 4,
+      "description": "Interviews, problem validation before building",
+      "requires": [],
+      "status": "learning",
+      "evidence": null
+    },
+    {
+      "id": "prd",
+      "name": "PRDs & Specs",
+      "phase": 4,
+      "description": "Documents that drive what gets built",
+      "requires": ["spec-writing"],
+      "status": "learning",
+      "evidence": null
+    },
+    {
+      "id": "prioritization",
+      "name": "Prioritization",
+      "phase": 4,
+      "description": "RICE, scope cutting, saying no",
+      "requires": [],
+      "status": "learning",
+      "evidence": null
+    },
+    {
+      "id": "build-in-public",
+      "name": "Build in Public",
+      "phase": 4,
+      "description": "Weekly shipping updates, communication practice",
+      "requires": [],
+      "status": "learning",
+      "evidence": "This site"
+    },
+
+    {
+      "id": "launch",
+      "name": "Launch",
+      "phase": 5,
+      "description": "Waitlist, launch day, support inbox as research",
+      "requires": ["analytics", "build-in-public"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "monetize",
+      "name": "First Revenue",
+      "phase": 5,
+      "description": "Live payments from real customers",
+      "requires": ["launch", "payments"],
+      "status": "locked",
+      "evidence": null
+    }
+  ]
+}

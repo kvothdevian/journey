@@ -1,0 +1,46 @@
+---
+import Layout from "../layouts/Layout.astro";
+import skills from "../data/skills.json";
+
+const byPhase = skills.phases.map((phase) => ({
+  ...phase,
+  nodes: skills.nodes.filter((n) => n.phase === phase.id),
+}));
+
+const statusOrder = { learning: 0, learned: 1, locked: 2 };
+
+for (const phase of byPhase) {
+  phase.nodes.sort((a, b) => statusOrder[a.status] - statusOrder[b.status]);
+}
+---
+
+<Layout title="Skill Tree · अ Man Learns Things">
+  <h1>Skill Tree</h1>
+  <p class="muted">
+    Each node unlocks what comes after it. Green = learned, amber = in progress,
+    dim = locked. This tree updates via pull request whenever a project ships.
+  </p>
+
+  <div class="tree-scroll" style="margin-top:2rem;">
+    <div class="tree-row">
+      {
+        byPhase.map((phase) => (
+          <div class="tree-col">
+            <div class="phase-label" style={`color:${phase.color};border-color:${phase.color};`}>
+              {phase.id}. {phase.name}
+            </div>
+            {phase.nodes.map((node) => (
+              <div class={`skill-node status-${node.status}`}>
+                <div class="name">
+                  <span class={`dot ${node.status}`} />
+                  {node.name}
+                </div>
+                <div class="desc">{node.description}</div>
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</Layout>

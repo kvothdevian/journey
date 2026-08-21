@@ -1,0 +1,23 @@
+{
+  "slug": "podcastmaker",
+  "name": "Podcastmaker",
+  "period": "2026",
+  "status": "working-prototype",
+  "tagline": "An automated podcast production line in Python.",
+  "repo": "https://github.com/kvothdevian/Podcastmaker",
+  "live": null,
+  "stack": ["Python", "TTS voice synthesis", "audio mixing", "word-count analysis"],
+  "problem": "Producing a podcast episode involves many mechanical steps — scripting, voice generation, music beds, mixing, metadata — that should be a pipeline, not manual work.",
+  "decisions": [
+    "Multi-stage pipeline: script_generator → audio_generator → mixer → metadata_generator",
+    "Separate usage_tracker module — track API/resource consumption from day one",
+    "Pre-recorded interjection assets ('mhm', 'right', 'yeah') for natural listening feel",
+    "Pronunciation test script — validate TTS output on tricky words before full runs"
+  ],
+  "outcome": "Working prototype generating complete episodes from a topic. First taste of agentic-style multi-stage orchestration.",
+  "lessons": [
+    "Pipelines need per-stage testing, not just end-to-end runs",
+    "Audio is unforgiving: small level mismatches are obvious to listeners",
+    "Tracking usage/costs early prevents surprise bills later"
+  ]
+}

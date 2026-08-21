@@ -1,0 +1,163 @@
+:root {
+  --bg: #0b0f14;
+  --bg-raised: #121924;
+  --border: #1f2a38;
+  --text: #e6edf3;
+  --muted: #8b98a5;
+  --accent: #f59e0b;
+  --accent-dim: rgba(245, 158, 11, 0.12);
+  --green: #22c55e;
+  --cyan: #06b6d4;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 2rem; margin: 0 0 1rem; }
+h2 { font-size: 1.35rem; margin-top: 2.5rem; }
+
+.muted { color: var(--muted); }
+
+/* Header */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(11, 15, 20, 0.92);
+  backdrop-filter: blur(8px);
+}
+.nav-inner {
+  max-width: 960px; margin: 0 auto; padding: 0.75rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  flex-wrap: wrap;
+}
+.logo { font-weight: 700; font-size: 1.05rem; color: var(--text); letter-spacing: 0.01em; }
+.logo .deva { color: var(--accent); }
+nav[aria-label="Main"] { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+nav[aria-label="Main"] a {
+  color: var(--muted); padding: 0.3rem 0.65rem; border-radius: 6px; font-size: 0.92rem;
+}
+nav[aria-label="Main"] a:hover { color: var(--text); text-decoration: none; background: var(--bg-raised); }
+nav[aria-label="Main"] a[aria-current="page"] {
+  color: var(--accent); background: var(--accent-dim); font-weight: 600;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted); font-size: 0.85rem;
+  padding: 1.25rem; text-align: center;
+}
+
+/* Cards & grids */
+.card {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+
+.badge {
+  display: inline-block; font-size: 0.72rem; font-weight: 600;
+  padding: 0.15rem 0.55rem; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.badge.live, .badge.learned { color: var(--green); border-color: rgba(34,197,94,.4); }
+.badge.learning, .badge.in-progress { color: var(--accent); border-color: rgba(245,158,11,.4); }
+.badge.locked, .badge.archived-rebuild-planned { color: var(--muted); }
+.badge.working-prototype { color: var(--cyan); border-color: rgba(6,182,212,.4); }
+
+/* Hero */
+.hero { text-align: center; padding: 2.5rem 0 1rem; }
+.hero .title { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 800; margin: 0; }
+.hero .title .deva {
+  color: var(--accent);
+  display: inline-block;
+  transform: translateY(0.08em);
+}
+.hero p.tagline { color: var(--muted); font-size: 1.05rem; max-width: 40rem; margin: 0.75rem auto 0; }
+
+/* Timeline */
+.timeline { list-style: none; margin: 1rem 0 0; padding: 0; position: relative; }
+.timeline::before {
+  content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px;
+  width: 2px; background: var(--border);
+}
+.timeline li { position: relative; padding: 0 0 1.5rem 2rem; }
+.timeline li::before {
+  content: ""; position: absolute; left: 0; top: 7px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--bg); border: 3px solid var(--accent);
+}
+.timeline time { color: var(--muted); font-size: 0.85rem; }
+.timeline h3 { margin: 0.1rem 0 0.25rem; font-size: 1.05rem; }
+.timeline p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* Skill tree columns */
+.tree-scroll { overflow-x: auto; padding-bottom: 0.5rem; }
+.tree-row { display: flex; gap: 1rem; min-width: max-content; align-items: stretch; }
+.tree-col { min-width: 230px; flex: 1; display: flex; flex-direction: column; gap: 0.6rem; }
+.phase-label {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  padding-bottom: 0.35rem; border-bottom: 2px solid; margin-bottom: 0.25rem;
+}
+.skill-node {
+  background: var(--bg-raised); border: 1px solid var(--border);
+  border-radius: 10px; padding: 0.65rem 0.8rem; font-size: 0.88rem;
+}
+.skill-node .name { font-weight: 600; display: flex; align-items: center; gap: 0.4rem; }
+.skill-node .desc { color: var(--muted); font-size: 0.78rem; margin-top: 0.2rem; }
+.skill-node.status-learned { border-color: rgba(34,197,94,.45); }
+.skill-node.status-learning { border-color: rgba(245,158,11,.5); box-shadow: 0 0 0 1px rgba(245,158,11,.15); }
+.skill-node.status-locked { opacity: 0.55; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.dot.learned { background: var(--green); }
+.dot.learning { background: var(--accent); }
+.dot.locked { background: var(--border); }
+
+/* Checklists */
+.checklist { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.checklist li { padding-left: 1.7rem; position: relative; margin: 0.45rem 0; }
+.checklist li.done { color: var(--muted); }
+.checklist li.done .txt { text-decoration: line-through; }
+.checklist li::before {
+  content: "○"; position: absolute; left: 0; color: var(--muted); font-weight: 700;
+}
+.checklist li.done::before { content: "●"; color: var(--green); }
+
+/* Project detail */
+.meta-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 1.5rem 0; }
+.stack-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+.stack-tags span {
+  background: var(--accent-dim); color: var(--accent);
+  font-size: 0.78rem; padding: 0.2rem 0.6rem; border-radius: 999px;
+}
+
+/* Learnings */
+.learning-entry { border-left: 3px solid var(--accent); padding-left: 1rem; margin-bottom: 1.5rem; }
+.learning-entry time { color: var(--muted); font-size: 0.85rem; }
+.learning-entry h3 { margin: 0.15rem 0 0.35rem; font-size: 1.02rem; }
+.tag { font-size: 0.72rem; color: var(--cyan); margin-right: 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "date": "2026-08-21",
+      "tags": ["tooling", "skills"],
+      "title": "Agent skills install to a shared global directory",
+      "body": "skills.sh's CLI installs skills to C:\\Users\\Aman\\.agents\\skills\\ and OpenCode picks them up globally — no per-project setup needed. Also learned that skill names drift (to-prd became to-spec), so always list a repo's skills before installing."
+    },
+    {
+      "date": "2026-08-21",
+      "tags": ["git", "tooling"],
+      "title": "Stale PATH after installing CLI tools on Windows",
+      "body": "After winget installs a tool, already-open shells don't see it because PATH is read at shell start. Fix: restart the shell or call the binary by full path (e.g. C:\\Program Files\\GitHub CLI\\gh.exe)."
+    },
+    {
+      "date": "2026-08-21",
+      "tags": ["astro", "deployment"],
+      "title": "Astro needs site + base for GitHub Pages project sites",
+      "body": "Project pages live under /<repo>/, so Astro must be configured with base '/journey' and site 'https://kvothdevian.github.io', and all internal links must use import.meta.env.BASE_URL — otherwise assets 404 on deploy."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+---
+import "../styles/global.css";
+
+const { title = "अ Man Learns Things" } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+const links = [
+  { href: `${base}/`, label: "Journey" },
+  { href: `${base}/projects/`, label: "Projects" },
+  { href: `${base}/skill-tree/`, label: "Skill Tree" },
+  { href: `${base}/roadmap/`, label: "Roadmap" },
+  { href: `${base}/learnings/`, label: "Learnings" },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aman's public learning journey — projects, skill tree, and roadmap, built entirely with AI-assisted development." />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-inner">
+        <a class="logo" href={`${base}/`}>
+          <span class="deva">अ</span> Man Learns Things
+        </a>
+        <nav aria-label="Main">
+          {
+            links.map((link) => {
+              const linkPath = link.href.replace(/\/$/, "") || "/";
+              const isCurrent = linkPath === "/" ? currentPath === "/" : currentPath.startsWith(linkPath);
+              return <a href={link.href} aria-current={isCurrent ? "page" : undefined}>{link.label}</a>;
+            })
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main><slot /></main>
+
+    <footer class="site-footer">
+      Built with agents from specs by Aman ·
+      <a href="https://github.com/kvothdevian/journey">source on GitHub</a>
+    </footer>
+  </body>
+</html>

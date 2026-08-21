@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import roadmap from "../data/roadmap.json";
+---
+
+<Layout title="Roadmap · अ Man Learns Things">
+  <h1>Roadmap</h1>
+  <p class="muted">
+    The master plan: agent workflow → systems literacy → full product stack →
+    agentic engineering → product practice → capstone. Checkboxes update as
+    checkpoints complete.
+  </p>
+
+  {
+    roadmap.phases.map((phase) => (
+      <section style="margin-top:2rem;">
+        <h2 style="margin-bottom:0.25rem;">
+          {phase.id}. {phase.title}{" "}
+          <span class={`badge ${phase.status}`}>{phase.status}</span>
+        </h2>
+        <p class="muted" style="margin-top:0;">{phase.goal}</p>
+        <ul class="checklist">
+          {phase.checkpoints.map((c) => (
+            <li class={c.done ? "done" : ""}><span class="txt">{c.text}</span></li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Layout>
