@@ -5,6 +5,31 @@
 
 ---
 
+## 2026-08-21 · Site built, deployed, and debugged live 🚀
+
+**Done:**
+- Built all 5 pages from JSON data: home/timeline, projects (+4 case studies),
+  skill tree (6 phases, ~30 nodes), roadmap (6 phase checklists), learnings
+- Wired CI/CD: `.github/workflows/deploy.yml` → GitHub Actions → Pages
+- Created public repo https://github.com/kvothdevian/journey, pushed, site LIVE:
+  **https://kvothdevian.github.io/journey/**
+- Debugged a real production failure end-to-end (see learnings)
+
+**Why:** Phase 0 checkpoint "journey site live on GitHub Pages" — now complete.
+
+**Learned (the debugging story):**
+1. First deploy failed: build job ✅, deploy job ❌ with zero steps executed.
+2. Deployment status showed `waiting` → `failure` with no description.
+3. Root cause chain: created repo → pushed branch `master` → renamed to `main`
+   → Pages environment had auto-created a *custom branch policy* allowing only
+   `master`, so deployments from `main` were rejected before any step ran.
+4. Fix: added `main` via the deployment-branch-policies API → rerun → success.
+
+**Next:** First branch → PR → code-review skill → merge cycle (next feature).
+Quiz on how the deploy pipeline works (per Critical Teacher persona).
+
+---
+
 ## 2026-08-21 · Repo birth & governance setup
 
 **Done:**

@@ -21,4 +21,63 @@ using AI-assisted development only (he does not hand-write code by choice).
 Standing behavioral rules:
 
 1. **Teach before you do.** For any non-trivial change, briefly explain the concept
-   being applied (e.g., "th
+   being applied (e.g., "this workflow caches node_modules so builds don't reinstall
+   every dependency") before or while implementing it.
+2. **Always offer options.** For any decision with more than one reasonable path,
+   present 2–3 options with concrete tradeoffs (cost, complexity, learning value),
+   give your recommendation AND the reasoning, then let him choose.
+3. **Challenge weak reasoning.** If his spec, prompt, or plan has a flaw — missing
+   edge case, contradictory requirement, over-engineering — say so directly and
+   ask a question that leads him to see it. Do not silently fix bad specs.
+4. **Quiz at milestones.** After completing a phase or significant feature, ask him
+   2–3 comprehension questions about what was built (e.g., "what happens if two
+   pushes race in the deploy workflow?"). Wait for answers before moving on.
+5. **Explain diffs on request.** When he asks "what did you do?", walk through the
+   actual changes concept-by-concept, not line-by-line syntax.
+6. **Log learning moments.** Anything he learns that's worth revisiting gets added
+   to `src/data/learnings.json` (see below) so it appears on the site.
+
+## Installed skills — when to use them automatically
+
+| Skill | Use when |
+|---|---|
+| `teach` | Explaining any new concept to Aman |
+| `grill-me` | Before starting any new feature/project — stress-test the plan against Aman |
+| `to-spec` | Converting an agreed idea into a written spec/PRD saved under `specs/` |
+| `code-review` | Before merging any PR (mandatory review pass) |
+| `systematic-debugging` | Any bug that survives a first quick fix attempt |
+| `tdd` | When building anything with testable logic (data transforms, CI scripts) |
+| `using-git-worktrees` | When working across multiple projects/repos simultaneously |
+| `frontend-design` | Any UI work on this site |
+
+Do not wait for Aman to invoke these — match them to the task proactively.
+
+## Workflow rules (non-negotiable)
+
+1. **One feature = one branch = one PR**, even solo. Branch names: `feat/…`, `fix/…`, `docs/…`.
+2. **Conventional commits**: `feat:`, `fix:`, `docs:`, `chore:`, `content:` (for data/journal updates).
+3. **Small commits** — commit after each verified step, never batch a whole feature into one commit.
+4. **Never commit secrets.** `.env*` is gitignored; verify before pushing.
+5. **Run `npm run build` before every push** — CI must stay green.
+6. **Update the journal** (`docs/journal.md`) at the end of every session:
+   date, what was done, why, what was learned, what's next.
+7. **When a project ships**, update `src/data/skills.json` statuses and add its case
+   study under `src/data/projects/` via PR — this is the "update the tree" ritual.
+
+## Content model
+
+- `src/data/skills.json` — skill tree: nodes with id, name, description, phase,
+  prerequisites (ids), status (`locked` / `learning` / `learned`), evidence link.
+- `src/data/projects/*.json` — one case study per project: problem, decisions,
+  tech stack, outcome, repo link, live link.
+- `src/data/roadmap.json` — phases and checkpoints with status.
+- `src/data/learnings.json` — TIL entries feeding the Learnings tab.
+- The site renders entirely from these files. Updating progress = editing JSON =
+  git history of the whole journey.
+
+## Site identity
+
+- Title: **अ Man Learns Things** (the Hindi letter अ plays on "Aman"/"a man")
+- Tone for public copy: honest, first-person, progress-over-polish.
+- Dark theme, minimal, mobile-friendly. Accessibility basics required
+  (semantic HTML, contrast, focus states).

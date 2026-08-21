@@ -1,6 +1,12 @@
 {
   "entries": [
     {
+      "date": "2026-08-22",
+      "tags": ["ci-cd", "debugging", "github-pages"],
+      "title": "A zero-step failing job means infrastructure, not code",
+      "body": "When a CI job fails instantly with no steps executed, your workflow YAML is fine — look at the deployment environment instead. GitHub Pages environments use 'deployment branch policies'; if your branch was renamed after Pages was enabled, deployments get rejected ('waiting' then 'failure' with empty description). Fix: add the new branch name via the environment's deployment-branch-policies API."
+    },
+    {
       "date": "2026-08-21",
       "tags": ["tooling", "skills"],
       "title": "Agent skills install to a shared global directory",
