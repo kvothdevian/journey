@@ -3,18 +3,24 @@
   "name": "FMCG Insights Mailer",
   "period": "2025",
   "status": "archived-rebuild-planned",
-  "tagline": "Daily FMCG insights delivered by email. The project that will become an autonomous analyst agent.",
+  "tagline": "Daily FMCG insights by email. Becomes the Phase 3 agent rebuild.",
   "repo": "https://github.com/kvothdevian/FMCG",
   "live": null,
   "stack": ["Python"],
   "problem": "FMCG industry news requires manual scanning across many sources every day.",
   "decisions": [
-    "Simple Python script over a full framework — right-size the tool to the problem",
-    "Email as the delivery channel because it meets the user where they already are"
+    "Plain Python script over a framework — right-size the tool to the problem",
+    "Email as delivery because it meets the user where they already are"
   ],
-  "outcome": "Functional daily insights email. Now archived pending Phase 3 rebuild as an agentic research analyst with RAG and evals.",
-  "lessons": [
-    "Scripts are fine starting points, but hardcoded sources don't scale",
-    "This project's weakness — no quality measurement of 'insight' — is exactly what evals solve"
-  ]
+  "learned": {
+    "tried": [
+      "Shipping a useful automation with the smallest possible footprint — it ran for months untouched",
+      "Solving distribution before sophistication: boring email beat any dashboard idea"
+    ],
+    "broke": [
+      "Every new source meant editing code — I hardcoded what should have been config, and growth stopped the moment maintenance felt heavy",
+      "I had no way to judge whether the 'insights' were actually good; shipping without any quality measure is how projects quietly die (this one did)"
+    ]
+  },
+  "outcome": "Archived deliberately — its rebuild as an evaluated autonomous analyst is the Phase 3 capstone of the roadmap."
 }

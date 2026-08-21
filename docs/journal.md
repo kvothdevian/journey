@@ -5,7 +5,35 @@
 
 ---
 
-## 2026-08-22 · Skills wiring fix + "Ink & Saffron" redesign
+## 2026-08-22 · Post-mortem + Transit Map redesign (v3)
+
+**Done:**
+- Diagnosed v2's broken home page: absolutely-positioned hero glyph painted OVER
+  static content (CSS paint order), color-mix() browser risk, raw badge slugs.
+- Full redesign to "Transit Map": paper theme, metro-map skill tree
+  (trunks + stations + interchanges + terminus roundel), project route cards,
+  ticket-style learnings, Archivo display type. Zero blue, zero dark-default.
+- Rewrote every project's lessons as structured major points (tried / broke),
+  first-person about MY process; detailed logs moved to docs/project-logs/.
+- Hardening: .nvmrc + engines.node=24, Pipeline Ritual section in AGENTS.md,
+  color-mix eliminated, glyph layering fixed at the root.
+
+**Why:** v2 failed three user tests: looked broken, lessons read like generic
+engineering tips instead of my learning, and the design was an AI cliché
+(dark bg + one accent). This version is grounded in a transit-map concept
+instead of portfolio-template conventions.
+
+**Learned:**
+- Positioned elements paint above static content regardless of DOM order —
+  decorative absolute elements need explicit z-index layering.
+- Screenshot-verifying one viewport is not verification; check paint order
+  assumptions and multiple widths before calling UI done.
+
+**Next:** verify live deploy; then Phase 0 checkpoint quiz closes out.
+
+---
+
+## 2026-08-22 · Skills wiring fix + "Ink & Saffron" redesign (superseded by v3)
 
 **Done:**
 - Fixed skill discovery permanently: created global `~/.config/opencode/opencode.json`

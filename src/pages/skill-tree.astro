@@ -2,21 +2,25 @@
 import Layout from "../layouts/Layout.astro";
 import skills from "../data/skills.json";
 
-// --- Tree layout geometry ---
-const COL_W = 252;
-const NODE_W = 218;
-const NODE_H = 86;
-const GAP_Y = 18;
-const HEAD_Y = 46;
-const LEFT_PAD = 150;
-const RIGHT_PAD = 40;
+// --- Metro map geometry ---
+const COL_W = 256;
+const NODE_W = 208;
+const NODE_H = 78;
+const GAP_Y = 20;
+const HEAD_Y = 56;
+const LEFT_PAD = 158;
+const RIGHT_PAD = 44;
+const CARD_OFFSET = 38;
 
-const phaseColor = Object.fromEntries(skills.phases.map((p) => [p.id, p.color]));
+const phaseColor = Object.fromEntries(
+  skills.phases.map((p) => [p.id, `var(--l${p.id})`])
+);
 const statusOrder = { learning: 0, learned: 1, locked: 2 };
 
 const columns = skills.phases.map((phase) => ({
   ...phase,
   x: LEFT_PAD + phase.id * COL_W,
+  trunkX: LEFT_PAD + phase.id * COL_W + 16,
   nodes: skills.nodes
     .filter((n) => n.phase === phase.id)
     .sort((a, b) => statusOrder[a.status] - statusOrder[b.status]),
@@ -27,47 +31,42 @@ let maxBottom = 0;
 for (const col of columns) {
   col.nodes.forEach((node, i) => {
     const y = HEAD_Y + i * (NODE_H + GAP_Y);
-    pos.set(node.id, { x: col.x, y, color: col.color });
+    pos.set(node.id, { x: col.trunkX, y, cy: y + NODE_H / 2, color: `var(--l${col.id})`, phaseId: col.id });
     maxBottom = Math.max(maxBottom, y + NODE_H);
   });
 }
 
-const height = maxBottom + 50;
+const height = maxBottom + 56;
 const width = LEFT_PAD + (columns.length - 1) * COL_W + NODE_W + RIGHT_PAD;
-
-// Root sits vertically centered beside the first column
+const ROOT_R = 34;
 const rootCy = height / 2;
-const rootR = 36;
-const rootX = 56;
+const rootCx = 62;
 
 const edgePath = (sx: number, sy: number, tx: number, ty: number) => {
   const mx = (sx + tx) / 2;
   return `M ${sx} ${sy} C ${mx} ${sy}, ${mx} ${ty}, ${tx} ${ty}`;
 };
 
-type Edge = { d: string; color: string; status: string };
+type Edge = { d: string; color: string; dim: boolean };
 const edges: Edge[] = [];
+const interchange = new Set<string>();
 
 for (const node of skills.nodes) {
   const t = pos.get(node.id)!;
-  const tx = t.x;
-  const ty = t.y + NODE_H / 2;
 
   if (node.requires.length === 0 && node.phase === 0) {
-    edges.push({
-      d: edgePath(rootX + rootR, rootCy, tx, ty),
-      color: "#f2a03d",
-      status: "root",
-    });
+    edges.push({ d: edgePath(rootCx + ROOT_R - 4, rootCy, t.x - 10, t.cy), color: "var(--l0)", dim: false });
   }
   for (const reqId of node.requires) {
     const s = pos.get(reqId);
     if (!s) continue;
     edges.push({
-      d: edgePath(s.x + NODE_W, s.y + NODE_H / 2, tx, ty),
+      d: edgePath(s.x, s.cy, t.x, t.cy),
       color: t.color,
-      status: node.status,
+      dim: node.status === "locked",
     });
+    if (s.phaseId !== node.phaseId) interchange.add(reqId);
+    if (node.requires.length > 1) interchange.add(node.id);
   }
 }
 ---
@@ -75,32 +74,66 @@ for (const node of skills.nodes) {
 <Layout title="Skill Tree · अ Man Learns Things">
   <h1>Skill Tree</h1>
   <p class="page-intro">
-    One trunk, six branches. Solid green-check nodes are learned, glowing amber is in
-    progress, dimmed dashes are still locked behind their prerequisites.
+    The network map. Each colored line is a phase; stations are skills; interchanges
+    are where lines hand off to each other. Terminus: the builder himself.
   </p>
 
-  <div class="tree-shell">
-    <div class="tree-canvas" style={`width:${width}px;height:${height}px;--node-w:${NODE_W}px;--node-h:${NODE_H}px;`}>
-      <svg class="tree-svg" width={width} height={height} aria-hidden="true">
+  <div class="map-shell">
+    <div class="map-canvas" style={`width:${width}px;height:${height}px;--node-w:${NODE_W}px;`}>
+      <svg class="map-svg" width={width} height={height} aria-hidden="true">
+        {/* per-column trunk lines */}
+        {columns.map((col) => {
+          if (col.nodes.length === 0) return null;
+          const first = pos.get(col.nodes[0].id)!;
+          const last = pos.get(col.nodes[col.nodes.length - 1].id)!;
+          return (
+            <line
+              x1={col.trunkX}
+              y1={first.cy}
+              x2={col.trunkX}
+              y2={last.cy}
+              stroke={`var(--l${col.id})`}
+              stroke-width="10"
+              stroke-linecap="round"
+            />
+          );
+        })}
+
+        {/* connection branches */}
         {
           edges.map((e) => (
             <path
               d={e.d}
               fill="none"
               stroke={e.color}
-              stroke-width={e.status === "learning" ? 2 : 1.4}
-              stroke-opacity={e.status === "learning" ? 0.75 : e.status === "learned" ? 0.45 : 0.22}
-              stroke-dasharray={e.status === "locked" ? "5 6" : undefined}
+              stroke-width={e.dim ? 4 : 7}
+              stroke-opacity={e.dim ? 0.28 : 0.95}
               stroke-linecap="round"
             />
           ))
         }
+
+        {/* stations */}
+        {
+          [...pos.entries()].map(([id, p]) => {
+            const isInterchange = interchange.has(id);
+            const r = isInterchange ? 12 : 8.5;
+            return (
+              <g>
+                <circle cx={p.x} cy={p.cy} r={r} fill="#fffdf7" stroke="#201b14" stroke-width="4" />
+                {isInterchange && (
+                  <circle cx={p.x} cy={p.cy} r={r - 4.5} fill="none" stroke="#201b14" stroke-width="2.5" />
+                )}
+              </g>
+            );
+          })
+        }
       </svg>
 
+      <!-- Terminus roundel -->
       <div
         class="tree-root"
-        style={`left:${rootX - rootR}px;top:${rootCy - rootR}px;width:${rootR * 2}px;height:${rootR * 2}px;`}
-        title="the builder"
+        style={`position:absolute;left:${rootCx - ROOT_R}px;top:${rootCy - ROOT_R}px;width:${ROOT_R * 2}px;height:${ROOT_R * 2}px;border-radius:50%;background:var(--paper-raised);border:5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Noto Sans Devanagari','Archivo Variable',sans-serif;font-weight:700;font-size:1.35rem;color:var(--ink);`}
       >
         अ
       </div>
@@ -108,15 +141,15 @@ for (const node of skills.nodes) {
       {
         columns.map((col) => (
           <>
-            <span class="phase-head" style={`left:${col.x}px;top:${HEAD_Y - 28}px;--phase-color:${col.color};`}>
-              {col.name}
+            <span class="phase-plate" style={`left:${col.x}px;top:${HEAD_Y - 42}px;background:var(--l${col.id});`}>
+              L{col.id} · {col.name}
             </span>
             {col.nodes.map((node) => {
               const p = pos.get(node.id)!;
               return (
                 <div
-                  class={`tree-node st-${node.status}`}
-                  style={`left:${p.x}px;top:${p.y}px;--phase-color:${p.color};`}
+                  class={`station-card st-${node.status}`}
+                  style={`left:${p.x + CARD_OFFSET}px;top:${p.y}px;`}
                 >
                   <span class="nm">{node.name}</span>
                   <span class="ds">{node.description}</span>
@@ -129,10 +162,11 @@ for (const node of skills.nodes) {
     </div>
   </div>
 
-  <div class="tree-legend">
-    <i><span class="sw" style="background:#4db690;"></span> learned</i>
-    <i><span class="sw" style="background:#f2a03d;"></span> in progress</i>
-    <i><span class="sw" style="background:#3a2f24;"></span> locked</i>
-    <i>— branch thickness = active growth</i>
+  <div class="map-legend">
+    <i><span class="swatch-stop" /> station</i>
+    <i><span class="swatch-x" /> interchange</i>
+    <i>solid branch — reached or building</i>
+    <i>faint branch — not yet built</i>
+    <i>dashed card — locked behind prerequisites</i>
   </div>
 </Layout>
