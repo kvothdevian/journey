@@ -7,9 +7,11 @@ const entries = [...learnings.entries].sort((a, b) => b.date.localeCompare(a.dat
 
 <Layout title="Learnings · अ Man Learns Things">
   <h1>Learnings</h1>
-  <p class="muted">Things I learned worth revisiting. Every session adds entries here — this tab is the revision deck.</p>
+  <p class="page-intro">
+    Things worth revisiting. Every session adds entries here — this tab is the revision deck.
+  </p>
 
-  <div style="margin-top:2rem;">
+  <div style="margin-top:1.6rem;">
     {
       entries.map((entry) => (
         <article class="learning-entry">
@@ -20,7 +22,7 @@ const entries = [...learnings.entries].sort((a, b) => b.date.localeCompare(a.dat
               <span class="tag">#{t}</span>
             ))}
           </p>
-          <p>{entry.body}</p>
+          <p class="body-text">{entry.body}</p>
         </article>
       ))
     }

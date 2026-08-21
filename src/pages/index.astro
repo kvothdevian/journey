@@ -2,80 +2,119 @@
 import Layout from "../layouts/Layout.astro";
 import skills from "../data/skills.json";
 import roadmap from "../data/roadmap.json";
+
 const projectMods = import.meta.glob("../data/projects/*.json", { eager: true });
-const projects = Object.values(projectMods).map((m) => m.default);
+const projects = Object.values(projectMods)
+  .map((m) => m.default)
+  .filter((p) => p.slug !== "journey")
+  .sort((a, b) => (a.status === "live" ? -1 : 0) - (b.status === "live" ? -1 : 0));
 
 const base = import.meta.env.BASE_URL;
 
 const learned = skills.nodes.filter((n) => n.status === "learned").length;
 const learning = skills.nodes.filter((n) => n.status === "learning").length;
-const total = skills.nodes.length;
+const activePhase = roadmap.phases.find((p) => p.status === "in-progress");
+
+const phaseColors = Object.fromEntries(skills.phases.map((p) => [p.id, p.color]));
+
+const learningNames = skills.nodes
+  .filter((n) => n.status === "learning")
+  .map((n) => n.name);
 
 const milestones = [
   {
-    date: "2025",
     title: "FMCG Insights Mailer",
-    body: "First automation: Python script mailing daily FMCG insights. Crude, but it ran.",
+    body: "First automation — a Python script mailing daily FMCG insights. Crude, but it ran.",
+    phase: 1,
   },
   {
-    date: "May 2026",
     title: "Podcastmaker",
-    body: "Multi-stage Python pipeline: script → TTS → mixing → metadata. First taste of agentic orchestration.",
+    body: "Multi-stage pipeline: script → TTS → mixing → metadata. First taste of orchestration.",
+    phase: 3,
   },
   {
-    date: "Aug 2026",
     title: "K-pop News Aggregator",
-    body: "RSS → LLM summarization → Next.js frontend → GitHub Actions cron → Vercel. First complete AI-powered product.",
+    body: "RSS → LLM → Next.js → cron → Vercel. First complete AI-powered product.",
+    phase: 2,
   },
   {
-    date: "Aug 21, 2026",
     title: "अ Man Learns Things goes live",
-    body: "This site. Public journey, skill tree, and governance-driven AI-assisted development begins in earnest.",
+    body: "This site. Public journey, governed AI sessions, skill tree as a living record.",
+    phase: 0,
   },
 ];
 ---
 
 <Layout>
   <section class="hero">
-    <h1 class="title"><span class="deva">अ</span> Man Learns Things</h1>
-    <p class="tagline">
-      I'm Aman. I'm learning programming and product building by shipping real
-      projects — directed through specs and review, built by AI agents.
-      This site is my portfolio and my revision notebook at once.
+    <span class="hero-glyph" aria-hidden="true">अ</span>
+    <p class="hero-kicker">Learning in public · building with agents</p>
+    <h1 class="hero-title">अ Man Learns Things</h1>
+    <p class="hero-sub">
+      I'm Aman. I'm becoming a builder-product-person by shipping real projects —
+      <strong>I write the specs and review the work; AI agents write the code.</strong>
+      Everything below was made that way.
     </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#work">View the work ↓</a>
+      <a class="btn btn-ghost" href="https://github.com/kvothdevian">GitHub ↗</a>
+    </div>
+
+    <div class="stat-strip">
+      <span><b>{learned}</b> skills learned</span>
+      <span class="sep">/</span>
+      <span><b>{learning}</b> in progress</span>
+      <span class="sep">/</span>
+      <span><b>{projects.length + 1}</b> projects shipped</span>
+      <span class="sep">/</span>
+      <span>phase <b>{activePhase?.id}</b> active — {activePhase?.title.toLowerCase()}</span>
+    </div>
   </section>
 
-  <div class="grid" style="margin-top:2rem;">
-    <div class="card">
-      <span class="badge live">{learned} learned</span>
-      <p style="margin:0.5rem 0 0;" class="muted">skills locked in</p>
-    </div>
-    <div class="card">
-      <span class="badge learning">{learning} in progress</span>
-      <p style="margin:0.5rem 0 0;" class="muted">currently leveling up</p>
-    </div>
-    <div class="card">
-      <span class="badge">{projects.length} projects</span>
-      <p style="margin:0.5rem 0 0;" class="muted">
-        case studies on the <a href={`${base}/projects/`}>Projects tab</a>
-      </p>
-    </div>
-    <div class="card">
-      <span class="badge in-progress">Phase {roadmap.phases.find((p) => p.status === "in-progress")?.id}: active</span>
-      <p style="margin:0.5rem 0 0;" class="muted">
-        see the <a href={`${base}/roadmap/`}>full roadmap</a>
-      </p>
-    </div>
+  <h2 id="work">Selected work</h2>
+  <p class="muted" style="margin-top:-0.4rem;">Every project is a case study: problem → decisions → outcome → lessons.</p>
+  <div class="work-grid" style="margin-top:1.2rem;">
+    {
+      projects.map((p) => (
+        <a
+          class="work-card"
+          href={`${base}/projects/${p.slug}/`}
+          style={`--accent-color:${phaseColors[projects.indexOf(p)] ?? "var(--saffron)"};`}
+        >
+          <span class={`badge ${p.status.toLowerCase().replace(/\s+/g, "-")}`}>{p.status}</span>
+          <h3>{p.name}</h3>
+          <p>{p.tagline}</p>
+          <span class="go">read case study →</span>
+        </a>
+      ))
+    }
+    <a class="work-card" href={`${base}/`} style="--accent-color: var(--jade);">
+      <span class="badge live">this site</span>
+      <h3>अ Man Learns Things</h3>
+      <p>The portfolio you're on — its own best demo. Data-driven, CI/CD, agent-governed.</p>
+      <span class="go">see how it works →</span>
+    </a>
   </div>
 
-  <h2>The journey so far</h2>
-  <ul class="timeline">
+  <h2>Currently learning</h2>
+  <div class="chip-cloud" style="margin-top:0.9rem;">
+    {learningNames.map((name) => <span class="chip"><span class="dot">●</span>{name}</span>)}
+  </div>
+  <p class="muted" style="font-size:0.9rem;">
+    The full map of what's done, in progress, and locked lives on the{" "}
+    <a href={`${base}/skill-tree/`}>skill tree</a>.
+  </p>
+
+  <h2>Milestones</h2>
+  <ul class="milestones">
     {
-      milestones.map((m) => (
+      milestones.map((m, i) => (
         <li>
-          <time>{m.date}</time>
-          <h3>{m.title}</h3>
-          <p>{m.body}</p>
+          <span class="mark">{String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <h3>{m.title}</h3>
+            <p>{m.body}</p>
+          </div>
         </li>
       ))
     }

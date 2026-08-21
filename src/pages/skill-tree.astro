@@ -2,45 +2,137 @@
 import Layout from "../layouts/Layout.astro";
 import skills from "../data/skills.json";
 
-const byPhase = skills.phases.map((phase) => ({
-  ...phase,
-  nodes: skills.nodes.filter((n) => n.phase === phase.id),
-}));
+// --- Tree layout geometry ---
+const COL_W = 252;
+const NODE_W = 218;
+const NODE_H = 86;
+const GAP_Y = 18;
+const HEAD_Y = 46;
+const LEFT_PAD = 150;
+const RIGHT_PAD = 40;
 
+const phaseColor = Object.fromEntries(skills.phases.map((p) => [p.id, p.color]));
 const statusOrder = { learning: 0, learned: 1, locked: 2 };
 
-for (const phase of byPhase) {
-  phase.nodes.sort((a, b) => statusOrder[a.status] - statusOrder[b.status]);
+const columns = skills.phases.map((phase) => ({
+  ...phase,
+  x: LEFT_PAD + phase.id * COL_W,
+  nodes: skills.nodes
+    .filter((n) => n.phase === phase.id)
+    .sort((a, b) => statusOrder[a.status] - statusOrder[b.status]),
+}));
+
+const pos = new Map();
+let maxBottom = 0;
+for (const col of columns) {
+  col.nodes.forEach((node, i) => {
+    const y = HEAD_Y + i * (NODE_H + GAP_Y);
+    pos.set(node.id, { x: col.x, y, color: col.color });
+    maxBottom = Math.max(maxBottom, y + NODE_H);
+  });
+}
+
+const height = maxBottom + 50;
+const width = LEFT_PAD + (columns.length - 1) * COL_W + NODE_W + RIGHT_PAD;
+
+// Root sits vertically centered beside the first column
+const rootCy = height / 2;
+const rootR = 36;
+const rootX = 56;
+
+const edgePath = (sx: number, sy: number, tx: number, ty: number) => {
+  const mx = (sx + tx) / 2;
+  return `M ${sx} ${sy} C ${mx} ${sy}, ${mx} ${ty}, ${tx} ${ty}`;
+};
+
+type Edge = { d: string; color: string; status: string };
+const edges: Edge[] = [];
+
+for (const node of skills.nodes) {
+  const t = pos.get(node.id)!;
+  const tx = t.x;
+  const ty = t.y + NODE_H / 2;
+
+  if (node.requires.length === 0 && node.phase === 0) {
+    edges.push({
+      d: edgePath(rootX + rootR, rootCy, tx, ty),
+      color: "#f2a03d",
+      status: "root",
+    });
+  }
+  for (const reqId of node.requires) {
+    const s = pos.get(reqId);
+    if (!s) continue;
+    edges.push({
+      d: edgePath(s.x + NODE_W, s.y + NODE_H / 2, tx, ty),
+      color: t.color,
+      status: node.status,
+    });
+  }
 }
 ---
 
 <Layout title="Skill Tree · अ Man Learns Things">
   <h1>Skill Tree</h1>
-  <p class="muted">
-    Each node unlocks what comes after it. Green = learned, amber = in progress,
-    dim = locked. This tree updates via pull request whenever a project ships.
+  <p class="page-intro">
+    One trunk, six branches. Solid green-check nodes are learned, glowing amber is in
+    progress, dimmed dashes are still locked behind their prerequisites.
   </p>
 
-  <div class="tree-scroll" style="margin-top:2rem;">
-    <div class="tree-row">
+  <div class="tree-shell">
+    <div class="tree-canvas" style={`width:${width}px;height:${height}px;--node-w:${NODE_W}px;--node-h:${NODE_H}px;`}>
+      <svg class="tree-svg" width={width} height={height} aria-hidden="true">
+        {
+          edges.map((e) => (
+            <path
+              d={e.d}
+              fill="none"
+              stroke={e.color}
+              stroke-width={e.status === "learning" ? 2 : 1.4}
+              stroke-opacity={e.status === "learning" ? 0.75 : e.status === "learned" ? 0.45 : 0.22}
+              stroke-dasharray={e.status === "locked" ? "5 6" : undefined}
+              stroke-linecap="round"
+            />
+          ))
+        }
+      </svg>
+
+      <div
+        class="tree-root"
+        style={`left:${rootX - rootR}px;top:${rootCy - rootR}px;width:${rootR * 2}px;height:${rootR * 2}px;`}
+        title="the builder"
+      >
+        अ
+      </div>
+
       {
-        byPhase.map((phase) => (
-          <div class="tree-col">
-            <div class="phase-label" style={`color:${phase.color};border-color:${phase.color};`}>
-              {phase.id}. {phase.name}
-            </div>
-            {phase.nodes.map((node) => (
-              <div class={`skill-node status-${node.status}`}>
-                <div class="name">
-                  <span class={`dot ${node.status}`} />
-                  {node.name}
+        columns.map((col) => (
+          <>
+            <span class="phase-head" style={`left:${col.x}px;top:${HEAD_Y - 28}px;--phase-color:${col.color};`}>
+              {col.name}
+            </span>
+            {col.nodes.map((node) => {
+              const p = pos.get(node.id)!;
+              return (
+                <div
+                  class={`tree-node st-${node.status}`}
+                  style={`left:${p.x}px;top:${p.y}px;--phase-color:${p.color};`}
+                >
+                  <span class="nm">{node.name}</span>
+                  <span class="ds">{node.description}</span>
                 </div>
-                <div class="desc">{node.description}</div>
-              </div>
-            ))}
-          </div>
+              );
+            })}
+          </>
         ))
       }
     </div>
+  </div>
+
+  <div class="tree-legend">
+    <i><span class="sw" style="background:#4db690;"></span> learned</i>
+    <i><span class="sw" style="background:#f2a03d;"></span> in progress</i>
+    <i><span class="sw" style="background:#3a2f24;"></span> locked</i>
+    <i>— branch thickness = active growth</i>
   </div>
 </Layout>

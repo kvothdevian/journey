@@ -13,23 +13,29 @@ const { project } = Astro.props;
 ---
 
 <Layout title={`${project.name} · अ Man Learns Things`}>
-  <p><a href="../">← All projects</a></p>
-  <h1>{project.name}</h1>
-  <p class="muted" style="font-size:1.05rem;">{project.tagline}</p>
+  <p class="backlink"><a href="../">← all projects</a></p>
+  <h1 style="margin-top:0.6rem;">{project.name}</h1>
+  <p class="page-intro" style="font-size:1.05rem;">{project.tagline}</p>
   <p>
     <span class={`badge ${project.status.toLowerCase().replace(/\s+/g, "-")}`}>{project.status}</span>
-    <span class="muted" style="margin-left:0.6rem;">{project.period}</span>
+    <span class="muted" style="margin-left:0.6rem;font-family:var(--font-mono);font-size:0.78rem;">{project.period}</span>
   </p>
 
   <div class="meta-grid">
     {
       project.repo && (
-        <div class="card"><strong>Repo</strong><br /><a href={project.repo}>{project.repo.split("/").slice(-2).join("/")}</a></div>
+        <div class="card">
+          <strong>repo</strong><br />
+          <a href={project.repo}>{project.repo.split("/").slice(-2).join("/")}</a>
+        </div>
       )
     }
     {
       project.live && (
-        <div class="card"><strong>Live</strong><br /><a href={project.live}>visit site</a></div>
+        <div class="card">
+          <strong>live</strong><br />
+          <a href={project.live}>visit site ↗</a>
+        </div>
       )
     }
   </div>
@@ -41,7 +47,7 @@ const { project } = Astro.props;
   <p>{project.problem}</p>
 
   <h2>Key decisions & why</h2>
-  <ul>
+  <ul style="line-height:1.8;">
     {project.decisions.map((d) => <li>{d}</li>)}
   </ul>
 
@@ -49,7 +55,7 @@ const { project } = Astro.props;
   <p>{project.outcome}</p>
 
   <h2>Lessons learned</h2>
-  <ul>
+  <ul style="line-height:1.8;">
     {project.lessons.map((l) => <li>{l}</li>)}
   </ul>
 </Layout>

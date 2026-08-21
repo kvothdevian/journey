@@ -51,6 +51,8 @@ Standing behavioral rules:
 | `frontend-design` | Any UI work on this site |
 
 Do not wait for Aman to invoke these — match them to the task proactively.
+Skills are global (`~/.agents/skills`, wired via `~/.config/opencode/opencode.json`)
+so they work in any project. Setup details: `docs/skills.md`.
 
 ## Workflow rules (non-negotiable)
 

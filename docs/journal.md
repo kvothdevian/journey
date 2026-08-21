@@ -5,7 +5,30 @@
 
 ---
 
-## 2026-08-21 · Site built, deployed, and debugged live 🚀
+## 2026-08-22 · Skills wiring fix + "Ink & Saffron" redesign
+
+**Done:**
+- Fixed skill discovery permanently: created global `~/.config/opencode/opencode.json`
+  pointing `skills.paths` at `~/.agents/skills`; documented everything in `docs/skills.md`.
+  Root cause of "skills not visible": opencode reads config only at startup — skills
+  installed mid-session need a restart.
+- Full redesign ("Ink & Saffron"): warm espresso palette (zero blue), Bricolage
+  Grotesque display + Instrument Sans body + JetBrains Mono data type,
+  Noto Sans Devanagari so the wordmark renders as one unified style.
+- Home rebuilt portfolio-first: hero with giant outlined अ watermark, one-line stat
+  strip, Selected Work cards, learning chips, dateless numbered milestones.
+- Skill tree rewritten as a real tree: root glyph node → 30 curved SVG branches
+  into phase columns; solid = learned, glowing = active, dashed+dim = locked.
+
+**Learned:**
+- PowerShell `$home` is a reserved automatic variable — can't assign to it.
+- PS 5.1's Get-Content defaults to legacy encoding: always read UTF-8 files
+  explicitly or Devanagari looks like mojibake in tests that are actually fine.
+
+**Next:** quiz answers from previous session still pending; Phase 0 checkpoint
+"explain every part of the deploy workflow" closes next session.
+
+---
 
 **Done:**
 - Built all 5 pages from JSON data: home/timeline, projects (+4 case studies),
