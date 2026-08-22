@@ -101,5 +101,8 @@ so they work in any project. Setup details: `docs/skills.md`.
 - Title: **अ Man Learns Things** (the Hindi letter अ plays on "Aman"/"a man")
 - Visual identity: **Transit Map** — warm paper theme, metro-map skill tree,
   roundel logo, route-line project cards, ticket-style learnings. No blue.
+- **`design.md` (repo root) is the binding design system** — tokens, component
+  contracts, and don'ts. Read it BEFORE any UI change; conform; record theme
+  review findings in its §6 log.
 - Tone for public copy: honest, first-person, progress-over-polish.
 - Accessibility basics required (semantic HTML, contrast, focus states).
