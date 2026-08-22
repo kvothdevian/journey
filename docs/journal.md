@@ -5,6 +5,26 @@
 
 ---
 
+## 2026-08-22 · How-it-works v3: true metro-route flowchart
+
+**Done:**
+- Rebuilt FlowDiagram as horizontal metro routes per Aman's pick from 5 concepts
+  (serpentine / swimlanes / node-wire schematic / blueprint / radial considered;
+  metro routes chosen for brand coherence + proven primitives).
+- Each lane = colored route line; steps = numbered stations; labels alternate
+  above/below to prevent collisions; hand-offs = dashed interchange curves with
+  arrowheads + ink via-pills at curve midpoints; intra-lane vias caption the
+  segment midpoints. Pan-on-mobile + swipe hint.
+
+**Learned:**
+- Regex-verifying generated HTML needs the actual attribute quoting Astro emits
+  (`stroke-width="10"`) — two "failures" today were bad search strings, not bugs.
+  Verify against rendered output patterns, not assumptions.
+
+**Next:** Aman reviews route diagrams; skill-tree may adopt same language later.
+
+---
+
 ## 2026-08-22 · design.md system + infographic flows + unified ordering
 
 **Done:**
