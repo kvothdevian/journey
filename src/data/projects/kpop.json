@@ -7,6 +7,7 @@
   "repo": "https://github.com/kvothdevian/Kpop",
   "live": null,
   "stack": ["Python", "feedparser", "Qwen via OpenRouter", "Next.js", "Tailwind CSS", "GitHub Actions", "Vercel"],
+  "skills": ["RSS aggregation", "LLM summarization", "Next.js", "GitHub Actions", "Vercel"],
   "problem": "K-pop news is scattered across Soompi, Koreaboo and Pannchoa; checking them daily is tedious and repetitive stories waste time.",
   "decisions": [
     "RSS feeds as the source layer — cheap, reliable, no scraping fragility",
