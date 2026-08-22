@@ -49,6 +49,11 @@ h1, h2, h3 {
   letter-spacing: -0.01em;
 }
 h1 { font-size: clamp(2rem, 4.6vw, 2.9rem); margin: 0 0 0.75rem; font-weight: 800; }
+.deva {
+  font-family: "Noto Sans Devanagari", var(--font-display);
+  font-weight: 900;
+  font-size: 1.08em;
+}
 h2 {
   font-size: 1.35rem; margin-top: 3rem; margin-bottom: 1rem;
   display: flex; align-items: center; gap: 0.7rem;
@@ -89,6 +94,7 @@ nav[aria-label="Main"] a {
   text-transform: lowercase;
   padding: 0.34rem 0.68rem; border-radius: 999px;
   border: 1.5px solid transparent;
+  display: inline-flex; align-items: center; min-height: 38px;
 }
 nav[aria-label="Main"] a:hover { color: var(--ink); border-color: var(--line-strong); }
 nav[aria-label="Main"] a[aria-current="page"] {
@@ -158,7 +164,7 @@ nav[aria-label="Main"] a[aria-current="page"] {
 .ldot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 0.35rem; vertical-align: -1px; }
 
 /* ---------- Project "lines" ---------- */
-.work-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.work-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
 .work-card {
   position: relative;
   background: var(--paper-raised);
@@ -250,7 +256,14 @@ nav[aria-label="Main"] a[aria-current="page"] {
     radial-gradient(circle at 12px 12px, var(--line) 1.5px, transparent 1.6px) 0 0 / 28px 28px,
     var(--paper-raised);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   box-shadow: 6px 6px 0 rgba(32, 27, 20, 0.12);
+}
+.map-hint {
+  display: none;
+  font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted);
+  margin: 0.6rem 0.2rem -1.4rem;
 }
 .map-canvas { position: relative; }
 .map-svg { position: absolute; inset: 0; pointer-events: none; }
@@ -366,6 +379,33 @@ nav[aria-label="Main"] a[aria-current="page"] {
 .learned-group.tried li::before { content: "↻"; position: absolute; left: 0; color: var(--l0); font-weight: 700; }
 .learned-group.broke h3 { color: var(--l1); }
 .learned-group.broke li::before { content: "✗"; position: absolute; left: 0; color: var(--l1); font-weight: 700; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  main { padding: 0.75rem 1rem 4rem; }
+  h1 { font-size: 1.85rem; }
+  h2 { font-size: 1.2rem; }
+  body { font-size: 16px; }
+  .board-strip { display: block; line-height: 1.8; }
+  .hero { padding: 2.2rem 0 1.5rem; }
+  .cta-row .btn { flex: 1 1 auto; justify-content: center; }
+  .stat-strip { gap: 0.35rem 1rem; padding: 0.65rem 0.85rem; }
+  .nav-inner { gap: 0.6rem; }
+  .stations-opened li { padding-left: 48px; }
+  .stations-opened::before { left: 17px; }
+  .ticket { padding-left: 3rem; }
+}
+
+@media (max-width: 700px) {
+  .map-hint { display: block; }
+}
+
+@media (hover: none) {
+  .work-card:hover,
+  .station-card:hover,
+  .btn:hover { transform: none; box-shadow: none; }
+  .btn-primary { box-shadow: 3px 3px 0 var(--line-strong); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

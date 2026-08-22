@@ -77,9 +77,11 @@ so they work in any project. Setup details: `docs/skills.md`.
 - Detailed per-project build logs live in `docs/project-logs/<slug>.md` —
   internal only, never rendered on the site. Append to them as projects evolve.
 - `src/data/roadmap.json` — phases and checkpoints with status.
-- `src/data/learnings.json` — TIL entries feeding the Learnings tab.
+- `src/data/learnings.json` — data-only for now: standalone Learnings page was
+  dropped (nav + route). Entries will be folded into project pages later.
 - The site renders entirely from these files. Updating progress = editing JSON =
   git history of the whole journey.
+- No separate Learnings tab in the nav; do not reintroduce it without Aman.
 
 ## Pipeline ritual (non-negotiable)
 

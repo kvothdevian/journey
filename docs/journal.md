@@ -5,6 +5,28 @@
 
 ---
 
+## 2026-08-22 · Mobile pass + copy fixes
+
+**Done:**
+- Learnings tab removed from nav; /learnings page dropped (data file kept for later)
+- Wordmark weight mismatch fixed: Noto Devanagari 900 + .deva span (1.08em optical
+  compensation) — अ now holds its own against bold Archivo
+- Hero rewritten: "I'm Aman — exploring how this AI thing works and whether it can
+  cure my boredom..." + LinkedIn button beside GitHub
+- Railway jargon removed from home copy (View projects / Projects / Currently
+  learning / Milestones); visuals unchanged
+- Mobile pass: 38px nav tap targets, board-strip wraps, CTAs flex-fill under 640px,
+  hover-lift suppressed on touch devices, map pan affordance hint +
+  overscroll-behavior-x containment, grid minmax(300px→100%) guard for ≤360px
+
+**Learned:**
+- CSS minifiers rewrite max-width queries into range syntax (width<=640px) —
+  don't string-match built CSS too literally when verifying.
+
+**Next:** more design iteration per Aman's review; then Phase 0 quiz.
+
+---
+
 ## 2026-08-22 · Post-mortem + Transit Map redesign (v3)
 
 **Done:**
