@@ -4,7 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 const mods = import.meta.glob("../../data/projects/*.json", { eager: true });
 const projects = Object.values(mods)
   .map((m) => m.default)
-  .sort((a, b) => (a.status === "live" ? -1 : 0) - (b.status === "live" ? -1 : 0));
+  .sort((a, b) => a.order - b.order);
 
 const base = import.meta.env.BASE_URL;
 const routeColors = ["var(--l0)", "var(--l1)", "var(--l2)", "var(--l3)", "var(--l4)", "var(--l5)"];
