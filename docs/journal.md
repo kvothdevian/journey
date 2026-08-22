@@ -5,6 +5,25 @@
 
 ---
 
+## 2026-08-22 · Git gates + stable pointer (B+D)
+
+**Done:**
+- .githooks/pre-push: production build gates every push - red builds cannot
+  reach GitHub. Live-fired on its first push and passed.
+- .githooks/post-merge: npm ci after every pull - lockfile drift class of bugs
+  eliminated. Also live-fired on first pull.
+- Repo-local config: pull.rebase, fetch.prune, push.autoSetupRemote,
+  core.hooksPath=.githooks.
+- stable tag created at last verified deploy and moved forward after this
+  session's deploy verified green. Rollback recipe documented in AGENTS.md.
+
+**Learned:**
+- Gates beat discipline: rules written down get skipped by the very agent who
+  wrote them; hooks that exit 1 cannot be skipped at all.
+- A moved marker (stable tag) turns rollback from archaeology into one command.
+
+---
+
 ## 2026-08-22 · design.md system + infographic flows + unified ordering
 
 **Done:**
