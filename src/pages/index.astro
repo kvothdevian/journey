@@ -23,7 +23,7 @@ const milestones = [
   { title: "FMCG Insights Mailer", body: "First automation — a Python script mailing daily FMCG insights." },
   { title: "Podcastmaker", body: "Multi-stage pipeline: script → TTS → mixing → metadata. First orchestration." },
   { title: "K-pop News Aggregator", body: "RSS → LLM → Next.js → cron → Vercel. First complete AI-powered product." },
-  { title: "अ Man Learns Things goes live", body: "This network. Public journey, governed AI sessions, living skill map." },
+  { title: "अ Man Learns Things goes live", body: "This site. Public journey, governed AI sessions, living skill tree." },
 ];
 ---
 
@@ -31,32 +31,33 @@ const milestones = [
   <section class="hero">
     <div class="hero-inner">
       <p class="board-strip">
-        NETWORK STATUS: <b>EXPANDING</b> · 6 LINES PLANNED · NEXT STOP — PHASE 0 COMPLETE
+        BUILDING IN PUBLIC · PHASE {activePhase?.id} ACTIVE
       </p>
-      <h1 class="hero-title">अ Man<br />Learns Things</h1>
+      <h1 class="hero-title"><span class="deva">अ</span> Man<br />Learns Things</h1>
       <p class="hero-sub">
-        I'm Aman. I'm becoming a builder-product-person by shipping real projects —
+        I'm Aman — exploring how this AI thing works and whether it can cure my boredom.
         <strong>I write the specs and review the work; AI agents write the code.</strong>
-        Everything on this map was made that way.
+        Every project below was made that way.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#work">View the lines ↓</a>
+        <a class="btn btn-primary" href="#work">View projects ↓</a>
         <a class="btn btn-ghost" href="https://github.com/kvothdevian">GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/aman-yadav-jaipur/">LinkedIn ↗</a>
       </div>
     </div>
 
     <div class="stat-strip">
-      <span><b>{learned}</b> stations reached</span>
+      <span><b>{learned}</b> skills learned</span>
       <span class="sep">·</span>
-      <span><b>{learning}</b> in transit</span>
+      <span><b>{learning}</b> in progress</span>
       <span class="sep">·</span>
-      <span><b>{projects.length + 1}</b> lines opened</span>
+      <span><b>{projects.length + 1}</b> projects shipped</span>
       <span class="sep">·</span>
-      <span>now riding: line {activePhase?.id} — {activePhase?.title.toLowerCase()}</span>
+      <span>phase <b>{activePhase?.id}</b> active — {activePhase?.title.toLowerCase()}</span>
     </div>
   </section>
 
-  <h2 id="work">Lines opened</h2>
+  <h2 id="work">Projects</h2>
   <p class="muted" style="margin-top:-0.5rem;">Every project is a case study: problem → decisions → what broke.</p>
   <div class="work-grid" style="margin-top:1.2rem;">
     {
@@ -83,16 +84,16 @@ const milestones = [
     </a>
   </div>
 
-  <h2>In transit right now</h2>
+  <h2>Currently learning</h2>
   <div class="chip-cloud" style="margin-top:0.9rem;">
     {learningNames.map((name) => <span class="chip">{name}</span>)}
   </div>
   <p class="muted" style="font-size:0.9rem;">
-    The full network map — reached, in-transit, and not-yet-built — lives on the{" "}
+    The full picture of what's done, in progress, and locked lives on the{" "}
     <a href={`${base}/skill-tree/`}>skill tree</a>.
   </p>
 
-  <h2>Stations opened so far</h2>
+  <h2>Milestones</h2>
   <ul class="stations-opened">
     {
       milestones.map((m) => (

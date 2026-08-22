@@ -2,6 +2,7 @@
 import "@fontsource-variable/archivo";
 import "@fontsource-variable/instrument-sans";
 import "@fontsource/noto-sans-devanagari/700.css";
+import "@fontsource/noto-sans-devanagari/900.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/700.css";
 import "../styles/global.css";
@@ -14,7 +15,6 @@ const links = [
   { href: `${base}/projects/`, label: "projects" },
   { href: `${base}/skill-tree/`, label: "skill tree" },
   { href: `${base}/roadmap/`, label: "roadmap" },
-  { href: `${base}/learnings/`, label: "learnings" },
 ];
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -48,7 +48,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
               fill="#f6f1e7"
               text-anchor="middle">अ</text>
           </svg>
-          <span class="wordmark">अ Man Learns Things</span>
+          <span class="wordmark"><span class="deva">अ</span> Man Learns Things</span>
         </a>
         <nav aria-label="Main">
           {
