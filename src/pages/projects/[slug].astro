@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import FlowDiagram from "../../components/FlowDiagram.astro";
 
 export function getStaticPaths() {
   const mods = import.meta.glob("../../data/projects/*.json", { eager: true });
@@ -13,7 +14,7 @@ const { project } = Astro.props;
 ---
 
 <Layout title={`${project.name} · अ Man Learns Things`}>
-  <p class="backlink"><a href="../">← all lines</a></p>
+  <p class="backlink"><a href="../">← all projects</a></p>
   <h1 style="margin-top:0.6rem;">{project.name}</h1>
   <p class="page-intro" style="font-size:1.05rem;">{project.tagline}</p>
   <p>
@@ -46,13 +47,18 @@ const { project } = Astro.props;
   <h2>The problem</h2>
   <p>{project.problem}</p>
 
+  <h2>How it works</h2>
+  <div class="flow-wrap">
+    <FlowDiagram flow={project.flow} />
+  </div>
+
   <h2>Major decisions & why</h2>
   <ul style="line-height:1.8;">
     {project.decisions.map((d) => <li>{d}</li>)}
   </ul>
 
   <h2>What I learned</h2>
-  <p class="muted" style="margin-top:-0.4rem;font-size:0.92rem;">Major points only — experiments I ran and the things that broke badly enough to change how I work.</p>
+  <p class="muted" style="margin-top:-0.4rem;font-size:0.92rem;">Experiments worth remembering, and the failures that changed how I work.</p>
   <div class="learned-groups">
     <div class="learned-group tried">
       <h3>Things I tried</h3>

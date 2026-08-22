@@ -25,5 +25,28 @@
       "An absolutely-positioned decoration painted over the hero text — I shipped a screenshot-verified page that broke at sizes I never checked"
     ]
   },
-  "outcome": "You're riding it. Every session ends with a journal entry; every shipped project updates the map."
+  "flow": {
+    "lanes": [
+      {
+        "label": "Author",
+        "steps": [
+          "Edit JSON data — skills, projects, roadmap entries"
+        ]
+      },
+      {
+        "label": "Review",
+        "steps": [
+          "Agent code-review pass + local production build"
+        ]
+      },
+      {
+        "label": "Ship",
+        "steps": [
+          "git push → GitHub Actions builds and lints",
+          "Pages deploys; run watched until green"
+        ]
+      }
+    ]
+  },
+  "outcome": "You're riding it. Every session ends with a journal entry; every shipped project updates this map."
 }

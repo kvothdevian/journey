@@ -1,29 +1,64 @@
 {
   "slug": "podcastmaker",
-  "name": "Podcastmaker",
+  "name": "Gutenberg Essay Podcast Generator",
   "period": "2026",
   "status": "working-prototype",
-  "tagline": "An automated podcast production line in Python.",
+  "tagline": "Turns Project Gutenberg essays into two-host AI podcasts, publication-ready.",
   "repo": "https://github.com/kvothdevian/Podcastmaker",
   "live": null,
-  "stack": ["Python", "TTS voice synthesis", "audio mixing", "word-count analysis"],
-  "skills": ["Pipeline design", "TTS synthesis", "Audio mixing", "Usage tracking"],
-  "problem": "Producing a podcast episode involves many mechanical steps — scripting, voice generation, music beds, mixing, metadata — that should be a pipeline, not manual work.",
+  "stack": ["Python CLI", "Edge-TTS", "FFmpeg", "OpenRouter + Groq (Llama 3.3/3.1, Mixtral)", "BeautifulSoup4", "Requests"],
+  "skills": ["Pipeline design", "TTS synthesis", "Audio mixing", "LLM orchestration", "Web scraping", "Usage tracking"],
+  "problem": "Great essays are public domain but locked in silent text. I wanted a completely automated, zero-cost pipeline: pick a Gutenberg essay, get back a natural-sounding conversational podcast between two AI hosts — mixed, mastered to Spotify standards, and packaged with chapters, transcripts, and show notes.",
+  "flow": {
+    "lanes": [
+      {
+        "label": "Backend — Python CLI",
+        "steps": [
+          "User query — essay title or Book ID",
+          "extractor.py — scrape Gutenberg with fallback across 4 public mirrors",
+          "Clean text for TTS + fetch biographical context from Wikipedia"
+        ]
+      },
+      {
+        "label": "Script generation",
+        "steps": [
+          "script_generator.py — round-robin LLM rotation (OpenRouter + Groq)",
+          "Three-segment generation (Intro / Deep Dive / Outro) → script.json"
+        ]
+      },
+      {
+        "label": "Audio production & packaging",
+        "steps": [
+          "audio_generator.py — concurrent Edge-TTS rendering",
+          "mixer.py — FFmpeg silence-trim, 0.6s gaps, interruption overlaps, music ducking",
+          "metadata_generator.py — ID3v2 tags, Spotify chapters, WebVTT transcripts",
+          "Final MP3 + SEO show notes"
+        ]
+      }
+    ]
+  },
   "decisions": [
-    "Multi-stage pipeline: script_generator → audio_generator → mixer → metadata_generator",
-    "Usage tracker module from day one — watch API/resource consumption early",
-    "Pre-recorded interjections ('mhm', 'right') for natural listening feel",
-    "Pronunciation test script before committing to full TTS runs"
+    "Copyright-free Gutenberg texts only — no licensing questions, infinite source material",
+    "Edge-TTS over Azure/Google Cloud TTS — pay-as-you-go for a ~5,500-word episode was too expensive; Edge is free with natural neural voices",
+    "Round-robin multi-model rotation (Llama 3.3/3.1, Mixtral across OpenRouter + Groq) to survive free-tier rate limits",
+    "Script generated in 3 segments with history feeding forward — quality stays consistent where one-shot generation hit limits",
+    "FFmpeg for all audio surgery: trim silences, stitch with natural gaps, duck music under speech",
+    "Persistent usage log from day one — cumulative token and cost accounting per run"
   ],
   "learned": {
     "tried": [
-      "Treating one big script as separate stages with their own files — my first real orchestration shape",
-      "Testing TTS output on hard words before burning API quota on full episodes"
+      "Building it as a clean Python CLI using Antigravity for planning and execution — the whole pipeline runs as one command",
+      "A phonetic pronunciation map (PRONUNCIATION_MAP): 'Schopenhauer' → 'Showpenhower' before TTS ever sees it",
+      "Interruption detection: when a host says 'wait' or 'but', overlap the tracks by -200ms so conversation actually interrupts like real speech",
+      "Listener interjections ('mhm', 'yeah') mixed under the dialogue with music volume-ducking envelopes for broadcast feel"
     ],
     "broke": [
-      "I ran stages end-to-end without per-stage checks, so when audio came out wrong I couldn't tell which stage failed — debugging cost me more than building did",
-      "I ignored volume levels between generated speech and music until the mix was unlistenable; 'it compiles' is not 'it works' in audio"
+      "Gutenberg blocks standard bots and Gutendex API kept timing out — solved with direct mirror fetching by Book ID, after the frontend-first approach stalled",
+      "Essays don't follow any standard structure in Gutenberg books; I wrote h2/h3 header parsing for HTML files, regex (CHAPTER/ESSAY) for plain text, and a manual terminal-input fallback so bad input degrades gracefully instead of crashing",
+      "Free-tier rate limits killed one-shot script generation — redesigned into segmented generation; my first 'generate everything at once' instinct was the bottleneck",
+      "First mixes sounded robotic: overlapping speech and long dead pauses. Silence trimming + fixed 0.6s gaps made it sound human",
+      "TTS butchered philosopher names — verification runs on Schopenhauer's 'On Education' and Emerson's 'Self-Reliance' caught what code review alone never would"
     ]
   },
-  "outcome": "Working prototype generating complete episodes from a topic. First taste of agentic-style orchestration."
+  "outcome": "Working end-to-end generator verified on two real essays. Output is publication-ready: mastered MP3 with ID3 tags, Spotify chapters, WebVTT transcript, and show notes."
 }
