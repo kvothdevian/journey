@@ -1,0 +1,8 @@
+#!/bin/sh
+# Post-merge guard: dependencies must match the lockfile after every pull.
+echo "[post-merge] syncing dependencies to lockfile..."
+npm ci --silent || npm install || {
+  echo "[post-merge] WARN: dependency sync failed - run 'npm ci' manually."
+  exit 0
+}
+echo "[post-merge] dependencies in sync."

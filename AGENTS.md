@@ -83,18 +83,31 @@ so they work in any project. Setup details: `docs/skills.md`.
   git history of the whole journey.
 - No separate Learnings tab in the nav; do not reintroduce it without Aman.
 
-## Pipeline ritual (non-negotiable)
+## Pipeline ritual (mechanically enforced)
 
-1. **Dependency changes:** after adding/removing any package, delete
-   `node_modules` + regenerate the lockfile with a clean `npm install`.
-   CI runs `npm ci`, which fails on lock drift.
-2. **Node version:** pinned by `.nvmrc` and `engines.node`. Local, CI, everywhere.
-3. **Before every push:** run `npm run build` locally — it must pass.
+Hooks in `.githooks/` (active via `core.hooksPath`) make these rules physical:
+
+1. **Pre-push:** `npm run build` runs automatically — a red build cannot be pushed.
+2. **Post-merge:** `npm ci` syncs dependencies to the lockfile after every pull.
+   Never hand-edit package-lock.json; after adding/removing any dependency run
+   a clean reinstall locally and commit the regenerated lockfile.
+3. **Node version:** pinned by `.nvmrc` and `engines.node`. Local, CI, everywhere.
 4. **After every push:** immediately watch the workflow run (`gh run watch`).
    If it fails: STOP. Diagnose fully before making any other change.
    Never stack speculative fix commits.
 5. **Infra changes** (Pages settings, branch policies, default branch) are code:
    plan → apply → verify end-to-end once before moving on.
+
+## Stable pointer & rollback
+
+- After every deploy is verified live, move the marker:
+  `git tag -f stable && git push -f origin stable`
+- `stable` = last known-good deployed commit. Check anytime: `git log stable -1`.
+- **Rollback recipe** (if a live deploy breaks): revert the bad commits onto main
+  and push — Pages self-heals:
+  `git revert --no-commit <bad-sha>..HEAD && git commit -m "revert: bad release" && git push`
+- Re-cloning this repo? One-time hook activation:
+  `git config core.hooksPath .githooks`
 
 ## Site identity
 

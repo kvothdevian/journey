@@ -1,0 +1,9 @@
+#!/bin/sh
+# Pre-push gate: production build must pass before anything reaches GitHub.
+echo "[pre-push] running production build..."
+npm run build || {
+  echo "[pre-push] BUILD FAILED - push blocked."
+  echo "[pre-push] Fix locally, commit, then push again."
+  exit 1
+}
+echo "[pre-push] build OK."
