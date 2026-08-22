@@ -1,39 +1,65 @@
 ---
-// Themed flowchart: renders lanes + steps as a vertical signal chain.
+// Infographic pipeline diagram. Rules: design.md §5 + diagram-design skill.
+// flow = { title?, lanes: [{ label, steps: (string | {t, via})[] }] }
 const { flow } = Astro.props;
+
+const laneMarkers = ["○", "◇", "▢", "◯", "◆", "□"];
 
 let counter = 0;
 const seq = [];
 flow.lanes.forEach((lane, li) => {
-  seq.push({ type: "lane", label: lane.label });
-  lane.steps.forEach((step, si) => {
+  seq.push({ type: "lane", label: lane.label, marker: laneMarkers[li % laneMarkers.length], lc: li % 6 });
+  lane.steps.forEach((raw, si) => {
     counter += 1;
-    seq.push({ type: "step", n: counter, text: step });
+    const step = typeof raw === "string" ? { t: raw, via: undefined } : raw;
+    seq.push({ type: "step", n: counter, ...step });
     const isLastOverall = li === flow.lanes.length - 1 && si === lane.steps.length - 1;
-    if (!isLastOverall) seq.push({ type: "arrow" });
+    if (!isLastOverall) seq.push({ type: "gap" });
   });
 });
 ---
 
-<div class="flow">
-  {
-    seq.map((item) => {
-      if (item.type === "lane") {
+<div class="fig">
+  <p class="fig-title">{flow.title ?? "How data flows through the system"}</p>
+  <p class="fig-convention">reading direction: top → down · arrows are labeled hand-offs</p>
+
+  <div class="fig-body">
+    {
+      seq.map((item) => {
+        if (item.type === "lane") {
+          return (
+            <div class="fig-lane" style={`--lc:var(--l${item.lc});`}>
+              <span class="fig-marker" aria-hidden="true">{item.marker}</span>
+              {item.label}
+            </div>
+          );
+        }
+        if (item.type === "gap") {
+          return (
+            <div class="fig-join" aria-hidden="true">
+              <svg width="16" height="26" viewBox="0 0 16 26">
+                <line x1="8" y1="0" x2="8" y2="18" stroke="#201b14" stroke-width="2" />
+                <path d="M3 17 L8 25 L13 17 Z" fill="#201b14" />
+              </svg>
+            </div>
+          );
+        }
         return (
-          <div class="flow-lane-row">
-            <span class="flow-lane-pill">{item.label}</span>
+          <div class="fig-node">
+            <span class="fig-num">{String(item.n).padStart(2, "0")}</span>
+            <div class="fig-card">
+              <span class="fig-text">{item.t}</span>
+              {item.via && <span class="fig-via">→ {item.via}</span>}
+            </div>
           </div>
         );
-      }
-      if (item.type === "arrow") {
-        return <div class="flow-arrow">↓</div>;
-      }
-      return (
-        <div class="flow-step">
-          <span class="flow-n">{String(item.n).padStart(2, "0")}</span>
-          <span class="flow-txt">{item.text}</span>
-        </div>
-      );
-    })
-  }
+      })
+    }
+  </div>
+
+  <div class="fig-legend">
+    <span><i>○</i> stage group</span>
+    <span><b>01</b> sequence number</span>
+    <span><i>↓</i> hand-off, verb-labeled where it matters</span>
+  </div>
 </div>

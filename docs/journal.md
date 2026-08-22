@@ -5,6 +5,28 @@
 
 ---
 
+## 2026-08-22 · design.md system + infographic flows + unified ordering
+
+**Done:**
+- Authored `design.md` per Google's DESIGN.md pattern: identity/principles,
+  full token tables, component contracts, do/don'ts, diagram rules (§5),
+  and a review log (§6). AGENTS.md now binds all UI work to it.
+- Applied §6 quick wins: muted text darkened to #5F5648 (AA contrast).
+- Installed `diagram-design` skill; rebuilt FlowDiagram as an infographic:
+  descriptive title, stated reading convention, lane markers (○◇▢ shapes pair
+  with color for grayscale safety), numbered nodes on a spine rail, SVG arrow
+  hand-offs with verb labels (`via` fields), legend footer.
+- Unified project ordering: explicit `order` field (journey 1 → fmcg 4); home
+  and /projects now sort identically; hardcoded This-Site card removed.
+
+**Learned:**
+- My own edit duplicated `routeColors` across frontmatter blocks — esbuild caught
+  it instantly. Symbol errors are the cheap kind; silent glob failures are the expensive kind.
+
+**Next:** Aman reviews infographics vs PDF charts; then Phase 0 quiz.
+
+---
+
 ## 2026-08-22 · Case studies v2 — PDF-driven depth + /projects fix
 
 **Done:**

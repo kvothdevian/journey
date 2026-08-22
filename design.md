@@ -1,0 +1,107 @@
+# design.md — अ Man Learns Things
+
+> Single source of visual truth. Every AI session doing UI work in ANY project of
+> mine should read this file first and conform. Structure follows Google's
+> DESIGN.md pattern: identity → tokens → components → rules → review notes.
+
+## 1. Identity
+
+- **Concept:** Transit Map — wayfinding-signage aesthetics applied to a learning
+  journey. Paper surfaces, ink linework, six saturated route colors.
+- **Voice:** honest, first-person, progress-over-polish. Plain verbs. No hype.
+- **Audience:** recruiters/collaborators (portfolio) + Aman (revision deck).
+
+### Principles
+1. **Paper first.** Light warm surfaces; ink carries structure, not fills.
+2. **Color routes, never decorates.** Saturated colors mark *lines/phases*;
+   they are information, not garnish.
+3. **Shape + label over color alone** (~8% of men are colorblind; grayscale must work).
+4. **Metaphor discipline:** transit vocabulary may appear ONLY inside the skill-tree
+   visual and its legend. Everywhere else: plain words ("View projects", not "lines").
+5. **Zero blue.** No blue hues anywhere in any state.
+
+## 2. Tokens
+
+### Surfaces
+| Token | Value | Use |
+|---|---|---|
+| `--paper` | `#F6F1E7` | page background |
+| `--paper-raised` | `#FFFDF7` | cards, tickets, station nodes |
+| `--ink` | `#201B14` | text, borders, primary buttons |
+| `--muted` | `#6F6455` | secondary text (≥4.5:1 on paper) |
+| `--line` | `#E4DAC8` | hairline dividers |
+| `--line-strong` | `#CBBFA9` | dashed rules, ghost borders |
+
+### Route lines (phase palette)
+| Token | Hex | Phase |
+|---|---|---|
+| `--l0` | `#E8890C` saffron | 0 Agent Workflow |
+| `--l1` | `#D9573F` coral | 1 Systems Literacy |
+| `--l2` | `#7A8C3F` olive | 2 Full Product Stack |
+| `--l3` | `#1F9D6E` jade | 3 Agentic Engineering |
+| `--l4` | `#8E5BA6` plum | 4 Product Practice |
+| `--l5` | `#C2455A` rose | 5 Ship & Monetize |
+
+Status colors reuse route colors: live/learned = `--l3`, learning/in-progress =
+`--l0`, working-prototype/broke = `--l1`, archived/locked = `--muted`.
+Never introduce new hues; never use red/green as the only distinction (pair with shape/label).
+
+### Typography
+| Role | Face | Weight/Notes |
+|---|---|---|
+| Display | Archivo Variable (`font-stretch: 110%`) | 800–900, tight tracking (-0.01em) |
+| Devanagari glyph | Noto Sans Devanagari **900** via `.deva` span | `font-size: 1.08em` optical fix — ALWAYS wrap अ in `.deva` |
+| Body | Instrument Sans Variable | 400–600 |
+| Data/labels | JetBrains Mono | 400/700, lowercase nav, uppercase plates |
+
+Scale: h1 clamp(2rem→2.9rem) · h2 1.35rem · h3 1.12rem · body 16.5px/1.65 ·
+mono-small 0.72–0.85rem. Line-height ≥ 1.55 for body.
+
+### Space & shape
+- Radius scale: 999px (pills) · 12–14px (cards/shells) · 8–10px (buttons/steps)
+- Spacing: 4px base rhythm; section gap `3rem` top; card padding ~1.15–1.4rem
+- Elevation (offset-print shadows, ink at low alpha):
+  - sm `3px 3px 0 var(--line-strong)` (buttons rest)
+  - md `5px 5px 0 rgba(32,27,20,.9)` (cards hover)
+  - lg `6px 6px 0 rgba(32,27,20,.12)` (large shells at rest)
+
+## 3. Components (contracts)
+
+- **work-card** — project tile. Top border 6px route-color OR left border variant;
+  route-plate mono badge; hover lifts -3/-4px with md shadow. Don't stack two
+  accent borders; don't put body text in route colors.
+- **badge** — status pill, mono uppercase, 1.5px currentColor ring, dot prefix.
+  Status→class map is fixed (live/learning/working-prototype/archived/locked).
+- **chip** — neutral fact pill (skills, tags); ink border, paper-raised bg.
+- **btn-primary / btn-ghost** — 2px ink border, radius 8px; hover = translate(-2,-2)+shadow.
+  One primary per view.
+- **FlowDiagram** — infographic pipeline. Rules below in §5.
+- **ticket** — learning entry: perforated left rail + अ mark; one lesson per ticket.
+- **station-card / tree map** — metro map lives only on /skill-tree.
+- **roundel** — logo lockup: ink ring + bar + white अ. Never recolor.
+
+## 4. Do / Don't
+
+DO: semantic HTML · visible `:focus-visible` outlines (3px ink) · tap targets ≥38px ·
+`prefers-reduced-motion` kills transforms/transitions · mobile ≤640px single-column flows.
+
+DON'T: blue anything · centered-text walls · more than one primary CTA per view ·
+metaphor words outside the skill tree · decorative absolutely-positioned elements
+without explicit z-index layering (v2 regression) · raw machine slugs in UI.
+
+## 5. Diagram rules (from diagram-design skill)
+
+Title states what the diagram shows · arrows carry verb phrases ("hands posts to")
+· one direction convention (top→down data flow), stated · lanes group stages,
+each lane one accent color + geometric marker (○ collect ◇ process ▢ publish) ·
+legend whenever shapes/colors encode meaning · numbers sequence every step ·
+complementary text never repeats what nodes say.
+
+## 6. Review log (findings while auditing this theme)
+
+| Finding | Severity | Action |
+|---|---|---|
+| Muted text 4.3:1 on paper — below AA at small sizes | High | darkened to `#6F6455`→`#5F5648`; re-check future grays |
+| Ad-hoc spacing values across sections | Medium | adopt 4px rhythm for new work; legacy tolerated |
+| Two competing shadow styles pre-dated tokens | Low | unified into elevation scale above |
+| No per-component focus styles beyond global outline | Low | global 3px ink outline acceptable; revisit if custom controls added |

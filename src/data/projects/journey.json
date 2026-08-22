@@ -6,7 +6,13 @@
   "tagline": "This site. Portfolio + revision place + proof of method.",
   "repo": "https://github.com/kvothdevian/journey",
   "live": "https://kvothdevian.github.io/journey/",
-  "stack": ["Astro", "JSON data model", "GitHub Actions", "GitHub Pages", "OpenCode agent skills"],
+  "stack": [
+    "Astro",
+    "JSON data model",
+    "GitHub Actions",
+    "GitHub Pages",
+    "OpenCode agent skills"
+  ],
   "problem": "Learning in public needs one place that is simultaneously portfolio for others and revision tool for me — and updating it must cost minutes, not hours.",
   "decisions": [
     "Everything data-driven: progress updates are JSON edits = git commits = journey history",
@@ -26,27 +32,38 @@
     ]
   },
   "flow": {
+    "title": "Every update follows one loop",
     "lanes": [
       {
         "label": "Author",
         "steps": [
-          "Edit JSON data — skills, projects, roadmap entries"
+          {
+            "t": "Edit JSON data — skills, projects, roadmap",
+            "via": "changes are verified by"
+          }
         ]
       },
       {
         "label": "Review",
         "steps": [
-          "Agent code-review pass + local production build"
+          {
+            "t": "Agent review pass + local production build",
+            "via": "green build is shipped by"
+          }
         ]
       },
       {
         "label": "Ship",
         "steps": [
-          "git push → GitHub Actions builds and lints",
-          "Pages deploys; run watched until green"
+          {
+            "t": "git push → GitHub Actions builds and lints",
+            "via": "artifact deploys via"
+          },
+          "GitHub Pages serves the new site"
         ]
       }
     ]
   },
-  "outcome": "You're riding it. Every session ends with a journal entry; every shipped project updates this map."
+  "outcome": "You're riding it. Every session ends with a journal entry; every shipped project updates this map.",
+  "order": 1
 }
