@@ -1,7 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import skills from "../data/skills.json";
-import roadmap from "../data/roadmap.json";
 
 const projectMods = import.meta.glob("../data/projects/*.json", { eager: true });
 const projects = Object.values(projectMods)
@@ -11,13 +10,9 @@ const projects = Object.values(projectMods)
 
 const base = import.meta.env.BASE_URL;
 
-const learned = skills.nodes.filter((n) => n.status === "learned").length;
-const learning = skills.nodes.filter((n) => n.status === "learning").length;
-const activePhase = roadmap.phases.find((p) => p.status === "in-progress");
+const learned = skills.nodes.filter((n) => n.status === "learned").map((n) => n.name);
 
 const routeColors = ["var(--l0)", "var(--l1)", "var(--l2)", "var(--l3)", "var(--l4)", "var(--l5)"];
-
-const learningNames = skills.nodes.filter((n) => n.status === "learning").map((n) => n.name);
 
 const milestones = [
   { title: "FMCG Insights Mailer", body: "First automation — a Python script mailing daily FMCG insights." },
@@ -30,13 +25,10 @@ const milestones = [
 <Layout>
   <section class="hero">
     <div class="hero-inner">
-      <p class="board-strip">
-        BUILDING IN PUBLIC · PHASE {activePhase?.id} ACTIVE
-      </p>
       <h1 class="hero-title"><span class="deva">अ</span> Man<br />Learns Things</h1>
       <p class="hero-sub">
-        I'm Aman — exploring how this AI thing works and whether it can cure my boredom.
-        <strong>I write the specs and review the work; AI agents write the code.</strong>
+        I'm Aman — exploring how this AI thing works and whether it can cure my boredom.{" "}
+        <strong>I write the specs and review the work; AI agents write the code.</strong>{" "}
         Every project below was made that way.
       </p>
       <div class="cta-row">
@@ -44,16 +36,6 @@ const milestones = [
         <a class="btn btn-ghost" href="https://github.com/kvothdevian">GitHub ↗</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/aman-yadav-jaipur/">LinkedIn ↗</a>
       </div>
-    </div>
-
-    <div class="stat-strip">
-      <span><b>{learned}</b> skills learned</span>
-      <span class="sep">·</span>
-      <span><b>{learning}</b> in progress</span>
-      <span class="sep">·</span>
-      <span><b>{projects.length + 1}</b> projects shipped</span>
-      <span class="sep">·</span>
-      <span>phase <b>{activePhase?.id}</b> active — {activePhase?.title.toLowerCase()}</span>
     </div>
   </section>
 
@@ -84,9 +66,9 @@ const milestones = [
     </a>
   </div>
 
-  <h2>Currently learning</h2>
+  <h2>Skills Learned</h2>
   <div class="chip-cloud" style="margin-top:0.9rem;">
-    {learningNames.map((name) => <span class="chip">{name}</span>)}
+    {learned.map((name) => <span class="chip">{name}</span>)}
   </div>
   <p class="muted" style="font-size:0.9rem;">
     The full picture of what's done, in progress, and locked lives on the{" "}
