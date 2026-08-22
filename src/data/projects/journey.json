@@ -38,7 +38,7 @@
         "label": "Author",
         "steps": [
           {
-            "t": "Edit JSON data — skills, projects, roadmap",
+            "t": "Edit JSON data - skills, projects, roadmap",
             "via": "changes are verified by"
           }
         ]
@@ -56,7 +56,7 @@
         "label": "Ship",
         "steps": [
           {
-            "t": "git push → GitHub Actions builds and lints",
+            "t": "git push - GitHub Actions builds and lints",
             "via": "artifact deploys via"
           },
           "GitHub Pages serves the new site"
