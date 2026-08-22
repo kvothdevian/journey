@@ -5,59 +5,74 @@
 > times: teach, offer options with tradeoffs, challenge weak reasoning, quiz at
 > milestones. Track progress in `src/data/roadmap.json` (rendered on /roadmap).
 
-**Builder profile:** Aman — beginner-to-intermediate, AI-assisted builds only
-(specs + review, no hand-writing code). Goal: builder-product-person shipping his
-own products. Existing base: Kpop aggregator (RSS → LLM → Next.js → Vercel),
-Podcastmaker (Python TTS pipeline), FMCG scripts.
+**Builder profile:** Aman — ships real products via AI agents (specs + review,
+no hand-written code). Goal: builder-product-person with growth and measurement
+craft. Everything on the path is **$0** unless revenue exists first.
+Existing base: Kpop aggregator, Gutenberg Podcast Generator, FMCG mailer,
+this journey site.
 
 ---
 
-## Phase 0 — Agent Workflow Mastery ✅ IN PROGRESS
-Learn to direct coding agents like a senior engineer directs juniors.
-- [x] GitHub CLI authenticated, skills installed
-- [x] `journey` repo created with AGENTS.md governance
-- [ ] Journey site live on GitHub Pages with CI/CD  ← current milestone
-- [ ] First full branch → PR → code-review skill → merge cycle completed
-- [ ] Can explain every part of the deploy workflow
+## Line 0 — Agent Workflow Mastery · IN PROGRESS
+Direct coding agents like a senior engineer directs juniors. Mechanical gates installed.
+- [x] GitHub CLI authenticated; agent skills installed globally
+- [x] journey repo live with AGENTS.md governance + design.md system
+- [x] Site on GitHub Pages with CI/CD
+- [x] Branch → PR → review → merge cycle habitual
+- [x] Mechanical gates: pre-push build, post-merge deps, stable tag
+- [ ] Can explain every part of the deploy workflow unprompted
 
-## Phase 1 — Systems Literacy (read, don't write)
-- [ ] HTTP/REST/JSON fluency — can trace a request through Kpop's stack
-- [ ] Data modeling basics — entities, relations, why schema-first
-- [ ] Auth concepts — sessions vs JWT vs OAuth
-- [ ] Debug one production bug purely from logs
-- [ ] Checkpoint: draw own project's architecture from memory
+## Line 1 — Systems Literacy · LOCKED
+Fluency in how web systems work — enough to spec and verify, not to hand-write.
+- [ ] Trace one request end-to-end through the Kpop stack, drawn from memory
+- [ ] Design a schema first for a real feature before any prompt is written
+- [ ] Auth concepts explained back: sessions vs JWT vs OAuth, with a use case each
+- [ ] Debug one production issue purely from logs and traces
 
-## Phase 2 — Full Product Stack
-One real multi-user product skeleton (the layer no existing project has).
-- [ ] Postgres via Supabase/Neon — schema design first
-- [ ] Auth (Clerk or NextAuth)
-- [ ] Stripe test-mode checkout
-- [ ] Analytics (PostHog free tier)
-- [ ] Checkpoint: deployed app where 5 real people sign up and use core flows
+## Line 2 — Build to Ship · LOCKED
+A real multi-user product skeleton — state, users, persistence, payments, all free-tier.
+- [ ] Supabase/Neon Postgres schema designed before any code
+- [ ] Clerk or Supabase Auth wired into an app
+- [ ] Stripe test-mode checkout completed by a stranger
+- [ ] Landing page shipped; copy tested against a second variant
+- [ ] PostHog events capturing activation moments
+- [ ] 5 real people sign up and complete the core flow
 
-## Phase 3 — Agentic Engineering
-From "call an LLM" to real agents. Vehicle: rebuild FMCG as autonomous analyst.
-- [ ] Tool/function calling, structured outputs
-- [ ] RAG: embeddings + vector DB
-- [ ] MCP server exposure
-- [ ] Orchestration (LangGraph or OpenAI Agents SDK)
-- [ ] Evals — measurable output quality improving over ≥3 iterations
-- [ ] Checkpoint: defend why each pipeline step should/shouldn't be an agent
+## Line 3 — Find Users · LOCKED
+Distribution learned as a craft: positioning, channels, launch, owned audience.
+- [ ] Positioning statement drafted and grilled by 5 outsiders
+- [ ] 10 genuine community contributions (not link drops) across HN/IH/Reddit
+- [ ] 20 personalized cold outreach messages sent; ≥2 replies earned
+- [ ] Newsletter live with first issue published to ≥25 subscribers
+- [ ] Product Hunt launch kit ready: assets, hunter, timing plan
 
-## Phase 4 — Product Practice (parallel track, ongoing)
-- [ ] 5+ user interviews on a shipped thing
-- [ ] One full PRD that drove a shipped feature
-- [ ] Weekly build-in-public post habit
-- [ ] Metrics-driven pivot decision, articulated in writing
+## Line 4 — Measure & Learn · LOCKED
+Growth decided by funnels and cohorts, not feelings.
+- [ ] AARRR dashboard live on PostHog free tier
+- [ ] North Star metric named and defended in writing
+- [ ] Cohort retention reviewed weekly for 4 consecutive weeks
+- [ ] 5 support conversations synthesized into an insight doc
+- [ ] One pricing experiment run and documented
+- [ ] One RICE call made that killed a feature you loved
 
-## Phase 5 — Capstone: Ship & Monetize
-- [ ] Real users → waitlist → launch
-- [ ] Stripe live payments
-- [ ] Checkpoint: first paying customer OR 100 signups
+## Line 5 — Electives · Agentic Edge · OPTIONAL
+Differentiators that never block shipping — picked up when curiosity wins.
+- [ ] Structured outputs used in a real production task
+- [ ] RAG prototype over own documents working end-to-end
+- [ ] Eval suite showing measurable improvement across 3 runs
+- [ ] FMCG analyst agent running autonomously, exposed via MCP
+
+## Line 6 — Ship & Monetize · LOCKED
+One product with real users, live revenue, and evidence of retention.
+- [ ] Waitlist live and collecting emails
+- [ ] Launch executed with post-launch retro written
+- [ ] First paying customer OR 100 signups
+- [ ] One measured retention improvement shipped
 
 ---
 
-## Continuous habits (every phase)
+## Continuous habits (every line)
 - Every project public with proper README; archive dead forks
 - Session journal updated in `docs/journal.md`
 - Skill tree updated when projects ship
+- `stable` tag moved after every verified deploy

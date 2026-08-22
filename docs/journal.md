@@ -5,6 +5,31 @@
 
 ---
 
+## 2026-08-22 · Content v2 (researched) + radial skill web + kanban roadmap
+
+**Done:**
+- Researched PM roadmaps (roadmap.sh/Coursera/course-careers), indie-hacker
+  stacks (IH/Ahrefs/whatpeopleuse), growth frameworks (AARRR/Bullseye) before
+  touching files.
+- skills.json v2: 7 lines - Find Users and Measure & Learn added as full phases;
+  agentic compressed to a 3-node electives line per Aman; SQL basics added;
+  every node names its $0 resource/tool.
+- roadmap.json v2 + ROADMAP.md: measurable checkpoints ("20 personalized outreach
+  messages; >=2 replies earned", "AARRR dashboard live on PostHog").
+- Skill tree rebuilt as radial constellation: root at center, spiral arms per
+  phase, cross-phase prereq chords, zoom controls, accessible details key.
+- Roadmap page rebuilt as status kanban (Done / In Transit / Not Yet Built)
+  with sequence ribbon so order survives the board.
+- design.md identity refreshed: dropped train branding, kept palette/typography/
+  grammar; constellation + kanban contracts documented.
+
+**Learned:**
+- Aman's instinct was right: the metro map optimized for MY aesthetic instead of
+  his readability. Radial web + kanban serve comprehension first, style second -
+  and still look like the same site because tokens never changed.
+
+---
+
 ## 2026-08-22 · Project-page contract: future-proofing the format
 
 **Done:**

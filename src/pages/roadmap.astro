@@ -2,29 +2,76 @@
 import Layout from "../layouts/Layout.astro";
 import roadmap from "../data/roadmap.json";
 
-const routeColors = ["var(--l0)", "var(--l1)", "var(--l2)", "var(--l3)", "var(--l4)", "var(--l5)"];
+const ROUTE = ["#E8890C", "#D9573F", "#7A8C3F", "#1F9D6E", "#8E5BA6", "#C2455A", "#A47631"];
+const color = (i: number) => ROUTE[i % ROUTE.length];
+
+const cards = roadmap.phases.flatMap((p) =>
+  p.checkpoints.map((c) => ({
+    text: c.text,
+    done: c.done,
+    pid: p.id,
+    title: p.title,
+    phaseStatus: p.status,
+  }))
+);
+
+const columns = [
+  { key: "done", label: "Done", icon: "✓", items: cards.filter((c) => c.done) },
+  {
+    key: "transit",
+    label: "In Transit",
+    icon: "◐",
+    items: cards.filter((c) => !c.done && (c.phaseStatus === "in-progress" || c.phaseStatus === "optional")),
+  },
+  {
+    key: "next",
+    label: "Not Yet Built",
+    icon: "○",
+    items: cards.filter((c) => !c.done && c.phaseStatus !== "in-progress" && c.phaseStatus !== "optional"),
+  },
+];
 ---
 
 <Layout title="Roadmap · अ Man Learns Things">
   <h1>Roadmap</h1>
   <p class="page-intro">
-    Six planned lines. Filled stops are done; hollow stops are ahead.
+    Seven lines from agent workflow to first revenue — tracked by state, not dates.
+    Cards carry their line number so sequence survives the board.
   </p>
 
-  {
-    roadmap.phases.map((phase, i) => (
-      <section class="route-block" style={`--route-color:${routeColors[i]};`}>
-        <h2>
-          Line {phase.id} — {phase.title}
-          <span class={`badge ${phase.status}`}>{phase.status.replace("-", " ")}</span>
-        </h2>
-        <p class="route-goal">{phase.goal}</p>
-        <ul class="checklist">
-          {phase.checkpoints.map((c) => (
-            <li class={c.done ? "done" : ""}><span class="txt">{c.text}</span></li>
+  <div class="seq-ribbon">
+    {
+      roadmap.phases.map((phase, i) => (
+        <span
+          class={`seq-chip ${phase.status === "in-progress" ? "active" : ""}`}
+          style={`--lc:${color(i)};`}
+          title={phase.title}
+        >
+          L{phase.id}
+        </span>
+      ))
+    }
+    <span class="seq-note">sequence L0 → L6</span>
+  </div>
+
+  <div class="kanban">
+    {
+      columns.map((col) => (
+        <section class={`kb-col kb-${col.key}`}>
+          <header>
+            <span class="kb-icon">{col.icon}</span>
+            <h2>{col.label}</h2>
+            <b>{col.items.length}</b>
+          </header>
+          {col.items.map((item) => (
+            <article class="kb-card" style={`--lc:${color(item.pid)};`}>
+              <span class="route-plate">L{item.pid}</span>
+              <p>{item.text}</p>
+            </article>
           ))}
-        </ul>
-      </section>
-    ))
-  }
+          {col.items.length === 0 && <p class="kb-empty">nothing here yet</p>}
+        </section>
+      ))
+    }
+  </div>
 </Layout>

@@ -116,8 +116,8 @@ Hooks in `.githooks/` (active via `core.hooksPath`) make these rules physical:
 ## Site identity
 
 - Title: **अ Man Learns Things** (the Hindi letter अ plays on "Aman"/"a man")
-- Visual identity: **Transit Map** — warm paper theme, metro-map skill tree,
-  roundel logo, route-line project cards, ticket-style learnings. No blue.
+- Visual identity: **Paper & Ink** — warm paper theme, radial skill-web, boxed
+  flowcharts, kanban roadmap. No blue. `design.md` (repo root) is binding.
 - **`design.md` (repo root) is the binding design system** — tokens, component
   contracts, and don'ts. Read it BEFORE any UI change; conform; record theme
   review findings in its §6 log.

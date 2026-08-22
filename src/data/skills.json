@@ -1,12 +1,13 @@
 {
-  "updated": "2026-08-21",
+  "updated": "2026-08-22",
   "phases": [
-    { "id": 0, "name": "Agent Workflow", "color": "#f97316" },
-    { "id": 1, "name": "Systems Literacy", "color": "#eab308" },
-    { "id": 2, "name": "Full Product Stack", "color": "#22c55e" },
-    { "id": 3, "name": "Agentic Engineering", "color": "#06b6d4" },
-    { "id": 4, "name": "Product Practice", "color": "#a78bfa" },
-    { "id": 5, "name": "Ship & Monetize", "color": "#f43f5e" }
+    { "id": 0, "name": "Agent Workflow", "color": "#E8890C" },
+    { "id": 1, "name": "Systems Literacy", "color": "#D9573F" },
+    { "id": 2, "name": "Build to Ship", "color": "#7A8C3F" },
+    { "id": 3, "name": "Find Users", "color": "#1F9D6E" },
+    { "id": 4, "name": "Measure & Learn", "color": "#8E5BA6" },
+    { "id": 5, "name": "Electives - Agentic Edge", "color": "#C2455A" },
+    { "id": 6, "name": "Ship & Monetize", "color": "#A47631" }
   ],
   "nodes": [
     {
@@ -80,34 +81,7 @@
       "description": "Requests, responses, status codes, tracing a call through a stack",
       "requires": ["git"],
       "status": "learning",
-      "evidence": "Kpop aggregator uses RSS + LLM APIs"
-    },
-    {
-      "id": "data-modeling",
-      "name": "Data Modeling",
-      "phase": 1,
-      "description": "Entities, relations, schema-first thinking",
-      "requires": [],
-      "status": "locked",
-      "evidence": null
-    },
-    {
-      "id": "auth-concepts",
-      "name": "Auth Concepts",
-      "phase": 1,
-      "description": "Sessions vs JWT vs OAuth",
-      "requires": ["http-rest"],
-      "status": "locked",
-      "evidence": null
-    },
-    {
-      "id": "debugging-logs",
-      "name": "Debugging from Logs",
-      "phase": 1,
-      "description": "Diagnosing production issues without guessing",
-      "requires": [],
-      "status": "locked",
-      "evidence": null
+      "evidence": "Kpop aggregator runs on RSS + LLM APIs"
     },
     {
       "id": "secrets-hygiene",
@@ -118,12 +92,57 @@
       "status": "learning",
       "evidence": null
     },
+    {
+      "id": "sql-basics",
+      "name": "SQL Basics",
+      "phase": 1,
+      "description": "Pull your own numbers without waiting on anyone. $0: SQLite locally or Supabase SQL editor",
+      "requires": [],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "data-modeling",
+      "name": "Data Modeling",
+      "phase": 1,
+      "description": "Entities, relations, schema-first thinking",
+      "requires": ["sql-basics"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "auth-concepts",
+      "name": "Auth Concepts",
+      "phase": 1,
+      "description": "Sessions vs JWT vs OAuth - know what you're asking agents to build",
+      "requires": ["http-rest"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "debugging-logs",
+      "name": "Debugging from Logs",
+      "phase": 1,
+      "description": "Diagnosing production issues from traces, not vibes",
+      "requires": [],
+      "status": "locked",
+      "evidence": null
+    },
 
+    {
+      "id": "prd-specs",
+      "name": "PRDs & Specs",
+      "phase": 2,
+      "description": "Decision records agents can build from: problem, user, success metric, explicit non-goals",
+      "requires": ["spec-writing"],
+      "status": "locked",
+      "evidence": null
+    },
     {
       "id": "postgres",
       "name": "Postgres (Supabase)",
       "phase": 2,
-      "description": "Real database behind a real product",
+      "description": "Real database behind a real product. $0 Supabase/Neon free tiers",
       "requires": ["data-modeling"],
       "status": "locked",
       "evidence": null
@@ -132,7 +151,7 @@
       "id": "auth-real",
       "name": "Auth in Production",
       "phase": 2,
-      "description": "Clerk or NextAuth wired into an app",
+      "description": "Clerk or Supabase Auth wired into an app. Free to 10k MAU",
       "requires": ["auth-concepts"],
       "status": "locked",
       "evidence": null
@@ -141,16 +160,34 @@
       "id": "payments",
       "name": "Payments (Stripe)",
       "phase": 2,
-      "description": "Checkout flows, test mode → live",
+      "description": "Checkout flows in test mode - $0 until revenue exists",
       "requires": ["postgres"],
       "status": "locked",
       "evidence": null
     },
     {
-      "id": "analytics",
-      "name": "Analytics",
+      "id": "landing-pages",
+      "name": "Landing Pages",
       "phase": 2,
-      "description": "Funnels, retention, event tracking",
+      "description": "Ship a page that states problem, promise, proof. $0 static hosting",
+      "requires": ["astro"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "onboarding-activation",
+      "name": "Onboarding & Activation",
+      "phase": 2,
+      "description": "First-run experience that gets a stranger to their aha moment fast",
+      "requires": ["landing-pages"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "analytics-setup",
+      "name": "Analytics Setup",
+      "phase": 2,
+      "description": "Event tracking wired before launch. $0 PostHog free tier",
       "requires": ["http-rest"],
       "status": "locked",
       "evidence": null
@@ -159,8 +196,154 @@
       "id": "multi-user-app",
       "name": "Multi-user Product",
       "phase": 2,
-      "description": "The capstone of phase 2: state + users + persistence",
+      "description": "State + users + persistence: the capstone of building basics",
       "requires": ["postgres", "auth-real"],
+      "status": "locked",
+      "evidence": null
+    },
+
+    {
+      "id": "positioning",
+      "name": "Positioning & Messaging",
+      "phase": 3,
+      "description": "Value proposition canvas: who it's for, what it replaces, why now. $0 worksheets",
+      "requires": [],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "copywriting",
+      "name": "Copywriting Fundamentals",
+      "phase": 3,
+      "description": "Headlines that pass the 'clarity beats clever' test. $0 Marketing Examples",
+      "requires": [],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "user-interviews",
+      "name": "User Interviews (JTBD)",
+      "phase": 3,
+      "description": "Ask about past behavior, not future promises. $0 YC Startup School",
+      "requires": [],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "build-in-public",
+      "name": "Build in Public",
+      "phase": 3,
+      "description": "Weekly shipping updates as distribution, not diary",
+      "requires": [],
+      "status": "learning",
+      "evidence": "This site + weekly posts"
+    },
+    {
+      "id": "landing-conversion",
+      "name": "Landing Conversion",
+      "phase": 3,
+      "description": "Turn page visits into signups; measure, tweak, repeat",
+      "requires": ["landing-pages", "copywriting"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "bullseye-channels",
+      "name": "Channel Selection (Bullseye)",
+      "phase": 3,
+      "description": "Test cheap, focus on what pulls. $0 Traction book summaries",
+      "requires": ["positioning"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "community-play",
+      "name": "Community Play",
+      "phase": 3,
+      "description": "Contribute first, link later: HN / Indie Hackers / Reddit norms",
+      "requires": ["build-in-public"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "launch-mechanics",
+      "name": "Launch Mechanics",
+      "phase": 3,
+      "description": "Product Hunt + launch-day playbook: assets, hunter, timing",
+      "requires": ["landing-conversion"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "email-newsletter",
+      "name": "Email & Newsletter",
+      "phase": 3,
+      "description": "Owned audience beats rented reach. $0 Resend/Beehiiv free tiers",
+      "requires": ["landing-conversion"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "cold-outreach",
+      "name": "Cold Outreach",
+      "phase": 3,
+      "description": "Personalized, short, useful - or don't send it",
+      "requires": ["positioning", "copywriting"],
+      "status": "locked",
+      "evidence": null
+    },
+
+    {
+      "id": "aarrr-metrics",
+      "name": "AARRR Pirate Metrics",
+      "phase": 4,
+      "description": "Acquisition, Activation, Retention, Referral, Revenue - find the leak. $0 guides",
+      "requires": [],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "north-star",
+      "name": "North Star Metric",
+      "phase": 4,
+      "description": "One number that captures delivered value; guardrails around it",
+      "requires": ["aarrr-metrics"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "funnel-cohorts",
+      "name": "Funnel & Cohort Reading",
+      "phase": 4,
+      "description": "Where users drop, which ones stay. $0 PostHog free tier",
+      "requires": ["analytics-setup", "aarrr-metrics"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "support-research",
+      "name": "Support as Research",
+      "phase": 4,
+      "description": "Every support conversation is an interview you didn't schedule. Crisp free tier",
+      "requires": ["user-interviews"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "pricing-experiments",
+      "name": "Pricing Experiments",
+      "phase": 4,
+      "description": "Test willingness to pay early with test-mode checkouts",
+      "requires": ["payments"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "prioritization-rice",
+      "name": "Prioritization (RICE)",
+      "phase": 4,
+      "description": "Reach, Impact, Confidence, Effort - defend every yes and no",
+      "requires": ["prd-specs"],
       "status": "locked",
       "evidence": null
     },
@@ -168,119 +351,64 @@
     {
       "id": "llm-apis",
       "name": "LLM APIs",
-      "phase": 3,
-      "description": "Prompting, structured outputs, cost awareness",
+      "phase": 5,
+      "description": "Elective edge: prompting, structured outputs, cost awareness",
       "requires": ["http-rest"],
       "status": "learned",
-      "evidence": "Kpop uses Qwen via OpenRouter for summarization"
+      "evidence": "Kpop uses Qwen via OpenRouter"
     },
     {
       "id": "tool-calling",
       "name": "Tool Calling",
-      "phase": 3,
-      "description": "Functions agents can invoke reliably",
+      "phase": 5,
+      "description": "Elective edge: functions agents invoke reliably",
       "requires": ["llm-apis"],
       "status": "learning",
       "evidence": "Podcastmaker pipeline stages"
     },
     {
-      "id": "rag",
-      "name": "RAG",
-      "phase": 3,
-      "description": "Embeddings, vector search, grounding answers",
-      "requires": ["llm-apis"],
-      "status": "locked",
-      "evidence": null
-    },
-    {
-      "id": "mcp",
-      "name": "MCP Servers",
-      "phase": 3,
-      "description": "Exposing tools any agent can use",
+      "id": "rag-evals",
+      "name": "RAG + Evals",
+      "phase": 5,
+      "description": "Elective edge: grounding answers + measuring quality over iterations",
       "requires": ["tool-calling"],
       "status": "locked",
       "evidence": null
     },
     {
-      "id": "orchestration",
-      "name": "Agent Orchestration",
-      "phase": 3,
-      "description": "Multi-step graphs, retries, human-in-the-loop",
-      "requires": ["tool-calling"],
-      "status": "locked",
-      "evidence": null
-    },
-    {
-      "id": "evals",
-      "name": "Evals",
-      "phase": 3,
-      "description": "Measuring agent output quality over iterations",
-      "requires": ["orchestration"],
-      "status": "locked",
-      "evidence": null
-    },
-    {
-      "id": "fmcg-agent",
+      "id": "agent-fmcg",
       "name": "FMCG Analyst Agent",
-      "phase": 3,
-      "description": "Autonomous research agent rebuild of the FMCG scripts",
-      "requires": ["orchestration", "evals", "rag"],
+      "phase": 5,
+      "description": "Elective capstone: autonomous research agent rebuild, exposed as MCP",
+      "requires": ["rag-evals"],
       "status": "locked",
       "evidence": null
-    },
-
-    {
-      "id": "discovery",
-      "name": "User Discovery",
-      "phase": 4,
-      "description": "Interviews, problem validation before building",
-      "requires": [],
-      "status": "learning",
-      "evidence": null
-    },
-    {
-      "id": "prd",
-      "name": "PRDs & Specs",
-      "phase": 4,
-      "description": "Documents that drive what gets built",
-      "requires": ["spec-writing"],
-      "status": "learning",
-      "evidence": null
-    },
-    {
-      "id": "prioritization",
-      "name": "Prioritization",
-      "phase": 4,
-      "description": "RICE, scope cutting, saying no",
-      "requires": [],
-      "status": "learning",
-      "evidence": null
-    },
-    {
-      "id": "build-in-public",
-      "name": "Build in Public",
-      "phase": 4,
-      "description": "Weekly shipping updates, communication practice",
-      "requires": [],
-      "status": "learning",
-      "evidence": "This site"
     },
 
     {
       "id": "launch",
       "name": "Launch",
-      "phase": 5,
-      "description": "Waitlist, launch day, support inbox as research",
-      "requires": ["analytics", "build-in-public"],
+      "phase": 6,
+      "description": "Waitlist, launch day, support inbox as your research desk",
+      "requires": ["landing-conversion", "community-play"],
+      "status": "locked",
+      "evidence": null
+    },
+    {
+      "id": "first-hundred",
+      "name": "First 100 Users",
+      "phase": 6,
+      "description": "Signups earned by hand, measured honestly",
+      "requires": ["launch", "funnel-cohorts"],
       "status": "locked",
       "evidence": null
     },
     {
       "id": "monetize",
       "name": "First Revenue",
-      "phase": 5,
-      "description": "Live payments from real customers",
-      "requires": ["launch", "payments"],
+      "phase": 6,
+      "description": "Live payments from strangers who became customers",
+      "requires": ["first-hundred", "pricing-experiments"],
       "status": "locked",
       "evidence": null
     }
