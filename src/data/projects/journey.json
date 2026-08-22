@@ -35,31 +35,24 @@
     "title": "Every update follows one loop",
     "lanes": [
       {
-        "label": "Author",
+        "label": "Ship loop",
         "steps": [
           {
-            "t": "Edit JSON data - skills, projects, roadmap",
-            "via": "changes are verified by"
-          }
-        ]
-      },
-      {
-        "label": "Review",
-        "steps": [
-          {
-            "t": "Agent review pass + local production build",
-            "via": "green build is shipped by"
-          }
-        ]
-      },
-      {
-        "label": "Ship",
-        "steps": [
-          {
-            "t": "git push - GitHub Actions builds and lints",
-            "via": "artifact deploys via"
+            "t": "Edit JSON Data",
+            "sub": "skills, projects, roadmap"
           },
-          "GitHub Pages serves the new site"
+          {
+            "t": "Agent Review",
+            "sub": "+ local production build"
+          },
+          {
+            "t": "git push",
+            "sub": "CI builds & lints"
+          },
+          {
+            "t": "GitHub Pages",
+            "sub": "live site"
+          }
         ]
       }
     ]

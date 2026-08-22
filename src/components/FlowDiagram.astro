@@ -1,190 +1,73 @@
 ---
-// Metro-route flowchart (design.md §5 + diagram-design rules).
-// flow = { title?, lanes: [{ label, steps: (string | {t, via})[] }] }
+// Simple flowchart (design.md §5): tinted stage containers + boxed steps + saffron pivots.
+// Schema: flow = { title?, lanes:[{label, steps:(string|{t,sub?})[]}], middles?:[{afterLane,t}] }
 const { flow } = Astro.props;
 
-const STP = 236;      // horizontal distance between stations
-const X0 = 110;       // first station x
-const ROW_H = 186;    // vertical distance between lane lines
-const TOP = 78;       // top padding before first line
-const PAD_R = 130;    // right padding after last station
-const LBL_W = 208;    // label block width
+const HEX = ["#E8890C", "#D9573F", "#7A8C3F", "#1F9D6E", "#8E5BA6", "#C2455A"];
+const rgba = (hex, a) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+};
 
 const lanes = flow.lanes.map((lane, li) => {
-  const steps = lane.steps.map((raw) =>
-    typeof raw === "string" ? { t: raw, via: undefined } : raw
-  );
-  return { ...lane, idx: li, y: TOP + li * ROW_H, steps };
+  const hex = HEX[li % 6];
+  const steps = lane.steps.map((s) => (typeof s === "string" ? { t: s } : s));
+  return { ...lane, li, hex, tint: rgba(hex, 0.08), border: rgba(hex, 0.45), steps };
 });
 
-const maxSteps = Math.max(...lanes.map((l) => l.steps.length));
-const width = X0 + (maxSteps - 1) * STP + PAD_R;
-const height = TOP + lanes.length * ROW_H + 40;
-const sx = (si: number) => X0 + si * STP;
-
-type Handoff = {
-  d: string;
-  color: string;
-  mx: number;
-  my: number;
-  via?: string;
-};
-const handoffs: Handoff[] = [];
-
-for (let li = 0; li < lanes.length - 1; li++) {
-  const a = lanes[li];
-  const b = lanes[li + 1];
-  const x1 = sx(a.steps.length - 1);
-  const y1 = a.y;
-  const x2 = sx(0);
-  const y2 = b.y;
-  const my = (y1 + y2) / 2;
-  handoffs.push({
-    d: `M ${x1} ${y1} C ${x1} ${my}, ${x2 + 110} ${my}, ${x2} ${y2}`,
-    color: `var(--l${b.idx % 6})`,
-    mx: (x1 + x2) / 2,
-    my,
-    via: b.steps[0]?.via,
-  });
-}
+const middles = flow.middles ?? [];
 ---
 
-<div class="fig">
-  <p class="fig-title">{flow.title ?? "How data flows through the system"}</p>
-  <p class="fig-convention">reading direction: left → right along each route · curved arrows are labeled hand-offs</p>
+<div class="fl">
+  <p class="fig-title">{flow.title ?? "Workflow"}</p>
 
-  <p class="map-hint">← swipe the route →</p>
-  <div class="fig-scroll">
-    <div class="fig-canvas" style={`width:${width}px;height:${height}px;--lbl-w:${LBL_W}px;`}>
-      <svg class="map-svg" width={width} height={height} aria-hidden="true">
-        <defs>
-          <marker id="fig-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
-            <path d="M0,0 L8,4.5 L0,9 Z"></path>
-          </marker>
-        </defs>
-
-        {/* interchange curves (under everything) */}
-        {
-          handoffs.map((h) => (
-            <g>
-              <path
-                d={h.d}
-                fill="none"
-                stroke={h.color}
-                stroke-width="6"
-                stroke-opacity="0.55"
-                stroke-dasharray="1 10"
-                stroke-linecap="round"
-              />
-              <path
-                d={h.d}
-                fill="none"
-                stroke={h.color}
-                stroke-width="2.5"
-                stroke-opacity="0.85"
-                stroke-dasharray="14 12"
-                marker-end={`url(#fig-arrow)`}
-              />
-            </g>
-          ))
-        }
-
-        {/* route lines */}
-        {
-          lanes.map((lane) => (
-            lane.steps.length > 1 && (
-              <line
-                x1={sx(0)}
-                y1={lane.y}
-                x2={sx(lane.steps.length - 1)}
-                y2={lane.y}
-                stroke={`var(--l${lane.idx % 6})`}
-                stroke-width="10"
-                stroke-linecap="round"
-              />
-            )
-          ))
-        }
-
-        {/* stations */}
-        {
-          lanes.map((lane) =>
-            lane.steps.map((step, si) => (
-              <circle
-                cx={sx(si)}
-                cy={lane.y}
-                r="11"
-                fill="#fffdf7"
-                stroke="#201b14"
-                stroke-width="4.5"
-              />
-            ))
-          )
-        }
-      </svg>
-
-      <!-- lane plates -->
-      {
-        lanes.map((lane) => (
-          <span
-            class="phase-plate"
-            style={`left:${X0 - 64}px;top:${lane.y - 56}px;background:var(--l${lane.idx % 6});`}
-          >
-            {lane.label}
-          </span>
-        ))
-      }
-
-      <!-- intra-lane via captions (segment midpoints, below line) -->
-      {
-        lanes.map((lane) =>
-          lane.steps.map((step, si) =>
-            si > 0 && step.via ? (
-              <span
-                class="fig-seg-via"
-                style={`left:${(sx(si - 1) + sx(si)) / 2}px;top:${lane.y + 16}px;`}
-              >
-                {step.via}
-              </span>
-            ) : null
-          )
-        )
-      }
-
-      <!-- cross-lane via pills on curve midpoints -->
-      {
-        handoffs.map((h) =>
-          h.via ? (
-            <span class="fig-via-pill" style={`left:${h.mx}px;top:${h.my - 12}px;`}>
-              ↳ {h.via}
-            </span>
-          ) : null
-        )
-      }
-
-      <!-- station labels: odd index above the line, even below -->
-      {
-        lanes.map((lane) =>
-          lane.steps.map((step, si) => {
-            const above = si % 2 === 1;
-            return (
-              <div
-                class={`mst-label ${above ? "above" : "below"}`}
-                style={`left:${sx(si)}px;top:${above ? lane.y - 92 : lane.y + 26}px;`}
-              >
-                <span class="mst-n">{String(si + 1).padStart(2, "0")}</span>
-                {step.t}
-              </div>
-            );
-          })
-        )
-      }
-    </div>
-  </div>
-
-  <div class="fig-legend">
-    <span><i>●</i> numbered station = pipeline step</span>
-    <span><i style="color:#201b14;">▬</i> colored route = stage</span>
-    <span><i>⤷</i> dashed curve = hand-off to next stage</span>
-  </div>
+  {
+    lanes.map((lane) => (
+      <>
+        <div class="fl-row" style={`background:${lane.tint};border-color:${lane.border};`}>
+          <div class="fl-chain">
+            {lane.steps.map((step, si) => (
+              <>
+                <div class="fl-box">
+                  <span class="fl-t">{step.t}</span>
+                  {step.sub && <span class="fl-sub">{step.sub}</span>}
+                </div>
+                {si < lane.steps.length - 1 && (
+                  <span class="fl-arrow" aria-hidden="true">
+                    →
+                  </span>
+                )}
+              </>
+            ))}
+          </div>
+          <span class="fl-lane-label">{lane.label}</span>
+        </div>
+        {middles.find((m) => m.afterLane === lane.li) && (
+          <div class="fl-mid" aria-hidden="true">
+            <svg width="14" height="20" viewBox="0 0 14 20">
+              <line x1="7" y1="0" x2="7" y2="12" stroke="#201b14" stroke-width="2" />
+              <path d="M2 11 L7 19 L12 11 Z" fill="#201b14" />
+            </svg>
+          </div>
+        )}
+        {middles.find((m) => m.afterLane === lane.li) && (
+          <div class="fl-pivot-row">
+            {middles
+              .filter((m) => m.afterLane === lane.li)
+              .map((m) => (
+                <span class="fl-pivot">{m.t}</span>
+              ))}
+          </div>
+        )}
+        {middles.find((m) => m.afterLane === lane.li) && (
+          <div class="fl-mid" aria-hidden="true">
+            <svg width="14" height="20" viewBox="0 0 14 20">
+              <line x1="7" y1="0" x2="7" y2="12" stroke="#201b14" stroke-width="2" />
+              <path d="M2 11 L7 19 L12 13 Z" fill="#201b14" />
+            </svg>
+          </div>
+        )}
+      </>
+    ))
+  }
 </div>

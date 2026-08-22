@@ -27,37 +27,55 @@
     "title": "The daily self-updating news loop",
     "lanes": [
       {
-        "label": "Collect - cron, 08:00 IST",
+        "label": "Backend - Python",
         "steps": [
-          "GitHub Actions workflow wakes on schedule",
           {
-            "t": "Pull top daily posts from r/kpop + r/kdrama RSS",
-            "via": "queries Reddit for"
+            "t": "8am · GitHub Action"
+          },
+          {
+            "t": "daily_run.yml",
+            "sub": "GitHub workflow"
+          },
+          {
+            "t": "Fetch RSS Feeds",
+            "sub": "r/kpop, r/kdrama"
+          },
+          {
+            "t": "Deduplication"
+          },
+          {
+            "t": "Qwen Summary",
+            "sub": "OpenRouter API"
+          },
+          {
+            "t": "Generate",
+            "sub": "daily_news.json"
           }
         ]
       },
       {
-        "label": "Process",
+        "label": "Frontend - Next.js",
         "steps": [
           {
-            "t": "Deduplicate overlapping stories",
-            "via": "hands raw stories over as"
+            "t": "Vercel Auto Deployment"
           },
           {
-            "t": "Qwen (OpenRouter) summarizes + categorizes",
-            "via": "writes results as"
+            "t": "Web Interface"
+          },
+          {
+            "t": "Smart Cache",
+            "sub": "serves cached page"
+          },
+          {
+            "t": "End User"
           }
         ]
-      },
+      }
+    ],
+    "middles": [
       {
-        "label": "Publish",
-        "steps": [
-          {
-            "t": "Generated news JSON committed to the repo",
-            "via": "is picked up by"
-          },
-          "Next.js frontend serves the fresh digest on Vercel"
-        ]
+        "afterLane": 0,
+        "t": "Git Commit & Push"
       }
     ]
   },

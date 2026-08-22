@@ -32,27 +32,19 @@
     "title": "A three-step digest machine",
     "lanes": [
       {
-        "label": "Collect",
+        "label": "Python script",
         "steps": [
           {
-            "t": "Scheduled run pulls FMCG industry sources",
-            "via": "raw items flow into"
-          }
-        ]
-      },
-      {
-        "label": "Package",
-        "steps": [
+            "t": "Scheduled Run",
+            "sub": "pull FMCG sources"
+          },
           {
-            "t": "Format the day's findings into a readable digest",
-            "via": "digest is sent by"
+            "t": "Format Digest"
+          },
+          {
+            "t": "Send Email",
+            "sub": "daily delivery"
           }
-        ]
-      },
-      {
-        "label": "Deliver",
-        "steps": [
-          "Send as a daily email"
         ]
       }
     ]

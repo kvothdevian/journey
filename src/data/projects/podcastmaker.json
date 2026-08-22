@@ -29,47 +29,52 @@
       {
         "label": "Backend - Python CLI",
         "steps": [
-          "User query - essay title or Book ID",
           {
-            "t": "extractor.py scrapes Gutenberg, falls back across 4 mirrors",
-            "via": "fetches text with"
+            "t": "User Query"
           },
           {
-            "t": "Clean text for TTS + Wikipedia bio lookup",
-            "via": "feeds prepared context into"
+            "t": "extractor.py",
+            "sub": "Scraper & Mirrors"
+          },
+          {
+            "t": "Wikipedia",
+            "sub": "Bio Lookup"
+          },
+          {
+            "t": "script_generator.py",
+            "sub": "LLM Round-Robin"
+          },
+          {
+            "t": "Generate",
+            "sub": "script.json"
           }
         ]
       },
       {
-        "label": "Script generation",
+        "label": "Audio Production & Packaging - FFmpeg & TTS",
         "steps": [
           {
-            "t": "script_generator.py rotates Llama 3.3 / 3.1 / Mixtral (OpenRouter + Groq)",
-            "via": "produces in 3 segments:"
+            "t": "audio_generator.py",
+            "sub": "Edge TTS"
           },
           {
-            "t": "script.json - Intro / Deep Dive / Outro with history context",
-            "via": "is rendered by"
+            "t": "mixer.py",
+            "sub": "FFmpeg Mix & Cues"
+          },
+          {
+            "t": "metadata_generator.py",
+            "sub": "Chapters & VTT"
+          },
+          {
+            "t": "Final MP3 Output"
           }
         ]
-      },
+      }
+    ],
+    "middles": [
       {
-        "label": "Audio production & packaging",
-        "steps": [
-          {
-            "t": "audio_generator.py renders voices concurrently with Edge-TTS",
-            "via": "streams tracks into"
-          },
-          {
-            "t": "mixer.py - FFmpeg trims silences, 0.6s gaps, -200ms interruptions, music ducking",
-            "via": "hands the master to"
-          },
-          {
-            "t": "metadata_generator.py embeds ID3v2, Spotify chapters, WebVTT transcript",
-            "via": "finishes as"
-          },
-          "Final MP3 + SEO show notes"
-        ]
+        "afterLane": 0,
+        "t": "Process Script Turns"
       }
     ]
   },

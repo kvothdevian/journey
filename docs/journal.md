@@ -5,6 +5,21 @@
 
 ---
 
+## 2026-08-22 · Flowchart v4: faithful rebuild of the original chart grammar
+
+**Done:**
+- Replaced metro-route diagram with Aman's PDF grammar: tinted stage containers,
+  boxed steps (title + subtitle), plain arrows, saffron pivot nodes at stage
+  boundaries ("Git Commit & Push", "Process Script Turns"). All four projects
+  migrated; via/number/curve decorations deleted.
+
+**Learned:**
+- When someone shows you a reference, replicate its GRAMMAR first and theme it
+  second - I had it inverted twice. Simple boxes-and-arrows beat clever
+  stations-on-rails because everyone already knows how to read them.
+
+---
+
 ## 2026-08-22 · Git gates + stable pointer (B+D)
 
 **Done:**
