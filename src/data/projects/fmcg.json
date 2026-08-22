@@ -7,6 +7,7 @@
   "repo": "https://github.com/kvothdevian/FMCG",
   "live": null,
   "stack": ["Python"],
+  "skills": ["Email automation", "Python scripting"],
   "problem": "FMCG industry news requires manual scanning across many sources every day.",
   "decisions": [
     "Plain Python script over a framework — right-size the tool to the problem",

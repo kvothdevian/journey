@@ -12,6 +12,10 @@ const base = import.meta.env.BASE_URL;
 
 const learned = skills.nodes.filter((n) => n.status === "learned").map((n) => n.name);
 
+const projectSkills = [...new Set(projects.flatMap((p) => p.skills ?? []))].sort((a, b) =>
+  a.localeCompare(b)
+);
+
 const routeColors = ["var(--l0)", "var(--l1)", "var(--l2)", "var(--l3)", "var(--l4)", "var(--l5)"];
 
 const milestones = [
@@ -69,6 +73,7 @@ const milestones = [
   <h2>Skills Learned</h2>
   <div class="chip-cloud" style="margin-top:0.9rem;">
     {learned.map((name) => <span class="chip">{name}</span>)}
+    {projectSkills.map((name) => <span class="chip">{name}</span>)}
   </div>
   <p class="muted" style="font-size:0.9rem;">
     The full picture of what's done, in progress, and locked lives on the{" "}
