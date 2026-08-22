@@ -52,6 +52,26 @@ const CY = -minY;
 const pos = new Map();
 raw.forEach((v, id) => pos.set(id, { ...v, x: v.x + CX, y: v.y + CY }));
 
+// Label collision resolution: labels sit below their node (148x36 boxes).
+// Push overlapping labels downward until every pair clears.
+const LW = 148, LH = 36;
+for (let pass = 0; pass < 3; pass++) {
+  const ids = [...pos.keys()];
+  for (let i = 0; i < ids.length; i++) {
+    for (let j = i + 1; j < ids.length; j++) {
+      const a = pos.get(ids[i]);
+      const b = pos.get(ids[j]);
+      if (!a || !b || Math.abs(a.x - b.x) >= LW * 0.96) continue;
+      const ay = a.ly ?? a.y + 24;
+      const by = b.ly ?? b.y + 24;
+      const oy = LH - Math.abs(ay - by);
+      if (oy <= 0) continue;
+      if (a.y <= b.y) b.ly = by + oy; else a.ly = ay + oy;
+    }
+  }
+}
+for (const v of pos.values()) v.ly = Math.min(v.ly ?? v.y + 24, H - LH + 6);
+
 type Edge = { d: string; color: string; locked: boolean };
 const edges: Edge[] = [];
 
@@ -138,12 +158,8 @@ for (const node of skills.nodes) {
       {
         [...pos.entries()].map(([id, p]) => {
           const node = skills.nodes.find((n) => n.id === id)!;
-          const above = p.y > CY;
           return (
-            <div
-              class={`web-lbl ${p.status}`}
-              style={`left:${p.x}px;top:${above ? p.y - 44 : p.y + 24}px;`}
-            >
+            <div class={`web-lbl ${p.status}`} style={`left:${p.x}px;top:${p.ly}px;`}>
               {node.name}
             </div>
           );
