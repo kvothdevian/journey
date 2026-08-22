@@ -3,8 +3,9 @@ import Layout from "../layouts/Layout.astro";
 import skills from "../data/skills.json";
 
 const projectMods = import.meta.glob("../data/projects/*.json", { eager: true });
-const projects = Object.values(projectMods)
-  .map((m) => m.default)
+const projects = Object.entries(projectMods)
+  .filter(([path]) => !path.includes("/_"))
+  .map(([, m]) => m.default)
   .sort((a, b) => a.order - b.order);
 
 const base = import.meta.env.BASE_URL;

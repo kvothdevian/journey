@@ -1,0 +1,44 @@
+{
+  "_README": "Copy this file to src/data/projects/<slug>.json, remove this _README key, fill every field. See docs/project-pages.md",
+  "slug": "example-slug",
+  "name": "Project Display Name",
+  "order": 1,
+  "status": "live",
+  "period": "2026",
+  "tagline": "One sentence describing the project.",
+  "repo": "https://github.com/kvothdevian/REPO",
+  "live": null,
+  "stack": ["Tool 1", "Tool 2"],
+  "skills": ["Skill demonstrated", "Another skill"],
+  "problem": "I wanted to solve X because Y.",
+  "flow": {
+    "title": "What this diagram shows",
+    "lanes": [
+      {
+        "label": "Stage name - tech",
+        "steps": [
+          { "t": "Box title", "sub": "small descriptor" },
+          { "t": "Next box" }
+        ]
+      },
+      {
+        "label": "Second stage",
+        "steps": [{ "t": "Step" }]
+      }
+    ],
+    "middles": [{ "afterLane": 0, "t": "Saffron pivot label" }]
+  },
+  "decisions": [
+    "Decision one - and why it was made",
+    "Decision two - and why"
+  ],
+  "learned": {
+    "tried": [
+      "Experiment worth remembering - first person"
+    ],
+    "broke": [
+      "What broke hard - consequence + behavior change"
+    ]
+  },
+  "outcome": "Honest current state of the project."
+}
