@@ -4,11 +4,6 @@
 // cross-phase prerequisite chords drawn in the target phase's color.
 import skills from "../data/skills.json";
 
-const W = 1400;
-const H = 1300;
-const CX = W / 2;
-const CY = H / 2 + 10;
-
 const statusOrder = { learning: 0, learned: 1, locked: 2 };
 
 const lanes = skills.phases.map((phase, li) => ({
@@ -21,26 +16,41 @@ const lanes = skills.phases.map((phase, li) => ({
 }));
 
 const sector = 360 / lanes.length;
+const R0 = 185;
+const RSTEP = 82;
 
-// Spiral placement: each node steps outward and alternates around the
-// sector's center angle so arms look organic rather than ruled.
-const pos = new Map();
+// Spiral placement around origin; the canvas derives from true extents so
+// no arm can ever clip outside the frame.
+const raw = new Map();
+let minX = -46, minY = -46, maxX = 46, maxY = 46; // root roundel footprint
 for (const lane of lanes) {
   const centerAng = -90 + lane.li * sector;
   lane.nodes.forEach((node, si) => {
-    const r = 235 + si * 108;
+    const r = R0 + si * RSTEP;
     const dir = si % 2 === 0 ? 1 : -1;
-    const ang = centerAng + dir * Math.min(si * 7.5, 21);
+    const ang = centerAng + dir * Math.min(si * 6.5, 19);
     const rad = (ang * Math.PI) / 180;
-    pos.set(node.id, {
-      x: CX + r * Math.cos(rad),
-      y: CY + r * Math.sin(rad),
+    const x = r * Math.cos(rad);
+    const y = r * Math.sin(rad);
+    minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+    minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    raw.set(node.id, {
+      x,
+      y,
       color: lane.color,
       phaseId: lane.li,
       status: node.status,
     });
   });
 }
+minX -= 84; maxX += 84; // label half-width margins
+minY -= 52; maxY += 64; // label above/below margins
+const W = Math.round(maxX - minX);
+const H = Math.round(maxY - minY);
+const CX = -minX;
+const CY = -minY;
+const pos = new Map();
+raw.forEach((v, id) => pos.set(id, { ...v, x: v.x + CX, y: v.y + CY }));
 
 type Edge = { d: string; color: string; locked: boolean };
 const edges: Edge[] = [];
@@ -176,16 +186,23 @@ for (const node of skills.nodes) {
   </div>
 </div>
 
-<script>
+<script define:vars={{ W, H }}>
   const frame = document.getElementById("webframe");
   const canvas = document.getElementById("webcanvas");
   let scale = 1;
   const apply = () => {
     canvas.style.transformOrigin = "top left";
     canvas.style.transform = `scale(${scale})`;
-    frame.style.height = `${1300 * scale}px`;
+    frame.style.height = `${H * scale}px`;
   };
+  const fitToWidth = () => {
+    const fw = frame.clientWidth || 1000;
+    scale = Math.max(0.32, Math.min(1, fw / W));
+    apply();
+  };
+  fitToWidth();
+  window.addEventListener("resize", fitToWidth);
   document.getElementById("zoomin")?.addEventListener("click", () => { scale = Math.min(1.6, scale + 0.2); apply(); });
   document.getElementById("zoomout")?.addEventListener("click", () => { scale = Math.max(0.4, scale - 0.2); apply(); });
-  document.getElementById("zoomreset")?.addEventListener("click", () => { scale = 1; apply(); });
+  document.getElementById("zoomreset")?.addEventListener("click", fitToWidth);
 </script>
