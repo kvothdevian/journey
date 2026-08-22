@@ -4,10 +4,12 @@ import FlowDiagram from "../../components/FlowDiagram.astro";
 
 export function getStaticPaths() {
   const mods = import.meta.glob("../../data/projects/*.json", { eager: true });
-  return Object.values(mods).map((mod) => ({
-    params: { slug: mod.default.slug },
-    props: { project: mod.default },
-  }));
+  return Object.entries(mods)
+    .filter(([path]) => !path.includes("/_"))
+    .map(([, mod]) => ({
+      params: { slug: mod.default.slug },
+      props: { project: mod.default },
+    }));
 }
 
 const { project } = Astro.props;
@@ -47,28 +49,46 @@ const { project } = Astro.props;
   <h2>The problem</h2>
   <p>{project.problem}</p>
 
-  <h2>How it works</h2>
-  <div class="flow-wrap">
-    <FlowDiagram flow={project.flow} />
-  </div>
+  {
+    project.flow && (
+      <>
+        <h2>How it works</h2>
+        <div class="flow-wrap">
+          <FlowDiagram flow={project.flow} />
+        </div>
+      </>
+    )
+  }
 
   <h2>Major decisions & why</h2>
   <ul style="line-height:1.8;">
-    {project.decisions.map((d) => <li>{d}</li>)}
+    {project.decisions?.map((d) => <li>{d}</li>) ?? <li>Coming soon.</li>}
   </ul>
 
-  <h2>What I learned</h2>
-  <p class="muted" style="margin-top:-0.4rem;font-size:0.92rem;">Experiments worth remembering, and the failures that changed how I work.</p>
-  <div class="learned-groups">
-    <div class="learned-group tried">
-      <h3>Things I tried</h3>
-      <ul>{project.learned.tried.map((t) => <li>{t}</li>)}</ul>
-    </div>
-    <div class="learned-group broke">
-      <h3>What broke hard</h3>
-      <ul>{project.learned.broke.map((b) => <li>{b}</li>)}</ul>
-    </div>
-  </div>
+  {
+    (project.learned?.tried?.length || project.learned?.broke?.length) && (
+      <>
+        <h2>What I learned</h2>
+        <p class="muted" style="margin-top:-0.4rem;font-size:0.92rem;">
+          Experiments worth remembering, and the failures that changed how I work.
+        </p>
+        <div class="learned-groups">
+          {project.learned.tried?.length > 0 && (
+            <div class="learned-group tried">
+              <h3>Things I tried</h3>
+              <ul>{project.learned.tried.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          )}
+          {project.learned.broke?.length > 0 && (
+            <div class="learned-group broke">
+              <h3>What broke hard</h3>
+              <ul>{project.learned.broke.map((b) => <li>{b}</li>)}</ul>
+            </div>
+          )}
+        </div>
+      </>
+    )
+  }
 
   <h2>Outcome</h2>
   <p>{project.outcome}</p>

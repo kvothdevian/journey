@@ -70,12 +70,16 @@ so they work in any project. Setup details: `docs/skills.md`.
 
 - `src/data/skills.json` — skill tree: nodes with id, name, description, phase,
   prerequisites (ids), status (`locked` / `learning` / `learned`), evidence link.
-- `src/data/projects/*.json` — one case study per project. The `learned` object
-  holds ONLY major points, always first-person about Aman's own process:
-  `tried` (experiments/decisions he made) and `broke` (things that failed badly
-  enough to change how he works). Never generic engineering aphorisms.
+- `src/data/projects/*.json` — one case study per project.
+  **Adding a project = follow the contract in `docs/project-pages.md`** and copy
+  `docs/templates/project-page.template.json`. The template + glob guards
+  (`/_`-prefixed files are never rendered) make new pages theme- and format-safe
+  by construction; do not hand-roll JSON from memory.
+- `learned` object: ONLY major points, first-person about Aman's process —
+  `tried` (experiments he made) + `broke` (failures that changed how he works).
+  Never generic engineering aphorisms; never agent-attributed lessons.
 - Detailed per-project build logs live in `docs/project-logs/<slug>.md` —
-  internal only, never rendered on the site. Append to them as projects evolve.
+  internal only, never rendered. Append as projects evolve.
 - `src/data/roadmap.json` — phases and checkpoints with status.
 - `src/data/learnings.json` — data-only for now: standalone Learnings page was
   dropped (nav + route). Entries will be folded into project pages later.

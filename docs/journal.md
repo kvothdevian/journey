@@ -5,6 +5,23 @@
 
 ---
 
+## 2026-08-22 · Project-page contract: future-proofing the format
+
+**Done:**
+- docs/project-pages.md: the contract for adding any future project page
+  (schema reference, flow grammar rules, order renumbering, voice rules,
+  detailed-log requirement).
+- docs/templates/project-page.template.json: copy-fill-rename skeleton.
+- Glob guards on all three pages - underscore-prefixed JSON files never render.
+- Defensive [slug].astro: missing flow/learned/decisions render gracefully
+  instead of crashing the build.
+
+**Learned:**
+- Consistency is a system property, not a habit: contract doc + template +
+  guards make the format survive future sessions better than any reminder.
+
+---
+
 ## 2026-08-22 · Flowchart v4: faithful rebuild of the original chart grammar
 
 **Done:**
