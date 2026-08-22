@@ -5,6 +5,23 @@
 
 ---
 
+## 2026-08-22 · Fix: radial web clipping (audit repair)
+
+**Done:**
+- Audited /skill-tree after Aman flagged it. Confirmed breakage with measured
+  evidence: node coordinates spanned -140..1681 x, -140..1711 y against a
+  hardcoded 1400x1300 canvas - a third of the web was clipped.
+- Repair: geometry now computes in unit space around origin, measures its own
+  bounding box (incl. root roundel + label margins), and derives canvas W/H from
+  that. Script auto-fits scale to frame width on load and resize.
+
+**Learned:**
+- Never declare canvas sizes from constants when layout math is dynamic -
+  derive extents from the data. And audit rendered output ranges, not just
+  element counts; my earlier string checks passed while the page was broken.
+
+---
+
 ## 2026-08-22 · Content v2 (researched) + radial skill web + kanban roadmap
 
 **Done:**
