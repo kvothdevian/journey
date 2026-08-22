@@ -6,32 +6,68 @@
   "tagline": "Turns Project Gutenberg essays into two-host AI podcasts, publication-ready.",
   "repo": "https://github.com/kvothdevian/Podcastmaker",
   "live": null,
-  "stack": ["Python CLI", "Edge-TTS", "FFmpeg", "OpenRouter + Groq (Llama 3.3/3.1, Mixtral)", "BeautifulSoup4", "Requests"],
-  "skills": ["Pipeline design", "TTS synthesis", "Audio mixing", "LLM orchestration", "Web scraping", "Usage tracking"],
+  "stack": [
+    "Python CLI",
+    "Edge-TTS",
+    "FFmpeg",
+    "OpenRouter + Groq (Llama 3.3/3.1, Mixtral)",
+    "BeautifulSoup4",
+    "Requests"
+  ],
+  "skills": [
+    "Pipeline design",
+    "TTS synthesis",
+    "Audio mixing",
+    "LLM orchestration",
+    "Web scraping",
+    "Usage tracking"
+  ],
   "problem": "Great essays are public domain but locked in silent text. I wanted a completely automated, zero-cost pipeline: pick a Gutenberg essay, get back a natural-sounding conversational podcast between two AI hosts — mixed, mastered to Spotify standards, and packaged with chapters, transcripts, and show notes.",
   "flow": {
+    "title": "From Gutenberg essay to publication-ready MP3",
     "lanes": [
       {
-        "label": "Backend — Python CLI",
+        "label": "Backend - Python CLI",
         "steps": [
-          "User query — essay title or Book ID",
-          "extractor.py — scrape Gutenberg with fallback across 4 public mirrors",
-          "Clean text for TTS + fetch biographical context from Wikipedia"
+          "User query - essay title or Book ID",
+          {
+            "t": "extractor.py scrapes Gutenberg, falls back across 4 mirrors",
+            "via": "fetches text with"
+          },
+          {
+            "t": "Clean text for TTS + Wikipedia bio lookup",
+            "via": "feeds prepared context into"
+          }
         ]
       },
       {
         "label": "Script generation",
         "steps": [
-          "script_generator.py — round-robin LLM rotation (OpenRouter + Groq)",
-          "Three-segment generation (Intro / Deep Dive / Outro) → script.json"
+          {
+            "t": "script_generator.py rotates Llama 3.3 / 3.1 / Mixtral (OpenRouter + Groq)",
+            "via": "produces in 3 segments:"
+          },
+          {
+            "t": "script.json - Intro / Deep Dive / Outro with history context",
+            "via": "is rendered by"
+          }
         ]
       },
       {
         "label": "Audio production & packaging",
         "steps": [
-          "audio_generator.py — concurrent Edge-TTS rendering",
-          "mixer.py — FFmpeg silence-trim, 0.6s gaps, interruption overlaps, music ducking",
-          "metadata_generator.py — ID3v2 tags, Spotify chapters, WebVTT transcripts",
+          {
+            "t": "audio_generator.py renders voices concurrently with Edge-TTS",
+            "via": "streams tracks into"
+          },
+          {
+            "t": "mixer.py - FFmpeg trims silences, 0.6s gaps, -200ms interruptions, music ducking",
+            "via": "hands the master to"
+          },
+          {
+            "t": "metadata_generator.py embeds ID3v2, Spotify chapters, WebVTT transcript",
+            "via": "finishes as"
+          },
           "Final MP3 + SEO show notes"
         ]
       }

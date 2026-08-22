@@ -6,8 +6,13 @@
   "tagline": "Daily FMCG insights delivered by email.",
   "repo": "https://github.com/kvothdevian/FMCG",
   "live": null,
-  "stack": ["Python"],
-  "skills": ["Email automation", "Python scripting"],
+  "stack": [
+    "Python"
+  ],
+  "skills": [
+    "Email automation",
+    "Python scripting"
+  ],
   "problem": "FMCG industry news requires manual scanning across many sources every day.",
   "decisions": [
     "Plain Python script over a framework — right-size the tool to the problem",
@@ -24,18 +29,31 @@
     ]
   },
   "flow": {
+    "title": "A three-step digest machine",
     "lanes": [
       {
         "label": "Collect",
-        "steps": ["Scheduled run pulls FMCG industry sources"]
+        "steps": [
+          {
+            "t": "Scheduled run pulls FMCG industry sources",
+            "via": "raw items flow into"
+          }
+        ]
       },
       {
         "label": "Package",
-        "steps": ["Format the day's findings into a readable digest"]
+        "steps": [
+          {
+            "t": "Format the day's findings into a readable digest",
+            "via": "digest is sent by"
+          }
+        ]
       },
       {
         "label": "Deliver",
-        "steps": ["Send the digest as a daily email"]
+        "steps": [
+          "Send as a daily email"
+        ]
       }
     ]
   },

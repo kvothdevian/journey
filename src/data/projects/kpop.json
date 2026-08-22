@@ -6,30 +6,57 @@
   "tagline": "Daily automated K-pop and K-drama news, summarized by AI.",
   "repo": "https://github.com/kvothdevian/Kpop",
   "live": null,
-  "stack": ["Python", "Reddit RSS", "Qwen via OpenRouter", "Next.js", "Tailwind CSS", "GitHub Actions", "Vercel"],
-  "skills": ["RSS aggregation", "LLM summarization", "Next.js", "GitHub Actions", "Vercel"],
+  "stack": [
+    "Python",
+    "Reddit RSS",
+    "Qwen via OpenRouter",
+    "Next.js",
+    "Tailwind CSS",
+    "GitHub Actions",
+    "Vercel"
+  ],
+  "skills": [
+    "RSS aggregation",
+    "LLM summarization",
+    "Next.js",
+    "GitHub Actions",
+    "Vercel"
+  ],
   "problem": "Hallyu (K-pop/K-drama) news is scattered across sites that mostly block scrapers. I wanted a single self-updating page with daily, deduplicated, summarized stories — built entirely to learn how AI coding tools actually work in practice.",
   "flow": {
+    "title": "The daily self-updating news loop",
     "lanes": [
       {
-        "label": "Collect — GitHub Actions cron, 08:00 IST",
+        "label": "Collect - cron, 08:00 IST",
         "steps": [
-          "Scheduled workflow triggers the aggregator",
-          "Pull top daily posts via RSS: r/kpop + r/kdrama"
+          "GitHub Actions workflow wakes on schedule",
+          {
+            "t": "Pull top daily posts from r/kpop + r/kdrama RSS",
+            "via": "queries Reddit for"
+          }
         ]
       },
       {
         "label": "Process",
         "steps": [
-          "Deduplicate stories across subreddits",
-          "Qwen (OpenRouter) summarizes and categorizes each item"
+          {
+            "t": "Deduplicate overlapping stories",
+            "via": "hands raw stories over as"
+          },
+          {
+            "t": "Qwen (OpenRouter) summarizes + categorizes",
+            "via": "writes results as"
+          }
         ]
       },
       {
         "label": "Publish",
         "steps": [
-          "Write generated JSON into the repo",
-          "Next.js frontend on Vercel serves the fresh digest"
+          {
+            "t": "Generated news JSON committed to the repo",
+            "via": "is picked up by"
+          },
+          "Next.js frontend serves the fresh digest on Vercel"
         ]
       }
     ]

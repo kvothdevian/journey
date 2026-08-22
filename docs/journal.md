@@ -5,6 +5,30 @@
 
 ---
 
+## 2026-08-22 · How-it-works v3: metro-route flowchart + CSS recovery
+
+**Done:**
+- Rebuilt FlowDiagram as horizontal metro routes: colored route lines, numbered
+  stations, labels alternating above/below, dashed interchange curves with
+  arrowheads + ink via-pills, segment captions for intra-lane hand-offs.
+- Forensics on missing styles: PR#8 shipped FlowDiagram markup but its CSS never
+  reached main (cherry-pick source predated the css edit). Live check passed on
+  HTML strings alone - false positive. Re-applied full fig/metro CSS block +
+  muted #5F5648 AA fix onto this branch.
+
+**Learned:**
+- Verified live must assert against BOTH markup and stylesheet output.
+- Branch hygiene: sync + verify base before branching.
+
+## 2026-08-22 · design.md system + infographic flows + unified ordering
+
+**Done:**
+- Authored design.md (tokens, component contracts, do/donts, diagram rules,
+  review log); AGENTS.md binds UI work to it. Installed diagram-design skill.
+- Explicit project order field - home and /projects sort identically.
+
+---
+
 ## 2026-08-22 · Case studies v2 — PDF-driven depth + /projects fix
 
 **Done:**
