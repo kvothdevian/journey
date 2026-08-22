@@ -91,11 +91,14 @@ without explicit z-index layering (v2 regression) · raw machine slugs in UI.
 
 ## 5. Diagram rules (from diagram-design skill)
 
-Title states what the diagram shows · arrows carry verb phrases ("hands posts to")
-· one direction convention (top→down data flow), stated · lanes group stages,
-each lane one accent color + geometric marker (○ collect ◇ process ▢ publish) ·
-legend whenever shapes/colors encode meaning · numbers sequence every step ·
-complementary text never repeats what nodes say.
+Grammar: **tinted stage containers** (route color at ~8% alpha + matching border)
+each holding a horizontal chain of **boxed steps** — bold title + optional mono
+subtitle — connected by plain `→`. Stage label sits inside its container,
+bottom-center. Stage boundaries connect through a single vertical arrow passing
+a **saffron pivot node** that names the hand-off ("Git Commit & Push").
+Numbers on steps are forbidden (order = position). One pivot per boundary.
+Complementary text never repeats what nodes say. Mobile: chains stack vertically,
+arrows rotate to ↓.
 
 ## 6. Review log (findings while auditing this theme)
 
