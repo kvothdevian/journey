@@ -5,6 +5,22 @@
 
 ---
 
+## 2026-08-22 · Follow-up: constellation label collisions resolved
+
+**Done:**
+- Live-page audit script measured 4 overlapping label pairs among 44.
+- Added deterministic collision-resolution pass: labels push downward until
+  every 148x36 box clears; clamped to canvas.
+- Simplified rendering to uniform below-node labels; removed above/below
+  alternation that caused the collisions in the first place.
+
+**Learned:**
+- String-surgery on code needs its surrounding braces verified - one swallowed
+  closing brace broke the build; reading the damaged region before re-fixing
+  found it in seconds.
+
+---
+
 ## 2026-08-22 · Fix: radial web clipping (audit repair)
 
 **Done:**
