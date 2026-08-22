@@ -9,7 +9,7 @@ const projects = Object.entries(projectMods)
   .sort((a, b) => a.order - b.order);
 
 const base = import.meta.env.BASE_URL;
-const routeColors = ["var(--l0)", "var(--l1)", "var(--l2)", "var(--l3)", "var(--l4)", "var(--l5)"];
+const routeColors = ["var(--l0)", "var(--l1)", "var(--l2)", "var(--l3)", "var(--l4)", "var(--l5)", "#A47631"];
 
 const learned = skills.nodes.filter((n) => n.status === "learned").map((n) => n.name);
 

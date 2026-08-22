@@ -1,129 +1,119 @@
 ---
-import Layout from "../layouts/Layout.astro";
+// Radial constellation skill web (design.md §5 + game-skill-web pattern).
+// अ at center; 7 phase sectors fan out; nodes spiral outward along arcs;
+// cross-phase prerequisite chords drawn in the target phase's color.
 import skills from "../data/skills.json";
 
-// --- Metro map geometry ---
-const COL_W = 256;
-const NODE_W = 208;
-const NODE_H = 78;
-const GAP_Y = 20;
-const HEAD_Y = 56;
-const LEFT_PAD = 158;
-const RIGHT_PAD = 44;
-const CARD_OFFSET = 38;
+const W = 1400;
+const H = 1300;
+const CX = W / 2;
+const CY = H / 2 + 10;
 
-const phaseColor = Object.fromEntries(
-  skills.phases.map((p) => [p.id, `var(--l${p.id})`])
-);
 const statusOrder = { learning: 0, learned: 1, locked: 2 };
 
-const columns = skills.phases.map((phase) => ({
+const lanes = skills.phases.map((phase, li) => ({
   ...phase,
-  x: LEFT_PAD + phase.id * COL_W,
-  trunkX: LEFT_PAD + phase.id * COL_W + 16,
+  li,
+  color: `var(--l${li % 6})`,
   nodes: skills.nodes
     .filter((n) => n.phase === phase.id)
     .sort((a, b) => statusOrder[a.status] - statusOrder[b.status]),
 }));
 
+const sector = 360 / lanes.length;
+
+// Spiral placement: each node steps outward and alternates around the
+// sector's center angle so arms look organic rather than ruled.
 const pos = new Map();
-let maxBottom = 0;
-for (const col of columns) {
-  col.nodes.forEach((node, i) => {
-    const y = HEAD_Y + i * (NODE_H + GAP_Y);
-    pos.set(node.id, { x: col.trunkX, y, cy: y + NODE_H / 2, color: `var(--l${col.id})`, phaseId: col.id });
-    maxBottom = Math.max(maxBottom, y + NODE_H);
+for (const lane of lanes) {
+  const centerAng = -90 + lane.li * sector;
+  lane.nodes.forEach((node, si) => {
+    const r = 235 + si * 108;
+    const dir = si % 2 === 0 ? 1 : -1;
+    const ang = centerAng + dir * Math.min(si * 7.5, 21);
+    const rad = (ang * Math.PI) / 180;
+    pos.set(node.id, {
+      x: CX + r * Math.cos(rad),
+      y: CY + r * Math.sin(rad),
+      color: lane.color,
+      phaseId: lane.li,
+      status: node.status,
+    });
   });
 }
 
-const height = maxBottom + 56;
-const width = LEFT_PAD + (columns.length - 1) * COL_W + NODE_W + RIGHT_PAD;
-const ROOT_R = 34;
-const rootCy = height / 2;
-const rootCx = 62;
-
-const edgePath = (sx: number, sy: number, tx: number, ty: number) => {
-  const mx = (sx + tx) / 2;
-  return `M ${sx} ${sy} C ${mx} ${sy}, ${mx} ${ty}, ${tx} ${ty}`;
-};
-
-type Edge = { d: string; color: string; dim: boolean };
+type Edge = { d: string; color: string; locked: boolean };
 const edges: Edge[] = [];
-const interchange = new Set<string>();
 
-for (const node of skills.nodes) {
-  const t = pos.get(node.id)!;
+// Root spokes to each line's entry station.
+for (const lane of lanes) {
+  if (!lane.nodes.length) continue;
+  const p = pos.get(lane.nodes[0].id)!;
+  edges.push({ d: `M ${CX} ${CY} L ${p.x} ${p.y}`, color: "#201b14", locked: false });
+}
 
-  if (node.requires.length === 0 && node.phase === 0) {
-    edges.push({ d: edgePath(rootCx + ROOT_R - 4, rootCy, t.x - 10, t.cy), color: "var(--l0)", dim: false });
+// Consecutive spiral segments within a phase.
+for (const lane of lanes) {
+  for (let si = 0; si < lane.nodes.length - 1; si++) {
+    const a = pos.get(lane.nodes[si].id)!;
+    const b = pos.get(lane.nodes[si + 1].id)!;
+    edges.push({ d: `M ${a.x} ${a.y} Q ${(a.x + b.x) / 2} ${(a.y + b.y) / 2} ${b.x} ${b.y}`, color: lane.color, locked: b.status === "locked" });
   }
+}
+
+// Cross-phase prerequisite chords.
+for (const node of skills.nodes) {
   for (const reqId of node.requires) {
     const s = pos.get(reqId);
-    if (!s) continue;
+    const t = pos.get(node.id);
+    if (!s || !t || s.phaseId === t.phaseId) continue;
+    const mx = (s.x + t.x) / 2 + (t.y - s.y) * 0.14;
+    const my = (s.y + t.y) / 2 - (t.x - s.x) * 0.14;
     edges.push({
-      d: edgePath(s.x, s.cy, t.x, t.cy),
+      d: `M ${s.x} ${s.y} Q ${mx} ${my}, ${t.x} ${t.y}`,
       color: t.color,
-      dim: node.status === "locked",
+      locked: node.status === "locked",
     });
-    if (s.phaseId !== node.phaseId) interchange.add(reqId);
-    if (node.requires.length > 1) interchange.add(node.id);
   }
 }
 ---
 
-<Layout title="Skill Tree · अ Man Learns Things">
-  <h1>Skill Tree</h1>
-  <p class="page-intro">
-    The network map. Each colored line is a phase; stations are skills; interchanges
-    are where lines hand off to each other. Terminus: the builder himself.
+<div class="web">
+  <p class="fig-convention">
+    constellation map · solid chords = dependencies between lines · spiral order =
+    recommended path · drag/scroll to explore · zoom buttons bottom-right
   </p>
 
-  <p class="map-hint">← swipe the map sideways →</p>
-  <div class="map-shell">
-    <div class="map-canvas" style={`width:${width}px;height:${height}px;--node-w:${NODE_W}px;`}>
-      <svg class="map-svg" width={width} height={height} aria-hidden="true">
-        {/* per-column trunk lines */}
-        {columns.map((col) => {
-          if (col.nodes.length === 0) return null;
-          const first = pos.get(col.nodes[0].id)!;
-          const last = pos.get(col.nodes[col.nodes.length - 1].id)!;
-          return (
-            <line
-              x1={col.trunkX}
-              y1={first.cy}
-              x2={col.trunkX}
-              y2={last.cy}
-              stroke={`var(--l${col.id})`}
-              stroke-width="10"
-              stroke-linecap="round"
-            />
-          );
-        })}
-
-        {/* connection branches */}
+  <div class="web-frame" id="webframe">
+    <div class="web-canvas" id="webcanvas" style={`width:${W}px;height:${H}px;`}>
+      <svg width={W} height={H} role="img" aria-label={`Skill web: ${skills.nodes.length} skills across ${lanes.length} phases`}>
         {
           edges.map((e) => (
             <path
               d={e.d}
               fill="none"
               stroke={e.color}
-              stroke-width={e.dim ? 4 : 7}
-              stroke-opacity={e.dim ? 0.28 : 0.95}
-              stroke-linecap="round"
+              stroke-width={e.locked ? 2 : 3.5}
+              stroke-opacity={e.locked ? 0.25 : 0.8}
+              stroke-dasharray={e.locked ? "6 8" : undefined}
             />
           ))
         }
-
-        {/* stations */}
         {
           [...pos.entries()].map(([id, p]) => {
-            const isInterchange = interchange.has(id);
-            const r = isInterchange ? 12 : 8.5;
+            const isLearning = p.status === "learning";
             return (
-              <g>
-                <circle cx={p.x} cy={p.cy} r={r} fill="#fffdf7" stroke="#201b14" stroke-width="4" />
-                {isInterchange && (
-                  <circle cx={p.x} cy={p.cy} r={r - 4.5} fill="none" stroke="#201b14" stroke-width="2.5" />
+              <g class={isLearning ? "pulse" : undefined}>
+                <circle
+                  cx={p.x}
+                  cy={p.y}
+                  r="15"
+                  fill={p.status === "learned" ? "#1F9D6E" : isLearning ? "#E8890C" : "#FFFDF7"}
+                  stroke="#201b14"
+                  stroke-width="4"
+                />
+                {!isLearning && p.status !== "learned" && (
+                  <circle cx={p.x} cy={p.y} r="5" fill="#fffdf7"></circle>
                 )}
               </g>
             );
@@ -131,43 +121,71 @@ for (const node of skills.nodes) {
         }
       </svg>
 
-      <!-- Terminus roundel -->
-      <div
-        class="tree-root"
-        style={`position:absolute;left:${rootCx - ROOT_R}px;top:${rootCy - ROOT_R}px;width:${ROOT_R * 2}px;height:${ROOT_R * 2}px;border-radius:50%;background:var(--paper-raised);border:5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Noto Sans Devanagari','Archivo Variable',sans-serif;font-weight:700;font-size:1.35rem;color:var(--ink);`}
-      >
-        अ
-      </div>
+      <!-- root -->
+      <div class="web-root" style={`left:${CX - 34}px;top:${CY - 34}px;`} title="you are here">अ</div>
 
+      <!-- labels -->
       {
-        columns.map((col) => (
-          <>
-            <span class="phase-plate" style={`left:${col.x}px;top:${HEAD_Y - 42}px;background:var(--l${col.id});`}>
-              L{col.id} · {col.name}
-            </span>
-            {col.nodes.map((node) => {
-              const p = pos.get(node.id)!;
-              return (
-                <div
-                  class={`station-card st-${node.status}`}
-                  style={`left:${p.x + CARD_OFFSET}px;top:${p.y}px;`}
-                >
-                  <span class="nm">{node.name}</span>
-                  <span class="ds">{node.description}</span>
-                </div>
-              );
-            })}
-          </>
-        ))
+        [...pos.entries()].map(([id, p]) => {
+          const node = skills.nodes.find((n) => n.id === id)!;
+          const above = p.y > CY;
+          return (
+            <div
+              class={`web-lbl ${p.status}`}
+              style={`left:${p.x}px;top:${above ? p.y - 44 : p.y + 24}px;`}
+            >
+              {node.name}
+            </div>
+          );
+        })
       }
+    </div>
+
+    <div class="web-zoom">
+      <button type="button" id="zoomout" aria-label="Zoom out">−</button>
+      <button type="button" id="zoomreset" aria-label="Reset zoom">⌂</button>
+      <button type="button" id="zoomin" aria-label="Zoom in">+</button>
     </div>
   </div>
 
-  <div class="map-legend">
-    <i><span class="swatch-stop" /> station</i>
-    <i><span class="swatch-x" /> interchange</i>
-    <i>solid branch — reached or building</i>
-    <i>faint branch — not yet built</i>
-    <i>dashed card — locked behind prerequisites</i>
+  <div class="fig-legend">
+    <span><i class="sw learned-dot"></i> learned</span>
+    <span><i class="sw learning-dot"></i> in progress</span>
+    <span><i class="sw locked-ring"></i> not yet built</span>
+    <span>chords connect lines · colors = phases below</span>
   </div>
-</Layout>
+
+  <div class="web-key">
+    {
+      lanes.map((lane) => (
+        <details>
+          <summary style={`--lc:${lane.color};`}>
+            <span class="key-plate">{lane.id}</span> {lane.name}
+          </summary>
+          <ul>
+            {lane.nodes.map((n) => (
+              <li class={n.status}>
+                {n.name}
+                {n.evidence ? <em> — {n.evidence}</em> : null}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const frame = document.getElementById("webframe");
+  const canvas = document.getElementById("webcanvas");
+  let scale = 1;
+  const apply = () => {
+    canvas.style.transformOrigin = "top left";
+    canvas.style.transform = `scale(${scale})`;
+    frame.style.height = `${1300 * scale}px`;
+  };
+  document.getElementById("zoomin")?.addEventListener("click", () => { scale = Math.min(1.6, scale + 0.2); apply(); });
+  document.getElementById("zoomout")?.addEventListener("click", () => { scale = Math.max(0.4, scale - 0.2); apply(); });
+  document.getElementById("zoomreset")?.addEventListener("click", () => { scale = 1; apply(); });
+</script>

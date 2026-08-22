@@ -6,8 +6,9 @@
 
 ## 1. Identity
 
-- **Concept:** Transit Map — wayfinding-signage aesthetics applied to a learning
-  journey. Paper surfaces, ink linework, six saturated route colors.
+- **Concept:** Paper & Ink atlas — a learning constellation on warm paper:
+  ink structure, saturated phase colors marking lines of growth,
+  boxed flows for how things work.
 - **Voice:** honest, first-person, progress-over-polish. Plain verbs. No hype.
 - **Audience:** recruiters/collaborators (portfolio) + Aman (revision deck).
 
@@ -16,8 +17,9 @@
 2. **Color routes, never decorates.** Saturated colors mark *lines/phases*;
    they are information, not garnish.
 3. **Shape + label over color alone** (~8% of men are colorblind; grayscale must work).
-4. **Metaphor discipline:** transit vocabulary may appear ONLY inside the skill-tree
-   visual and its legend. Everywhere else: plain words ("View projects", not "lines").
+4. **Diagrams are diagrams:** boxes, arrows, containers and nodes carry meaning;
+   thematic cosplay stays out. Playful vocabulary may live inside dedicated
+   visualizations only — never in navigation or copy.
 5. **Zero blue.** No blue hues anywhere in any state.
 
 ## 2. Tokens
@@ -75,9 +77,13 @@ mono-small 0.72–0.85rem. Line-height ≥ 1.55 for body.
 - **chip** — neutral fact pill (skills, tags); ink border, paper-raised bg.
 - **btn-primary / btn-ghost** — 2px ink border, radius 8px; hover = translate(-2,-2)+shadow.
   One primary per view.
-- **FlowDiagram** — infographic pipeline. Rules below in §5.
+- **FlowDiagram** — boxed-step pipeline chart. Rules below in §5.
+- **Skill web** — radial constellation: root at center, phase sectors as colored
+  spiral arms, status fills (jade learned / amber pulsing / hollow locked),
+  cross-phase chords in target color. Zoom buttons mandatory; accessible key below.
+- **Roadmap kanban** — Done / In Transit / Not Yet Built columns; cards carry L{n}
+  plates so sequence survives; sequence ribbon above the board.
 - **ticket** — learning entry: perforated left rail + अ mark; one lesson per ticket.
-- **station-card / tree map** — metro map lives only on /skill-tree.
 - **roundel** — logo lockup: ink ring + bar + white अ. Never recolor.
 
 ## 4. Do / Don't
@@ -108,3 +114,4 @@ arrows rotate to ↓.
 | Ad-hoc spacing values across sections | Medium | adopt 4px rhythm for new work; legacy tolerated |
 | Two competing shadow styles pre-dated tokens | Low | unified into elevation scale above |
 | No per-component focus styles beyond global outline | Low | global 3px ink outline acceptable; revisit if custom controls added |
+| Theme pivot: dropped train metaphor per Aman - kept palette/typography/grammar; added constellation + kanban contracts | Low | done this release |

@@ -3,77 +3,92 @@
     {
       "id": 0,
       "title": "Agent Workflow Mastery",
-      "goal": "Direct coding agents like a senior engineer directs juniors.",
+      "goal": "Direct coding agents like a senior engineer directs juniors - with mechanical gates, not willpower.",
       "status": "in-progress",
       "checkpoints": [
-        { "text": "GitHub CLI authenticated, skills installed", "done": true },
-        { "text": "journey repo created with AGENTS.md governance", "done": true },
-        { "text": "Journey site live on GitHub Pages with CI/CD", "done": false },
-        { "text": "First full branch → PR → review → merge cycle", "done": false },
-        { "text": "Can explain every part of the deploy workflow", "done": false }
+        { "text": "GitHub CLI authenticated; 9 agent skills installed globally", "done": true },
+        { "text": "journey repo live with AGENTS.md governance + design.md", "done": true },
+        { "text": "Site on GitHub Pages with CI/CD", "done": true },
+        { "text": "Branch → PR → review → merge cycle habitual (PRs 3-14)", "done": true },
+        { "text": "Mechanical gates: pre-push build, post-merge deps, stable tag", "done": true },
+        { "text": "Can explain every part of the deploy workflow unprompted", "done": false }
       ]
     },
     {
       "id": 1,
-      "title": "Systems Literacy (read, don't write)",
-      "goal": "Fluency in how web systems work — enough to verify, not to hand-write.",
+      "title": "Systems Literacy",
+      "goal": "Fluency in how web systems work - enough to spec and verify, not to hand-write.",
       "status": "locked",
       "checkpoints": [
-        { "text": "HTTP/REST/JSON fluency — trace a request through Kpop's stack", "done": false },
-        { "text": "Data modeling basics — entities, relations, schema-first", "done": false },
-        { "text": "Auth concepts — sessions vs JWT vs OAuth", "done": false },
-        { "text": "Debug one production bug purely from logs", "done": false },
-        { "text": "Checkpoint: draw own project's architecture from memory", "done": false }
+        { "text": "Trace one request end-to-end through the Kpop stack, drawn from memory", "done": false },
+        { "text": "Design a schema first for a real feature before any prompt is written", "done": false },
+        { "text": "Auth concepts explained back: sessions vs JWT vs OAuth, with a use case each", "done": false },
+        { "text": "Debug one production issue purely from logs and traces", "done": false }
       ]
     },
     {
       "id": 2,
-      "title": "Full Product Stack",
-      "goal": "A real multi-user product skeleton — state, users, persistence, payments.",
+      "title": "Build to Ship",
+      "goal": "A real multi-user product skeleton - state, users, persistence, payments, all free-tier.",
       "status": "locked",
       "checkpoints": [
-        { "text": "Postgres via Supabase/Neon — schema designed first", "done": false },
-        { "text": "Auth wired in (Clerk or NextAuth)", "done": false },
-        { "text": "Stripe test-mode checkout", "done": false },
-        { "text": "Analytics (PostHog free tier)", "done": false },
-        { "text": "5 real people sign up and use core flows", "done": false }
+        { "text": "Supabase/Neon Postgres schema designed before any code", "done": false },
+        { "text": "Clerk or Supabase Auth wired into an app", "done": false },
+        { "text": "Stripe test-mode checkout completed by a stranger", "done": false },
+        { "text": "Landing page shipped; copy tested against a second variant", "done": false },
+        { "text": "PostHog events capturing activation moments", "done": false },
+        { "text": "5 real people sign up and complete the core flow", "done": false }
       ]
     },
     {
       "id": 3,
-      "title": "Agentic Engineering",
-      "goal": "From 'call an LLM' to real agents. Vehicle: FMCG autonomous analyst rebuild.",
+      "title": "Find Users",
+      "goal": "Distribution learned as a craft: positioning, channels, launch, owned audience.",
       "status": "locked",
       "checkpoints": [
-        { "text": "Tool/function calling + structured outputs", "done": false },
-        { "text": "RAG: embeddings + vector DB", "done": false },
-        { "text": "MCP server exposure", "done": false },
-        { "text": "Orchestration (LangGraph / Agents SDK)", "done": false },
-        { "text": "Evals improving over ≥3 iterations", "done": false },
-        { "text": "Defend agent vs non-agent per pipeline step", "done": false }
+        { "text": "Positioning statement drafted and grilled by 5 outsiders", "done": false },
+        { "text": "10 genuine community contributions (not link drops) across HN/IH/Reddit", "done": false },
+        { "text": "20 personalized cold outreach messages sent; ≥2 replies earned", "done": false },
+        { "text": "Newsletter live with first issue published to ≥25 subscribers", "done": false },
+        { "text": "Product Hunt launch kit ready: assets, hunter, timing plan", "done": false }
       ]
     },
     {
       "id": 4,
-      "title": "Product Practice",
-      "goal": "PM craft applied to real shipped things. Parallel track, ongoing.",
-      "status": "in-progress",
+      "title": "Measure & Learn",
+      "goal": "Growth decided by funnels and cohorts, not feelings.",
+      "status": "locked",
       "checkpoints": [
-        { "text": "5+ user interviews on a shipped thing", "done": false },
-        { "text": "One full PRD that drove a shipped feature", "done": false },
-        { "text": "Weekly build-in-public habit", "done": false },
-        { "text": "Metrics-driven pivot decision, articulated in writing", "done": false }
+        { "text": "AARRR dashboard live on PostHog free tier", "done": false },
+        { "text": "North Star metric named and defended in writing", "done": false },
+        { "text": "Cohort retention reviewed weekly for 4 consecutive weeks", "done": false },
+        { "text": "5 support conversations synthesized into insight doc", "done": false },
+        { "text": "One pricing experiment run and documented", "done": false },
+        { "text": "One RICE call made that killed a feature you loved", "done": false }
       ]
     },
     {
       "id": 5,
-      "title": "Capstone: Ship & Monetize",
-      "goal": "One product with real users and live revenue.",
+      "title": "Electives - Agentic Edge",
+      "goal": "Optional differentiators. Never blocks shipping - picked up when curiosity wins.",
+      "status": "optional",
+      "checkpoints": [
+        { "text": "Structured outputs used in a real production task", "done": false },
+        { "text": "RAG prototype over own documents working end-to-end", "done": false },
+        { "text": "Eval suite showing measurable improvement across 3 runs", "done": false },
+        { "text": "FMCG analyst agent running autonomously, exposed via MCP", "done": false }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Ship & Monetize",
+      "goal": "One product with real users, live revenue, and evidence of retention.",
       "status": "locked",
       "checkpoints": [
-        { "text": "Waitlist → launch", "done": false },
-        { "text": "Stripe live payments", "done": false },
-        { "text": "First paying customer OR 100 signups", "done": false }
+        { "text": "Waitlist live and collecting emails", "done": false },
+        { "text": "Launch executed with post-launch retro written", "done": false },
+        { "text": "First paying customer OR 100 signups", "done": false },
+        { "text": "One measured retention improvement shipped", "done": false }
       ]
     }
   ]
