@@ -27,7 +27,7 @@
     "title": "The daily self-updating news loop",
     "lanes": [
       {
-        "label": "Collect — cron, 08:00 IST",
+        "label": "Collect - cron, 08:00 IST",
         "steps": [
           "GitHub Actions workflow wakes on schedule",
           {

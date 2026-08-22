@@ -27,9 +27,9 @@
     "title": "From Gutenberg essay to publication-ready MP3",
     "lanes": [
       {
-        "label": "Backend — Python CLI",
+        "label": "Backend - Python CLI",
         "steps": [
-          "User query — essay title or Book ID",
+          "User query - essay title or Book ID",
           {
             "t": "extractor.py scrapes Gutenberg, falls back across 4 mirrors",
             "via": "fetches text with"
@@ -48,7 +48,7 @@
             "via": "produces in 3 segments:"
           },
           {
-            "t": "script.json — Intro / Deep Dive / Outro with history context",
+            "t": "script.json - Intro / Deep Dive / Outro with history context",
             "via": "is rendered by"
           }
         ]
@@ -61,7 +61,7 @@
             "via": "streams tracks into"
           },
           {
-            "t": "mixer.py — FFmpeg trims silences, 0.6s gaps, -200ms interruptions, music ducking",
+            "t": "mixer.py - FFmpeg trims silences, 0.6s gaps, -200ms interruptions, music ducking",
             "via": "hands the master to"
           },
           {
