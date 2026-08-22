@@ -5,6 +5,35 @@
 
 ---
 
+## 2026-08-22 · Case studies v2 — PDF-driven depth + /projects fix
+
+**Done:**
+- Extracted both uploaded PDFs with pypdf after installing it (model can't ingest
+  PDFs natively). Discovered Podcastmaker = "Vibe Project 2: Gutenberg Essay
+  Podcast Generator"; Kpop = "Vibe Project 1" with full pivot story.
+- Fixed the empty /projects page: my v3 rewrite used "../data/..." from
+  src/pages/projects/ — one level short. Vite's glob returns {} silently on
+  no-match instead of erroring, so nothing rendered. Correct path + retitled.
+- New data-driven FlowDiagram component (lanes → numbered steps ↓ arrows) styled
+  to theme; every project now has a flow field replicating the PDF charts.
+- Case study layout restructured: Stack → Problem → How it works (diagram) →
+  Decisions → What I learned → Outcome.
+- Enriched Kpop + Podcastmaker with PDF detail: mirror fallbacks, pronunciation
+  map, round-robin LLM rotation, interruption-overlap mixing, pivot story,
+  API-key loss lesson. FMCG: archived status, Phase 3 refs removed.
+
+**Learned:**
+- Vite import.meta.glob fails SILENTLY on bad paths — an empty object, not an
+  error. Silent-failure tools demand explicit output verification.
+- pypdf + sys.stdout.reconfigure(encoding="utf-8") beats Windows cp1252 crashes;
+  same encoding discipline as PS Get-Content earlier.
+
+**Next:** Aman reviews case studies vs original PDFs (esp. flowchart fidelity).
+
+---
+
+---
+
 ## 2026-08-22 · Mobile pass + copy fixes
 
 **Done:**

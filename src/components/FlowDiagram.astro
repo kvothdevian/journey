@@ -1,0 +1,39 @@
+---
+// Themed flowchart: renders lanes + steps as a vertical signal chain.
+const { flow } = Astro.props;
+
+let counter = 0;
+const seq = [];
+flow.lanes.forEach((lane, li) => {
+  seq.push({ type: "lane", label: lane.label });
+  lane.steps.forEach((step, si) => {
+    counter += 1;
+    seq.push({ type: "step", n: counter, text: step });
+    const isLastOverall = li === flow.lanes.length - 1 && si === lane.steps.length - 1;
+    if (!isLastOverall) seq.push({ type: "arrow" });
+  });
+});
+---
+
+<div class="flow">
+  {
+    seq.map((item) => {
+      if (item.type === "lane") {
+        return (
+          <div class="flow-lane-row">
+            <span class="flow-lane-pill">{item.label}</span>
+          </div>
+        );
+      }
+      if (item.type === "arrow") {
+        return <div class="flow-arrow">↓</div>;
+      }
+      return (
+        <div class="flow-step">
+          <span class="flow-n">{String(item.n).padStart(2, "0")}</span>
+          <span class="flow-txt">{item.text}</span>
+        </div>
+      );
+    })
+  }
+</div>

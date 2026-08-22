@@ -2,8 +2,8 @@
   "slug": "fmcg",
   "name": "FMCG Insights Mailer",
   "period": "2025",
-  "status": "archived-rebuild-planned",
-  "tagline": "Daily FMCG insights by email. Becomes the Phase 3 agent rebuild.",
+  "status": "archived",
+  "tagline": "Daily FMCG insights delivered by email.",
   "repo": "https://github.com/kvothdevian/FMCG",
   "live": null,
   "stack": ["Python"],
@@ -23,5 +23,21 @@
       "I had no way to judge whether the 'insights' were actually good; shipping without any quality measure is how projects quietly die (this one did)"
     ]
   },
-  "outcome": "Archived deliberately — its rebuild as an evaluated autonomous analyst is the Phase 3 capstone of the roadmap."
+  "flow": {
+    "lanes": [
+      {
+        "label": "Collect",
+        "steps": ["Scheduled run pulls FMCG industry sources"]
+      },
+      {
+        "label": "Package",
+        "steps": ["Format the day's findings into a readable digest"]
+      },
+      {
+        "label": "Deliver",
+        "steps": ["Send the digest as a daily email"]
+      }
+    ]
+  },
+  "outcome": "Archived after months of reliable service — its weaknesses (hardcoded sources, no quality measurement) are exactly what I want to solve with an agentic rebuild someday."
 }

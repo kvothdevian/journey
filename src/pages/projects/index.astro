@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 
-const mods = import.meta.glob("../data/projects/*.json", { eager: true });
+const mods = import.meta.glob("../../data/projects/*.json", { eager: true });
 const projects = Object.values(mods)
   .map((m) => m.default)
   .sort((a, b) => (a.status === "live" ? -1 : 0) - (b.status === "live" ? -1 : 0));
@@ -11,20 +11,27 @@ const routeColors = ["var(--l0)", "var(--l1)", "var(--l2)", "var(--l3)", "var(--
 ---
 
 <Layout title="Projects · अ Man Learns Things">
-  <h1>Lines opened</h1>
-  <p class="page-intro">Case studies: problem → decisions → what I tried → what broke.</p>
+  <h1>Projects</h1>
+  <p class="page-intro">
+    Case studies — problem → how it works → decisions → what broke.
+    <b>{projects.length} shipped so far.</b>
+  </p>
 
   <div class="work-grid" style="margin-top:1.6rem;">
     {
       projects.map((p, i) => (
-        <a class="work-card" href={`${base}/projects/${p.slug}/`} style={`--route-color:${routeColors[i % routeColors.length]};`}>
+        <a
+          class="work-card"
+          href={`${base}/projects/${p.slug}/`}
+          style={`--route-color:${routeColors[i % routeColors.length]};border-left-width:6px;border-top-width:1.5px;`}
+        >
           <div class="line-head">
             <span class="route-plate">{p.slug.slice(0, 4).toUpperCase()}</span>
             <span class={`badge ${p.status.toLowerCase().replace(/\s+/g, "-")}`}>{p.status.replace(/-/g, " ")}</span>
           </div>
           <h3>{p.name}</h3>
           <p>{p.tagline}</p>
-          <span class="go">read case study →</span>
+          <span class="go">{p.flow ? `${p.flow.lanes.reduce((n, l) => n + l.steps.length, 0)} pipeline steps · ` : ""}read case study →</span>
         </a>
       ))
     }
