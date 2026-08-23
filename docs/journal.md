@@ -5,6 +5,25 @@
 
 ---
 
+## 2026-08-23 · The REAL bug: skill-tree shipped without its Layout wrapper
+
+**Done:**
+- Live-fetched /skill-tree/ and read the actual document - it started with
+  <!DOCTYPE html><div class="web"> ... no <html>, no <head>, NO STYLESHEET.
+- Root cause: when I rewrote the page in v2, my new .astro file never imported
+  or wrapped content in Layout.astro, so Astro emitted a bare fragment.
+- Fix: import + wrap in <Layout title="Skill Tree ...">. Build now emits full
+  document with nav + stylesheet link.
+- Lesson logged: every prior "verified live" check was substring-based and
+  could pass on a headless fragment. New rule: always assert document skeleton
+  (<html>, stylesheet href) before feature checks.
+
+**Learned:**
+- A page can contain every correct piece and still be broken if it ships
+  without its container. Verify structure first, features second.
+
+---
+
 ## 2026-08-22 · Skill web v3: numbered nodes + external key
 
 **Done:**
