@@ -5,6 +5,25 @@
 
 ---
 
+## 2026-08-23 · Skill Map v4: Columnar Atlas replaces the constellation
+
+**Done:**
+- Researched what makes learning maps approachable: roadmap.sh (364k stars)
+  puts TEXT INSIDE boxes in a vertical flow; game skill-tree guides say
+  clarity beats cleverness; progress-tracker UX says labels beat numbers.
+- Rebuilt /skill-tree/ as the Columnar Atlas: 7 phase columns of named pills,
+  left-rail dotted spine, progress counts per phase, prereq footnote chips.
+- No canvas, no scaling math, no zoom buttons - responsive via grid
+  (>1200px), snap pan (700-1199), stack (<700). Zero JS.
+
+**Learned:**
+- The third redesign of this page finally followed the research instead of my
+  aesthetic instinct. Radial graphs are for relationships between everything;
+  a learning journey is mostly sequential - show it as territory columns.
+- Approachable = native-size text you can read without interacting.
+
+---
+
 ## 2026-08-23 · The REAL bug: skill-tree shipped without its Layout wrapper
 
 **Done:**
