@@ -1,205 +1,75 @@
 ---
-// Radial constellation skill web — numbered nodes + external key.
-// Labels live OUTSIDE the canvas (in the key) so nothing can collide or shrink
-// into unreadability. design.md §5 contract.
+// Skill Map — Columnar Atlas: 7 phase columns of named pills.
+// Text lives inside real DOM boxes at native size; no canvas, no scaling,
+// no collision math possible. design.md §5 contract.
 import Layout from "../layouts/Layout.astro";
 import skills from "../data/skills.json";
 
 const statusOrder = { learning: 0, learned: 1, locked: 2 };
-const STATUS_LABEL = { learning: "in progress", learned: "learned", locked: "not yet built" };
+const phases = skills.phases.map((p) => {
+  const nodes = skills.nodes
+    .filter((n) => n.phase === p.id)
+    .sort((a, b) => statusOrder[a.status] - statusOrder[b.status]);
+  const learned = nodes.filter((n) => n.status === "learned").length;
+  return { ...p, nodes, learned, total: nodes.length };
+});
 
-const lanes = skills.phases.map((phase, li) => ({
-  ...phase,
-  li,
-  color: `var(--l${li % 6})`,
-  nodes: skills.nodes
-    .filter((n) => n.phase === phase.id)
-    .sort((a, b) => statusOrder[a.status] - statusOrder[b.status]),
-}));
-
-const sector = 360 / lanes.length;
-const R0 = 165;
-const RSTEP = 74;
-
-let minX = -34, minY = -34, maxX = 34, maxY = 34; // root roundel footprint
-
-const raw = new Map();
-let num = 0;
-for (const lane of lanes) {
-  const centerAng = -90 + lane.li * sector;
-  lane.nodes.forEach((node, si) => {
-    const r = R0 + si * RSTEP;
-    const dir = si % 2 === 0 ? 1 : -1;
-    const ang = centerAng + dir * Math.min(si * 6.5, 19);
-    const rad = (ang * Math.PI) / 180;
-    const x = r * Math.cos(rad);
-    const y = r * Math.sin(rad);
-    minX = Math.min(minX, x); maxX = Math.max(maxX, x);
-    minY = Math.min(minY, y); maxY = Math.max(maxY, y);
-    num += 1;
-    raw.set(node.id, { x, y, num, name: node.name, status: node.status });
-  });
-}
-
-const PAD = 42; // node radius + status ring + breathing room
-minX -= PAD; maxX += PAD; minY -= PAD; maxY += PAD;
-const W = Math.round(maxX - minX);
-const H = Math.round(maxY - minY);
-const CX = -minX;
-const CY = -minY;
-
-const pos = new Map();
-raw.forEach((v, id) => pos.set(id, { ...v, x: v.x + CX, y: v.y + CY }));
-
-type Edge = { d: string; color: string; locked: boolean };
-const edges: Edge[] = [];
-
-for (const lane of lanes) {
-  if (!lane.nodes.length) continue;
-  const p = pos.get(lane.nodes[0].id)!;
-  edges.push({ d: `M ${CX} ${CY} L ${p.x} ${p.y}`, color: "#201b14", locked: false });
-}
-
-for (const lane of lanes) {
-  for (let si = 0; si < lane.nodes.length - 1; si++) {
-    const a = pos.get(lane.nodes[si].id)!;
-    const b = pos.get(lane.nodes[si + 1].id)!;
-    edges.push({
-      d: `M ${a.x} ${a.y} Q ${(a.x + b.x) / 2} ${(a.y + b.y) / 2} ${b.x} ${b.y}`,
-      color: lane.color,
-      locked: lane.nodes[si + 1].status === "locked",
-    });
-  }
-}
-
-for (const node of skills.nodes) {
-  for (const reqId of node.requires) {
-    const s = pos.get(reqId);
-    const t = pos.get(node.id);
-    if (!s || !t || s.phaseId === t.phaseId) continue;
-    const mx = (s.x + t.x) / 2 + (t.y - s.y) * 0.14;
-    const my = (s.y + t.y) / 2 - (t.x - s.x) * 0.14;
-    edges.push({
-      d: `M ${s.x} ${s.y} Q ${mx} ${my}, ${t.x} ${t.y}`,
-      color: t.color,
-      locked: node.status === "locked",
-    });
-  }
-}
+const byId = Object.fromEntries(skills.nodes.map((n) => [n.id, n]));
+const reqNames = (n: { requires: string[] }) =>
+  n.requires.map((r) => byId[r]?.name).filter(Boolean);
 ---
 
-<Layout title="Skill Tree · अ Man Learns Things">
-<div class="web">
-  <p class="fig-convention">
-    constellation map · dot colors = phase lines below · solid chords = dependencies between lines ·
-    hover any station for its name · full index under the map
-  </p>
+<Layout title="Skill Map · अ Man Learns Things">
+  <div class="atlas">
+    <h1 class="page-title">Skill Map</h1>
+    <p class="fig-convention">
+      seven territories, left to right · every box is clickable when it has
+      evidence · solid jade = learned · pulsing saffron = in progress · hollow =
+      not yet built
+    </p>
 
-  <div class="web-frame" id="webframe">
-    <div class="web-canvas" id="webcanvas" style={`width:${W}px;height:${H}px;`}>
-      <svg width={W} height={H} role="img" aria-label={`Skill web: ${skills.nodes.length} numbered stations across ${lanes.length} phases`}>
-        {
-          edges.map((e) => (
-            <path
-              d={e.d}
-              fill="none"
-              stroke={e.color}
-              stroke-width={e.locked ? 2 : 3.5}
-              stroke-opacity={e.locked ? 0.25 : 0.8}
-              stroke-dasharray={e.locked ? "6 8" : undefined}
-            />
-          ))
-        }
-        {
-          [...pos.entries()].map(([id, p]) => {
-            const st =
-              p.status === "learned"
-                ? { fill: "#1F9D6E", ring: "#1F9D6E", txt: "#fff" }
-                : p.status === "learning"
-                  ? { fill: "#E8890C", ring: "#E8890C", txt: "#fff" }
-                  : { fill: "#FFFDF7", ring: "#CBBFA9", txt: "#201b14" };
-            return (
-              <g class={p.status === "learning" ? "pulse" : undefined}>
-                <title>{`${p.num}. ${p.name} — ${STATUS_LABEL[p.status]}`}</title>
-                <circle cx={p.x} cy={p.y} r="15" fill={st.fill} stroke="#201b14" stroke-width="3" />
-                <circle cx={p.x} cy={p.y} r="21" fill="none" stroke={st.ring} stroke-width="2.5" />
-                <text
-                  x={p.x}
-                  y={p.y + 4}
-                  text-anchor="middle"
-                  font-family="'JetBrains Mono', monospace"
-                  font-size="11"
-                  font-weight="700"
-                  fill={st.txt}
-                >
-                  {String(p.num).padStart(2, "0")}
-                </text>
-              </g>
-            );
-          })
-        }
-      </svg>
+    <div class="atlas-board">
+      {
+        phases.map((p) => (
+          <section class="atlas-col" style={`--pc:${p.color};`} aria-label={`${p.name} — ${p.learned} of ${p.total} learned`}>
+            <header class="atlas-head">
+              <span class="atlas-roundel">{`L${p.id}`}</span>
+              <div class="atlas-head-txt">
+                <h2>{p.name}</h2>
+                <span class="atlas-count">
+                  {p.learned}/{p.total} learned
+                </span>
+              </div>
+            </header>
 
-      <div class="web-root" style={`left:${CX - 32}px;top:${CY - 32}px;`} title="you are here">अ</div>
+            <ol class="atlas-spine">
+              {p.nodes.map((n) => {
+                const needs = reqNames(n);
+                return (
+                  <li class={`atlas-stop ${n.status}`}>
+                    <span class="atlas-name">
+                      {n.evidence ? (
+                        <a href={n.evidence}>{n.name}</a>
+                      ) : (
+                        n.name
+                      )}
+                    </span>
+                    {needs.length > 0 && (
+                      <span class="atlas-needs">needs: {needs.join(", ")}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        ))
+      }
     </div>
 
-    <div class="web-zoom">
-      <button type="button" id="zoomout" aria-label="Zoom out">−</button>
-      <button type="button" id="zoomreset" aria-label="Fit to width">⌂</button>
-      <button type="button" id="zoomin" aria-label="Zoom in">+</button>
+    <div class="fig-legend">
+      <span><i class="sw learned-dot"></i> learned</span>
+      <span><i class="sw learning-dot"></i> in progress</span>
+      <span><i class="sw locked-ring"></i> not yet built</span>
     </div>
   </div>
-
-  <div class="fig-legend">
-    <span><i class="sw learned-dot"></i> learned</span>
-    <span><i class="sw learning-dot"></i> in progress</span>
-    <span><i class="sw locked-ring"></i> not yet built</span>
-  </div>
-
-  <h2 class="web-key-title">Station index</h2>
-  <p class="page-intro" style="margin-top:-0.4rem;font-size:0.88rem;">
-    Numbers match the map above. Hover a station to see its name.
-  </p>
-  <div class="web-key">
-    {
-      lanes.map((lane) => (
-        <details open={lane.li === 0}>
-          <summary style={`--lc:${lane.color};`}>
-            <span class="key-plate">L{lane.li}</span> {lane.name}
-          </summary>
-          <ul>
-            {lane.nodes.map((n) => (
-              <li class={n.status} data-num={String(raw.get(n.id).num).padStart(2, "0")}>
-                <span class="key-num">{String(raw.get(n.id).num).padStart(2, "0")}</span>
-                {n.name}
-                {n.evidence ? <em> — {n.evidence}</em> : null}
-              </li>
-            ))}
-          </ul>
-        </details>
-      ))
-    }
-  </div>
-</div>
-
-<script define:vars={{ W, H }}>
-  const frame = document.getElementById("webframe");
-  const canvas = document.getElementById("webcanvas");
-  let scale = 1;
-  const apply = () => {
-    canvas.style.transformOrigin = "top left";
-    canvas.style.transform = `scale(${scale})`;
-    frame.style.height = `${H * scale}px`;
-  };
-  const fitToWidth = () => {
-    const fw = frame.clientWidth || 1000;
-    scale = Math.max(0.35, Math.min(1.4, fw / W));
-    apply();
-  };
-  fitToWidth();
-  window.addEventListener("resize", fitToWidth);
-  document.getElementById("zoomin")?.addEventListener("click", () => { scale = Math.min(2, scale + 0.25); apply(); });
-  document.getElementById("zoomout")?.addEventListener("click", () => { scale = Math.max(0.4, scale - 0.25); apply(); });
-  document.getElementById("zoomreset")?.addEventListener("click", fitToWidth);
-</script>
 </Layout>

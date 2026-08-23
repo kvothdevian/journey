@@ -247,79 +247,113 @@ nav[aria-label="Main"] a[aria-current="page"] {
 .stations-opened h3 { margin: 0 0 0.15rem; font-size: 1.02rem; font-weight: 800; }
 .stations-opened p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
-/* ---------- Skill web: radial constellation ---------- */
-.web { margin-top: 2rem; }
-.web-frame {
-  position: relative;
+/* ---------- Skill map: columnar atlas ---------- */
+.atlas { margin-top: 2rem; }
+.atlas-board {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(196px, 1fr));
+  gap: 1.1rem;
+}
+@media (max-width: 1199px) {
+  .atlas-board {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 224px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 0.75rem;
+    overscroll-behavior-x: contain;
+  }
+  .atlas-col { scroll-snap-align: start; }
+}
+@media (max-width: 699px) {
+  .atlas-board {
+    grid-auto-flow: row;
+    grid-auto-columns: unset;
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+}
+
+.atlas-col {
+  background: var(--paper-raised);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  border-top: 4px solid var(--pc);
+  padding: 0.85rem 0.9rem;
+}
+.atlas-head {
+  display: flex; align-items: center; gap: 0.55rem;
+  margin-bottom: 0.7rem;
+}
+.atlas-roundel {
+  flex: none;
+  width: 34px; height: 34px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--pc); color: var(--paper-raised);
+  font-family: var(--font-mono); font-weight: 700; font-size: 0.78rem;
   border: 2px solid var(--ink);
-  border-radius: 14px;
-  background:
-    radial-gradient(circle at 12px 12px, rgba(32,27,20,.06) 1.5px, transparent 1.6px) 0 0 / 30px 30px,
-    var(--paper-raised);
-  overflow: auto;
-  box-shadow: 6px 6px 0 rgba(32,27,20,.12);
+  box-shadow: 2px 2px 0 rgba(32,27,20,.25);
 }
-.web-canvas { position: relative; transform-origin: top left; }
-.web-root {
-  position: absolute;
-  display: flex; align-items: center; justify-content: center;
-  font-family: "Noto Sans Devanagari", var(--font-display);
-  font-weight: 700; font-size: 1.7rem; color: #fff;
-  background: var(--ink); border-radius: 50%;
-  border: 3px solid var(--paper-raised);
-  outline: 3px solid var(--ink);
+.atlas-head-txt h2 {
+  margin: 0; font-size: 0.95rem; line-height: 1.15; font-weight: 800;
 }
-.web-zoom {
-  position: absolute; right: 12px; top: 12px;
-  display: flex; flex-direction: column; gap: 4px; z-index: 5;
+.atlas-count {
+  display: block;
+  font-family: var(--font-mono); font-size: 0.64rem; color: var(--muted);
 }
-.web-zoom button {
-  width: 34px; height: 34px; border-radius: 8px;
-  border: 2px solid var(--ink); background: var(--paper-raised);
-  font-family: var(--font-mono); font-size: .95rem; font-weight: 700;
-  cursor: pointer;
+
+.atlas-spine {
+  list-style: none; margin: 0; padding: 0;
+  position: relative;
 }
-.web-zoom button:hover { background: var(--ink); color: var(--paper); }
-@keyframes pulse-ring {
-  0%, 100% { stroke-width: 4; }
-  50% { stroke-width: 6.5; }
+.atlas-spine::before {
+  content: "";
+  position: absolute; left: 7px; top: 10px; bottom: 10px;
+  border-left: 2px dotted var(--line-strong);
 }
-.pulse circle { animation: pulse-ring 2s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .pulse circle { animation: none; } }
+.atlas-stop {
+  position: relative;
+  margin: 0 0 0.5rem 22px;
+  padding: 0.42rem 0.6rem;
+  background: var(--paper);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  font-size: 0.84rem; font-weight: 600; line-height: 1.3;
+}
+.atlas-stop::before {
+  content: "";
+  position: absolute; left: -19.5px; top: 50%;
+  transform: translateY(-50%);
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--muted);
+  border: 2px solid var(--ink);
+}
+.atlas-stop.learned { border-color: #1F9D6E; background: #EDF7F1; }
+.atlas-stop.learned::before { background: #1F9D6E; }
+.atlas-stop.learning { border-color: #E8890C; background: #FDF3E4; }
+.atlas-stop.learning::before { background: #E8890C; animation: stop-pulse 2s ease-in-out infinite; }
+@keyframes stop-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232,137,12,.45); }
+  50% { box-shadow: 0 0 0 5px rgba(232,137,12,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-stop.learning::before { animation: none; }
+}
+.atlas-name a { color: inherit; text-decoration: underline dotted; text-underline-offset: 2px; }
+.atlas-name a:hover { color: var(--ink); text-decoration-style: solid; }
+.atlas-needs {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-mono); font-size: 0.62rem; font-weight: 400;
+  color: var(--muted);
+}
+.atlas .fig-legend { margin-top: 1.4rem; }
 
 .sw { display: inline-block; width: 13px; height: 13px; border-radius: 50%; vertical-align: -2px; }
 .learned-dot { background: #1F9D6E; border: 2.5px solid var(--ink); }
 .learning-dot { background: #E8890C; border: 2.5px solid var(--ink); }
 .locked-ring { background: var(--paper-raised); border: 2.5px dashed var(--muted); }
-.key-num {
-  font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
-  color: var(--muted); margin-right: 0.45rem;
-}
-.web-key li.learned .key-num { color: #1F9D6E; }
-.web-key li.learning .key-num { color: #E8890C; }
-.web-key-title { margin-bottom: 0.25rem; }
-.web-key { margin-top: 1rem; display: grid; gap: .45rem; }
-.web-key details {
-  border: 1.5px solid var(--line-strong); border-radius: 9px;
-  padding: .55rem .85rem; background: var(--paper-raised);
-}
-.web-key summary {
-  cursor: pointer; font-weight: 700; font-size: .88rem;
-  display: flex; align-items: center; gap: .5rem; list-style: none;
-}
-.web-key summary::-webkit-details-marker { display: none; }
-.key-plate {
-  font-family: var(--font-mono); font-size: .66rem; font-weight: 700;
-  background: var(--lc); color: var(--paper-raised);
-  border-radius: 5px; padding: .08rem .42rem;
-}
-.web-key ul { list-style: none; margin: .5rem 0 0; padding: 0; }
-.web-key li { font-size: .84rem; padding: .18rem 0; }
-.web-key li em { color: var(--muted); font-style: normal; font-family: var(--font-mono); font-size: .68rem; }
-.web-key li.learned::before { content: "● "; color: #1F9D6E; }
-.web-key li.learning::before { content: "◐ "; color: #E8890C; }
-.web-key li.locked { color: var(--muted); }
-.web-key li.locked::before { content: "○ "; color: var(--muted); }
 
 /* ---------- Roadmap: status kanban ---------- */
 .seq-ribbon {

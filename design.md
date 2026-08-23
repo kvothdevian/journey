@@ -78,10 +78,11 @@ mono-small 0.72–0.85rem. Line-height ≥ 1.55 for body.
 - **btn-primary / btn-ghost** — 2px ink border, radius 8px; hover = translate(-2,-2)+shadow.
   One primary per view.
 - **FlowDiagram** — boxed-step pipeline chart. Rules below in §5.
-- **Skill web** — radial constellation: root at center, phase sectors as colored
-  spiral arms. Nodes carry NUMBERS, never floating text labels — names live in
-  the numbered key below the canvas (collision-proof by construction).
-  Status fills: jade learned / amber pulsing / hollow locked. Zoom buttons mandatory.
+- **Skill map (Columnar Atlas)** — seven phase columns L0→L6; every skill is a
+  named DOM pill at native size (no canvas, no scaling, no zoom controls).
+  Left-rail dotted spine per column; status = jade fill / saffron pulse / hollow.
+  Cross-phase prerequisites are footnote chips (`needs: X`), never drawn chords.
+  ≥1200px all columns · 700–1199 horizontal snap pan · <700 stacked.
 - **Roadmap kanban** — Done / In Transit / Not Yet Built columns; cards carry L{n}
   plates so sequence survives; sequence ribbon above the board.
 - **ticket** — learning entry: perforated left rail + अ mark; one lesson per ticket.
@@ -117,3 +118,4 @@ arrows rotate to ↓.
 | No per-component focus styles beyond global outline | Low | global 3px ink outline acceptable; revisit if custom controls added |
 | Theme pivot: dropped train metaphor per Aman - kept palette/typography/grammar; added constellation + kanban contracts | Low | done this release |
 | Constellation labels unreadable at fit-to-width zoom | High | replaced floating labels with numbered nodes + external key; floating graph labels now forbidden |
+| Constellation cold and indirect even when geometrically clean | High | replaced with Columnar Atlas: named pills in 7 phase columns; research-backed (roadmap.sh pattern: text inside boxes, vertical flow) |
