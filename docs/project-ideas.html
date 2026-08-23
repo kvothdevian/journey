@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Ideas Catalog · अ Man Learns Things</title>
+<style>
+:root{--paper:#F6F1E7;--raised:#FFFDF7;--ink:#201B14;--muted:#5F5648;--line:#E4DAC8;--ls:#CBBFA9;--fin:#E8890C;--civic:#1F9D6E;--wild:#8E5BA6;--mono:'JetBrains Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;--sans:'Instrument Sans',-apple-system,'Segoe UI',Roboto,sans-serif;--disp:'Archivo','Arial Black',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.65;padding:2rem clamp(.75rem,3vw,2.5rem)}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:2rem;max-width:1400px;margin:0 auto}
+aside{position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow-y:auto;background:var(--raised);border:2px solid var(--ink);border-radius:14px;padding:1.15rem;box-shadow:6px 6px 0 rgba(32,27,20,.12)}
+aside h2{font-family:var(--disp);font-weight:800;font-size:.95rem;text-transform:uppercase;margin-bottom:.6rem;border-bottom:1px dashed var(--ls);padding-bottom:.5rem}
+.fgroup{margin-bottom:.85rem}
+.fgroup p{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.fgroup label{display:flex;align-items:center;gap:.45rem;font-size:.87rem;padding:.12rem 0;cursor:pointer}
+.fgroup input{accent-color:var(--ink);width:15px;height:15px;cursor:pointer}
+.dot{display:inline-block;width:10px;height:10px;border-radius:999px;border:1.5px solid currentColor}
+.toc ol{list-style:none;margin-top:.4rem}
+.toc a{display:block;color:var(--ink);text-decoration:none;font-size:.84rem;padding:.22rem .35rem;border-left:3px solid transparent;border-radius:0 6px 6px 0}
+.toc a:hover{background:var(--paper)}
+.toc a.d-fin:hover{border-left-color:var(--fin)}.toc a.d-civic:hover{border-left-color:var(--civic)}.toc a.d-wild:hover{border-left-color:var(--wild)}
+.toc .n{font-family:var(--mono);font-size:.7rem;color:var(--muted);display:inline-block;width:1.7em}
+header.hero h1{font-family:var(--disp);font-weight:900;font-stretch:110%;letter-spacing:-.01em;font-size:clamp(2rem,4vw,2.9rem);line-height:1.08}
+header.hero h1 .deva{font-family:'Noto Sans Devanagari',var(--disp);font-weight:900;font-size:1.08em}
+header.hero .sub{color:var(--muted);max-width:62ch;margin-top:.6rem}
+.barbox{margin-top:1.2rem;background:var(--raised);border:2px solid var(--ink);border-radius:12px;padding:1rem 1.25rem;box-shadow:3px 3px 0 var(--ls)}
+.barbox h2{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem}
+.barbox li{margin-left:1.2rem;font-size:.92rem;margin-bottom:.15rem}
+.legend{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.plate{font-family:var(--mono);font-size:.68rem;font-weight:700;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:.1rem .55rem;display:inline-flex;align-items:center;gap:.3rem}
+.plate::before{content:"●";font-size:.6em}
+.p-fin{color:#9A5B00}.p-civic{color:#136B48}.p-wild{color:#6B3D80}
+.p-wknd,.p-2wk,.p-6wk{color:var(--ink)}
+.p-wknd::before{content:"■"}.p-2wk::before{content:"▲"}.p-6wk::before{content:"◆"}
+.tablewrap{overflow-x:auto;margin-top:1.5rem;background:var(--raised);border:2px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 rgba(32,27,20,.12)}
+table.cmp{border-collapse:collapse;width:100%;min-width:860px;font-size:.86rem}
+table.cmp th{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;text-align:left;padding:.65rem .7rem;border-bottom:2px solid var(--ink);background:var(--raised)}
+table.cmp td{padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:middle}
+table.cmp tr:last-child td{border-bottom:none}
+table.cmp tbody tr:hover{background:var(--paper)}
+table.cmp td:first-child{font-family:var(--mono);color:var(--muted);font-size:.74rem}
+table.cmp a{color:var(--ink);text-decoration:none;font-weight:600}
+table.cmp a:hover{text-decoration:underline}
+.wow{white-space:nowrap;letter-spacing:.1em;font-size:.72rem}
+.eff{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;border:1.5px solid currentColor;border-radius:6px;padding:.06rem .4rem;white-space:nowrap}
+.eff-l{color:#136B48}.eff-m{color:#9A5B00}.eff-h{color:#B03B30}
+section.cards{margin-top:2.5rem;display:flex;flex-direction:column;gap:1.1rem}
+details.card{background:var(--raised);border:2px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 rgba(32,27,20,.12);scroll-margin-top:1.5rem}
+details.card[open]{box-shadow:8px 8px 0 rgba(32,27,20,.18)}
+details.d-fin{border-top:6px solid var(--fin)}details.d-civic{border-top:6px solid var(--civic)}details.d-wild{border-top:6px solid var(--wild)}
+summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;padding:1.05rem 1.3rem}
+summary::-webkit-details-marker{display:none}
+summary .num{font-family:var(--mono);font-weight:700;font-size:.8rem;color:var(--muted)}
+summary .ttl{font-family:var(--disp);font-weight:800;font-size:1.22rem;letter-spacing:-.01em}
+summary .pitch{flex-basis:100%;color:var(--muted);font-size:.94rem}
+summary .tags{margin-left:auto;display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+summary .plus{font-family:var(--mono);font-weight:700;font-size:1.25rem;line-height:1}
+summary .plus::after{content:"+"}details[open] summary .plus::after{content:"−"}
+.bd{padding:0 1.3rem 1.3rem;border-top:1px dashed var(--ls);padding-top:1rem}
+.bd h4{font-family:var(--mono);font-size:.73rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:1.05rem 0 .35rem}
+.bd p,.bd li{font-size:.93rem}
+.bd ul,.bd ol{margin-left:1.25rem;margin-bottom:.5rem}
+.bd li{margin-bottom:.15rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:.5rem}
+.two>div{border:1px solid var(--ls);border-radius:10px;padding:.7rem .9rem;background:var(--paper)}
+.two h5{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;margin-bottom:.3rem}
+.gray{background:rgba(142,91,166,.09);border:1.5px dashed #8E5BA6;border-radius:10px;padding:.55rem .8rem;font-size:.88rem;margin:.5rem 0}
+.gray b{font-family:var(--mono);text-transform:uppercase;font-size:.72rem}
+table.alt{border-collapse:collapse;width:100%;font-size:.85rem;margin:.3rem 0 .5rem;border:1px solid var(--ls)}
+table.alt th{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;text-align:left;padding:.35rem .55rem;border:1px solid var(--ls);background:var(--paper)}
+table.alt td{padding:.35rem .55rem;border:1px solid var(--line);vertical-align:top}
+.def{font-family:var(--mono);font-size:.67rem;text-transform:uppercase;color:#136B48;font-weight:700;white-space:nowrap}
+pre.arch{font-family:var(--mono);font-size:.74rem;line-height:1.5;background:var(--paper);border:1px dashed var(--ls);border-radius:10px;padding:.7rem .9rem;overflow-x:auto;margin:.3rem 0 .5rem;white-space:pre}
+.meta{font-family:var(--mono);font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.6rem;margin-top:1rem}
+footer{max-width:1400px;margin:3rem auto 0;color:var(--muted);font-size:.85rem;border-top:1px dashed var(--ls);padding-top:1rem}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none}}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <h2>Filters</h2>
+  <div class="fgroup"><p>Domain</p>
+    <label><input type="checkbox" class="fd" value="fin" checked><span class="dot" style="color:#9A5B00"></span>Fintech-adjacent</label>
+    <label><input type="checkbox" class="fd" value="civic" checked><span class="dot" style="color:#136B48"></span>Civic / governance</label>
+    <label><input type="checkbox" class="fd" value="wild" checked><span class="dot" style="color:#6B3D80"></span>Wildcard</label>
+  </div>
+  <div class="fgroup"><p>Complexity</p>
+    <label><input type="checkbox" class="fc" value="wknd" checked>■ Weekend</label>
+    <label><input type="checkbox" class="fc" value="twk" checked>▲ Two-week</label>
+    <label><input type="checkbox" class="fc" value="swk" checked>◆ Six-week</label>
+  </div>
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li class="d-fin"><a href="#i01" data-d="fin"><span class="n">01</span>BudgetLens India</a></li>
+      <li class="d-fin"><a href="#i02" data-d="fin"><span class="n">02</span>Real Rupee</a></li>
+      <li class="d-fin"><a href="#i03" data-d="fin"><span class="n">03</span>UPI Pulse</a></li>
+      <li class="d-fin"><a href="#i04" data-d="fin"><span class="n">04</span>Asset Reality Check</a></li>
+      <li class="d-fin"><a href="#i05" data-d="fin"><span class="n">05</span>Offline Net-Worth Ledger</a></li>
+      <li class="d-fin"><a href="#i06" data-d="fin"><span class="n">06</span>Bank Fee Radar</a></li>
+      <li class="d-fin"><a href="#i07" data-d="fin"><span class="n">07</span>Small Savings Yield Board</a></li>
+      <li class="d-civic"><a href="#i08" data-d="civic"><span class="n">08</span>MPLADS Eye</a></li>
+      <li class="d-civic"><a href="#i09" data-d="civic"><span class="n">09</span>Sansad Watch</a></li>
+      <li class="d-civic"><a href="#i10" data-d="civic"><span class="n">10</span>RTI Copilot</a></li>
+      <li class="d-civic"><a href="#i11" data-d="civic"><span class="n">11</span>State Budget Compare</a></li>
+      <li class="d-civic"><a href="#i12" data-d="civic"><span class="n">12</span>India Votes Atlas</a></li>
+      <li class="d-civic"><a href="#i13" data-d="civic"><span class="n">13</span>AQI Cards</a></li>
+      <li class="d-civic"><a href="#i14" data-d="civic"><span class="n">14</span>Scheme Finder</a></li>
+      <li class="d-wild"><a href="#i15" data-d="wild"><span class="n">15</span>Free-Tier Atlas</a></li>
+      <li class="d-wild"><a href="#i16" data-d="wild"><span class="n">16</span>Mandi Price Watch</a></li>
+      <li class="d-wild"><a href="#i17" data-d="wild"><span class="n">17</span>Scan Bhav</a></li>
+      <li class="d-wild"><a href="#i18" data-d="wild"><span class="n">18</span>Namma Transit Tables</a></li>
+      <li class="d-wild"><a href="#i19" data-d="wild"><span class="n">19</span>GitHub Wrapped Any Year</a></li>
+      <li class="d-wild"><a href="#i20" data-d="wild"><span class="n">20</span>Gov Uptime Watch</a></li>
+      <li class="d-wild"><a href="#i21" data-d="wild"><span class="n">21</span>NCERT Quiz Forge</a></li>
+      <li class="d-wild"><a href="#i22" data-d="wild"><span class="n">22</span>Akshar Type Trainer</a></li>
+      <li class="d-wild"><a href="#i23" data-d="wild"><span class="n">23</span>Monsoon Almanac</a></li>
+      <li class="d-wild"><a href="#i24" data-d="wild"><span class="n">24</span>Agent Cost Compass</a></li>
+      <li class="d-wild"><a href="#i25" data-d="wild"><span class="n">25</span>DPIIT Startup Explorer</a></li>
+    </ol>
+  </nav>
+</aside>
+<main>
+<header class="hero">
+  <h1><span class="deva">अ</span> Project Ideas Catalog</h1>
+  <p class="sub">25 buildable, hostable-at-$0 project ideas for Aman — builder-product-person: I spec and review, agents write all code. Each card is a pick-and-build PRD: a fresh agent session can start building from the card alone.</p>
+  <div class="barbox">
+    <h2>Quality bar — every idea here passed all five gates</h2>
+    <ul>
+      <li><b>$0 total.</b> No paid APIs or data; free tiers verified against launch-scale limits (no hard cliffs).</li>
+      <li><b>No regulatory landmines.</b> No real-money handling, KYC, or advice that needs SEBI/RBI registration; gray areas flagged per idea.</li>
+      <li><b>Data legally free & named.</b> Exact public source per idea — no source named, idea rejected.</li>
+      <li><b>Visits-viable.</b> A concrete distribution hook for the first 100 visits without ad spend.</li>
+      <li><b>One person + agents.</b> Buildable solo within its complexity tag.</li>
+    </ul>
+  </div>
+  <div class="legend">
+    <span class="plate p-fin">Fintech-adjacent · 7</span>
+    <span class="plate p-civic">Civic · 7</span>
+    <span class="plate p-wild">Wildcard · 11</span>
+    <span class="plate p-wknd">Weekend · 10</span>
+    <span class="plate p-2wk">Two-week · 12</span>
+    <span class="plate p-6wk">Six-week · 3</span>
+  </div>
+<div class="tablewrap">
+<table class="cmp">
+<thead><tr><th>#</th><th>Idea</th><th>Domain</th><th>Complexity</th><th>Honest time</th><th>Wow factor</th><th>Effort → first visit</th></tr></thead>
+<tbody>
+<tr><td>01</td><td><a href="#i01">BudgetLens India</a></td><td>Fintech</td><td>■ Weekend</td><td>2–4 days</td><td class="wow">●●●○○</td><td><span class="eff eff-l">low — budget-day spike</span></td></tr>
+<tr><td>02</td><td><a href="#i02">Real Rupee</a></td><td>Fintech</td><td>■ Weekend</td><td>2–3 days</td><td class="wow">●●●●○</td><td><span class="eff eff-l">low — evergreen SEO</span></td></tr>
+<tr><td>03</td><td><a href="#i03">UPI Pulse</a></td><td>Fintech</td><td>■ Weekend</td><td>2–4 days</td><td class="wow">●●●○○</td><td><span class="eff eff-m">med — monthly news cycle</span></td></tr>
+<tr><td>04</td><td><a href="#i04">Asset Reality Check</a></td><td>Fintech</td><td>■ Weekend</td><td>3–4 days</td><td class="wow">●●●○○</td><td><span class="eff eff-l">low — shareable charts</span></td></tr>
+<tr><td>05</td><td><a href="#i05">Offline Net-Worth Ledger</a></td><td>Fintech</td><td>▲ Two-week</td><td>2–3 wks</td><td class="wow">●●●●○</td><td><span class="eff eff-h">high — privacy niche</span></td></tr>
+<tr><td>06</td><td><a href="#i06">Bank Fee Radar</a></td><td>Fintech</td><td>▲ Two-week</td><td>2–3 wks</td><td class="wow">●●●●○</td><td><span class="eff eff-m">med — fee-rage threads</span></td></tr>
+<tr><td>07</td><td><a href="#i07">Small Savings Yield Board</a></td><td>Fintech</td><td>▲ Two-week</td><td>1.5–2 wks</td><td class="wow">●●●○○</td><td><span class="eff eff-m">med — quarterly rate news</span></td></tr>
+<tr><td>08</td><td><a href="#i08">MPLADS Eye</a></td><td>Civic</td><td>▲ Two-week</td><td>2–3 wks</td><td class="wow">●●●●○</td><td><span class="eff eff-m">med — election seasonality</span></td></tr>
+<tr><td>09</td><td><a href="#i09">Sansad Watch</a></td><td>Civic</td><td>◆ Six-week</td><td>4–6 wks</td><td class="wow">●●●●●</td><td><span class="eff eff-h">high — session-day spikes</span></td></tr>
+<tr><td>10</td><td><a href="#i10">RTI Copilot</a></td><td>Civic</td><td>▲ Two-week</td><td>2–3 wks</td><td class="wow">●●●○○</td><td><span class="eff eff-m">med — activist communities</span></td></tr>
+<tr><td>11</td><td><a href="#i11">State Budget Compare</a></td><td>Civic</td><td>■ Weekend</td><td>3–4 days</td><td class="wow">●●●○○</td><td><span class="eff eff-m">med — state-pride debates</span></td></tr>
+<tr><td>12</td><td><a href="#i12">India Votes Atlas</a></td><td>Civic</td><td>▲ Two-week</td><td>2–3 wks</td><td class="wow">●●●●○</td><td><span class="eff eff-l">low — evergreen + elections</span></td></tr>
+<tr><td>13</td><td><a href="#i13">AQI Cards</a></td><td>Civic</td><td>■ Weekend</td><td>2–4 days</td><td class="wow">●●●●○</td><td><span class="eff eff-l">low — winter smog spikes</span></td></tr>
+<tr><td>14</td><td><a href="#i14">Scheme Finder</a></td><td>Civic</td><td>▲ Two-week</td><td>2–3 wks</td><td class="wow">●●●○○</td><td><span class="eff eff-h">high — huge long-tail SEO</span></td></tr>
+<tr><td>15</td><td><a href="#i15">Free-Tier Atlas</a></td><td>Wildcard</td><td>◆ Six-week</td><td>4–6 wks</td><td class="wow">●●●●○</td><td><span class="eff eff-m">med — HN/dev communities</span></td></tr>
+<tr><td>16</td><td><a href="#i16">Mandi Price Watch</a></td><td>Wildcard</td><td>▲ Two-week</td><td>2–3 wks</td><td class="wow">●●●●○</td><td><span class="eff eff-h">high — commodity SEO</span></td></tr>
+<tr><td>17</td><td><a href="#i17">Scan Bhav</a></td><td>Wildcard</td><td>◆ Six-week</td><td>4–6 wks</td><td class="wow">●●●●○</td><td><span class="eff eff-m">med — fitness communities</span></td></tr>
+<tr><td>18</td><td><a href="#i18">Namma Transit Tables</a></td><td>Wildcard</td><td>■ Weekend</td><td>2–4 days (gated)</td><td class="wow">●●●○○</td><td><span class="eff eff-m">med — commuter groups</span></td></tr>
+<tr><td>19</td><td><a href="#i19">GitHub Wrapped Any Year</a></td><td>Wildcard</td><td>▲ Two-week</td><td>2 wks</td><td class="wow">●●●●●</td><td><span class="eff eff-l">low — viral card loop</span></td></tr>
+<tr><td>20</td><td><a href="#i20">Gov Uptime Watch</a></td><td>Wildcard</td><td>▲ Two-week</td><td>1.5–2 wks</td><td class="wow">●●●○○</td><td><span class="eff eff-m">med — outage moments</span></td></tr>
+<tr><td>21</td><td><a href="#i21">NCERT Quiz Forge</a></td><td>Wildcard</td><td>▲ Two-week</td><td>2–3 wks</td><td class="wow">●●●○○</td><td><span class="eff eff-h">high — parent/exam SEO</span></td></tr>
+<tr><td>22</td><td><a href="#i22">Akshar Type Trainer</a></td><td>Wildcard</td><td>■ Weekend</td><td>2–4 days</td><td class="wow">●●○○○</td><td><span class="eff eff-m">med — typing-test SEO</span></td></tr>
+<tr><td>23</td><td><a href="#i23">Monsoon Almanac</a></td><td>Wildcard</td><td>■ Weekend</td><td>3–4 days</td><td class="wow">●●●○○</td><td><span class="eff eff-m">med — monsoon news cycle</span></td></tr>
+<tr><td>24</td><td><a href="#i24">Agent Cost Compass</a></td><td>Wildcard</td><td>■ Weekend</td><td>2–4 days</td><td class="wow">●●●●○</td><td><span class="eff eff-l">low — builder communities</span></td></tr>
+<tr><td>25</td><td><a href="#i25">DPIIT Startup Explorer</a></td><td>Wildcard</td><td>▲ Two-week</td><td>2 wks</td><td class="wow">●●●●○</td><td><span class="eff eff-m">med — founder Twitter</span></td></tr>
+</tbody>
+</table>
+<p id="countline" style="font-family:var(--mono);font-size:.75rem;color:var(--muted);padding:.5rem .7rem;margin:0">25 of 25 ideas shown</p>
+</div>
+<section class="cards">
+<details class="card d-fin c-wknd" id="i01" data-domain="fin" data-complex="wknd">
+<summary><span class="num">01</span><span class="ttl">BudgetLens India</span><span class="tags"><b class="plate p-fin">Fintech</b><b class="plate p-wknd">Weekend</b></span><span class="plus"></span><span class="pitch">Enter your income tax paid, see exactly which ministries your money funded. Union budget as a personal receipt.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> Union Budget coverage is abstract — ₹ lakh crore numbers nobody can feel. The searcher is the salaried Indian who just saw "you paid ₹78,000 in tax" on their Form 26AS and wants to know what it bought. They search "where does my income tax go" every February.</p>
+<p><b>Why now.</b> Budget-day attention is enormous and annual; existing tools don't personalize. <b>Competitors:</b> PRS Legislative Research budget briefs (excellent but static PDFs for policy folks); official indabudget.gov.in (raw documents, zero UX). Edge: a personalized, shareable "tax receipt" no one offers.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Ministry-wise allocation chart from latest Union Budget</li><li>Tax-receipt calculator: enter tax paid → your ₹ share per ministry</li><li>Year-over-year change view (FY24 vs FY25)</li><li>Shareable receipt card image (canvas-generated)</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>State budgets (separate idea #11)</li><li>Budget documents archive/search</li><li>Comments, accounts, any backend</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Data source</td><td>(a) OpenBudgets India CSVs (cleaned, comparable across years) · (b) scrape indabudget.gov.in PDFs (authoritative but parsing hell) · (c) PRS datasets (cleanest, license unclear)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Render strategy</td><td>(a) Astro SSG on GitHub Pages (fits existing fluency) · (b) plain hand-written HTML/CSS/JS (fastest weekend)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Charting</td><td>(a) Chart.js vendored inline (~200KB) · (b) pure CSS/SVG bars (0KB, less wow)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages — both free, unlimited static requests on CF</td><td><span class="def">GitHub Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">[OpenBudgets India CSV] → build-time script → [JSON: ministry→allocation FY23/24/25]
+       → Astro SSG page: chart + receipt form (client-side JS only)
+User input (tax ₹) → arithmetic ×(ministry share) → canvas receipt PNG download</pre>
+<p><b>Data model.</b> One JSON file: <code>{fy, ministry, function, allocation_cr}</code>, ~80 rows/year. No DB.</p>
+<p><b>API surface.</b> None — everything build-time + client-side. Traffic: even 50k budget-day visits cost $0 on Pages (100GB/mo soft ≈ millions of visits).</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro + TypeScript, GitHub Pages via existing Actions pipeline. Repo: <code>/src/data/budget.json · /src/pages/index.astro · /src/components/ReceiptCard.astro · /scripts/build-budget.mjs</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: fetch & normalize latest OpenBudgets India ministry CSV → budget.json; I verify totals against indabudget.gov.in at-a-glance PDF</li><li>M2: static page with allocation bar chart; verify top-10 ministries match news coverage</li><li>M3: receipt calculator (tax input → per-ministry split); verify math by hand on 3 cases</li><li>M4: share-card image generation + OG meta tags</li><li>M5: YoY comparison toggle; spot-check two ministries' deltas</li><li>M6: deploy, Lighthouse ≥90 mobile, ship budget-day-ready</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Open site offline-ish: does it load fast with no console errors?</li><li>Pick 3 ministries, compare allocations against an Atal/news graphic — exact match?</li><li>Enter tax = ₹100,000: do ministry shares sum back to ₹100,000?</li><li>Does the share card look good on WhatsApp preview?</li><li>Cost trap check: confirm no external API call fires at runtime (Network tab empty of third parties).</li></ul>
+<p><b>Distribution hook.</b> Ship before Feb 1 budget speech. Post the personalized-receipt angle on r/india and Twitter during the speech ("see YOUR tax receipt"), submit to HN as Show HN. Journalists pick up receipt screenshots — they carry the URL.</p>
+<div class="gray"><b>Gray area flag:</b> none — purely informational visualization of published government data. No advice given.</div>
+<p class="meta">Complexity: Weekend · Honest time: 2–4 days incl. review · Effort-to-first-visit: LOW (annual spike)</p>
+</div>
+</details>
+<details class="card d-fin c-wknd" id="i02" data-domain="fin" data-complex="wknd">
+<summary><span class="num">02</span><span class="ttl">Real Rupee</span><span class="tags"><b class="plate p-fin">Fintech</b><b class="plate p-wknd">Weekend</b></span><span class="plus"></span><span class="pitch">What is ₹10,000 from 1995 worth today — not just inflated, but in gold, rent and movie tickets. Inflation made tangible.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> Indians constantly reason across decades — "papaji bought a house for ₹2 lakh in 1988". Existing inflation calculators spit out a single CPI number that means nothing. The user is anyone arguing about "those days", plus personal-finance bloggers needing real-return math. Searches: "value of 1 rupee in 1947", "₹10000 in 1990 worth today" — evergreen, huge volume.</p>
+<p><b>Why now.</b> US tools (in2013dollars.com) prove the SEO model; India has no polished equivalent. <b>Competitors:</b> ClearTax/ET blog calculators (single CPI multiplier, no goods view, no share cards); World Bank inflation API (raw JSON for developers only). Edge: translate abstract % into tangible comparisons — gold grams, cinema tickets, then vs now table.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>CPI-based equivalent-value calculator (any year pair 1960→now)</li><li>"In real things" panel: gold grams, milk/litre, petrol/litre, movie ticket (curated historical price table)</li><li>Chart of ₹ purchasing power decline over time</li><li>Shareable result card with OG image</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>City-level CPI differences</li><li>Salary/wage deflators</li><li>User accounts or saved scenarios (add via localStorage in v1.1)</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Inflation series</td><td>(a) RBI Handbook of Statistics CPI-IW/CPI-combined tables (free XLSX, authoritative) · (b) World Bank CPI inflation API (easy JSON but annual national CPI only from 1960) · (c) MOSPI PDFs (granular, painful parsing)</td><td><span class="def">(b)+(a)</span> — WB API at build time, RBI for pre-1960 depth</td></tr>
+<tr><td>Goods prices</td><td>(a) curated static table (gold via WB Pink Sheet annual avg; others hand-collected from public sources) · (b) live retail APIs (none free/reliable)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Compute location</td><td>(a) all client-side JS on embedded JSON · (b) serverless function (unnecessary cost surface)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages</td><td><span class="def">Cloudflare Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">[WB CPI API + RBI Handbook] → build script → cpi.json (year→index)
+[curated goods.json] → page load → user picks years & amount
+   → client computes ratio, renders chart + goods table + canvas share card</pre>
+<p><b>Data model.</b> <code>cpi.json {year:index}</code>; <code>goods.json {item:[{year,price}]}</code>. Static files only.</p>
+<p><b>API surface.</b> Zero runtime APIs. Traffic: pure static — effectively unlimited free.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG + vanilla TS client script + Chart.js vendored. Cloudflare Pages. Repo: <code>/scripts/fetch-cpi.mjs · /src/data/{cpi,goods}.json · /src/pages/index.astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: fetch WB CPI series → cpi.json; I verify 3 known anchor values against RBI handbook</li><li>M2: calculator UI with year sliders; hand-verify ₹10,000/1995 case against published CPI math</li><li>M3: goods.json curated (10 items × ~6 decades); I sanity-check each against memory/public archives</li><li>M4: purchasing-power chart + decade comparison table</li><li>M5: share card + OG tags; mobile pass</li><li>M6: ship + submit sitemap to Google</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Verify one calculation manually: CPI index ratio × amount — does site match?</li><li>Do goods comparisons clearly say "approximate, urban retail"?</li><li>Check the 1947-ish edge: does it degrade gracefully where data is missing?</li><li>Is there an educational disclaimer (not financial advice)?</li><li>Cost traps: none expected — confirm zero runtime network calls.</li></ul>
+<p><b>Distribution hook.</b> SEO first: one pre-rendered landing per decade ("rupee value in 1990") targeting exact queries. Seed on r/india nostalgia threads and Twitter polls ("Guess what ₹100 bought in 1970"). Personal finance bloggers link calculators — pitch 5 of them.</p>
+<div class="gray"><b>Gray area flag:</b> none if framed as education. Avoid any "you should invest in gold because…" phrasing — show data, never advice.</div>
+<p class="meta">Complexity: Weekend · Honest time: 2–3 days · Effort-to-first-visit: LOW (evergreen search demand)</p>
+</div>
+</details>
+<details class="card d-fin c-wknd" id="i03" data-domain="fin" data-complex="wknd">
+<summary><span class="num">03</span><span class="ttl">UPI Pulse</span><span class="tags"><b class="plate p-fin">Fintech</b><b class="plate p-wknd">Weekend</b></span><span class="plus"></span><span class="pitch">Every NPCI UPI statistic, charted the day it drops — volumes, bank market share, app duopoly shifts. The link fintech Twitter shares.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> On the ~5th of every month NPCI publishes UPI stats and Indian fintech Twitter turns them into hand-made charts. The user: fintech analysts, product folks, journalists who want one canonical URL instead of re-making Excel charts. Searches: "UPI transactions this month", "PhonePe GPay market share".</p>
+<p><b>Why now.</b> UPI crossed absurd scale; monthly stats coverage is scattered across news rewrites. <b>Competitors:</b> news articles (one-off, unfindable next month); NPCI's own site (PDF/HTML tables, no history view). Edge: cumulative historical explorer + auto-updating on publish day.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Monthly volume/value/value-per-txn charts since 2016</li><li>Bank-wise (remitter/beneficiary) market-share trend lines</li><li>Third-party app share table (where NPCI publishes it)</li><li>"Latest month" auto-highlighted landing section</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Daily transaction numbers beyond what NPCI publishes</li><li>RuPay/CBS other rails deep dives</li><li>Predictions or commentary — data only</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Data pipeline</td><td>(a) GitHub Actions cron scrapes NPCI stats pages monthly → commits JSON (free, auditable diffs) · (b) manual dataset updates via PR · (c) Cloudflare Worker cron (needs free-tier worker limits watch: 100k req/day, fine)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Freshness</td><td>(a) daily cron checking for new publication · (b) weekly</td><td><span class="def">(a)</span> — cheap on Actions public repo</td></tr>
+<tr><td>Charting</td><td>(a) Chart.js vendored · (b) ECharts vendored (heavier, prettier)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages</td><td><span class="def">GitHub Pages</span> (cron already in Actions)</td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">GitHub Actions (daily 2pm IST) → fetch npci.org.in stats pages
+  → parse → diff vs upi.json → new? commit + rebuild site
+Site: SSG + client charts reading upi.json (~200 rows)</pre>
+<p><b>Data model.</b> <code>{month, volume_mn, value_cr, banks:[{name,remitter_share,beneficiary_share}]}</code>.</p>
+<p><b>API surface.</b> None public. Traffic: static, trivial. Cost traps: none — Actions on public repo is free.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG, GitHub Actions cron, GitHub Pages. Repo: <code>/.github/workflows/scrape.yml · /scripts/npci-scraper.mjs · /src/data/upi.json · /src/pages/index.astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: scraper extracts latest month's headline numbers; I verify against NPCI's own published figures</li><li>M2: backfill 2016→now into upi.json from archived releases; I spot-check 3 random months</li><li>M3: headline charts page; cross-check one bank's share curve vs news graphics</li><li>M4: market-share trend section + app-share table</li><li>M5: cron workflow with failure alert (email me); test forced run</li><li>M6: deploy + first "new stats dropped" post when next release lands</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Compare 3 months of numbers directly against npci.org.in — exact match?</li><li>Break test: if NPCI changes page layout, does the cron fail loudly (not silently corrupt)?</li><li>Charts readable on mobile? Bank legend not a rainbow mess?</li><li>Confirm scraper runs at polite frequency (≤1 fetch/day) with a real User-Agent.</li></ul>
+<p><b>Distribution hook.</b> Be first with clean charts each release day: tweet thread + r/IndiaInvestments + LinkedIn fintech circles. Journalists searching for UPI charts find you; add embed-friendly chart links ("copy chart URL for your article") to make newsrooms depend on you.</p>
+<div class="gray"><b>Gray area flag:</b> low — republishing government-published statistics is fine under Govt Open Data norms; always cite NPCI as source and link originals. No trading/market advice angle.</div>
+<p class="meta">Complexity: Weekend · Honest time: 2–4 days + monthly zero-touch upkeep · Effort-to-first-visit: MED (needs one release-day push to seed)</p>
+</div>
+</details>
+<details class="card d-fin c-wknd" id="i04" data-domain="fin" data-complex="wknd">
+<summary><span class="num">04</span><span class="ttl">Asset Reality Check</span><span class="tags"><b class="plate p-fin">Fintech</b><b class="plate p-wknd">Weekend</b></span><span class="plus"></span><span class="pitch">₹1 lakh into FD vs gold vs silver vs Nifty in 2005 — what each is worth today, in today's money. No advice, just receipts.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> Every Indian family has the uncle who says "gold never disappoints" and the cousin who says "FD is a scam". Nobody shows real (inflation-adjusted) long-run numbers for India in one view. User: personal-finance curious, forum arguers, bloggers. Searches: "gold returns last 20 years India", "FD vs mutual funds historical".</p>
+<p><b>Why now.</b> Content exists but as opinion pieces with cherry-picked windows. <b>Competitors:</b> ValueResearch/advisory blog articles (static, nominal-only, cherry-picked); TradingView (needs charts skill, no India asset bundle). Edge: pick any two dates, get all assets side-by-side, real + nominal, shareable.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Assets: bank FD (avg 1-yr rate), gold, silver, Nifty 50 TRI proxy</li><li>Any window picker (1997→now), nominal AND inflation-adjusted outcomes</li><li>Outcome table + line chart; per-asset CAGR</li><li>Shareable comparison card</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Real estate (no clean free series)</li><li>Crypto (regulatory optics)</li><li>Reinvestment/tax assumptions beyond a stated simple model</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Gold/silver series</td><td>(a) World Bank Commodity Markets "Pink Sheet" annual/monthly XLSX (free, decades deep) · (b) IBJA historical (site-gated) · (c) hand-keyed RBI bulletin tables</td><td><span class="def">(a)</span> USD series × USD-INR from WB/RBI → INR</td></tr>
+<tr><td>Nifty series</td><td>(a) niftyindices.com historical reports CSV (official, free download) · (b) stooq ^NSEI CSV (easy but unofficial) · (c) Yahoo unofficial endpoints (ToS risk)</td><td><span class="def">(a)</span>, fallback (b) clearly labeled</td></tr>
+<tr><td>FD rates</td><td>(a) RBI DBR scheduled-bank 1-yr deposit rate series · (b) SBI historical published rates (single-bank bias)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages</td><td><span class="def">GitHub Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">[WB Pink Sheet][niftyindices CSV][RBI DBR XLSX] → build script
+  → assets.json {date, fd_idx, gold_idx, silver_idx, nifty_idx, cpi}
+Client: pick start/end + amount → multiply indexes → table+chart+card
+Simple FD model: compounded at annual avg rate, stated openly.</pre>
+<p><b>Data model.</b> One <code>assets.json</code> (~350 monthly rows). No backend.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG + Chart.js vendored. Repo: <code>/scripts/build-assets.mjs · /src/data/assets.json · /src/pages/index.astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: normalize each source to monthly index series; I verify 3 anchor points per asset against public quotes</li><li>M2: merge + CPI-deflate → assets.json; check a known fact (gold beat FD 2000–2011) appears correctly</li><li>M3: window-picker UI + outcome table; hand-verify one full calculation</li><li>M4: chart + CAGR display; mobile pass</li><li>M5: share card + disclaimers ("educational, not investment advice")</li><li>M6: ship + pitch to 5 finance bloggers</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Verify one case end-to-end by hand (e.g., ₹1L gold Jan-2005→Dec-2024) against a public gold-price history page.</li><li>Are model assumptions visible on-page (simple FD compounding, TRI proxy note)?</li><li>Does it refuse future dates / inverted ranges gracefully?</li><li>Disclaimer present and unmissable?</li></ul>
+<p><b>Distribution hook.</b> Pre-make 10 spicy comparisons ("₹1L in silver since 2011: −40% real") as images; post across r/IndiaInvestments, Twitter finance circles. Bloggers embed the calculator link. Evergreen SEO on "X years of gold returns India".</p>
+<div class="gray"><b>Gray area flag:</b> MEDIUM if careless. Show historical data only, never rankings framed as recommendations ("best asset"). Prominent educational disclaimer. No SEBI advice territory.</div>
+<p><b>Traffic & limits.</b> Fully static — GitHub Pages absorbs any spike at $0; no runtime APIs to quota.</p><p class="meta">Complexity: Weekend · Honest time: 3–4 days · Effort-to-first-visit: LOW (forum/share loops)</p>
+</div>
+</details>
+<details class="card d-fin c-twk" id="i05" data-domain="fin" data-complex="twk">
+<summary><span class="num">05</span><span class="ttl">Offline Net-Worth Ledger</span><span class="tags"><b class="plate p-fin">Fintech</b><b class="plate p-2wk">Two-week</b></span><span class="plus"></span><span class="pitch">Track accounts and net worth by importing bank statement CSVs — parsed entirely in your browser. Nothing ever uploaded, no account linking, works offline.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> Every Indian tracking app demands SMS permissions or bank-account aggregation (Account Aggregator consent) — a privacy cliff many won't cross. The user: privacy-conscious salaried folks on r/IndiaInvestments who currently maintain Excel sheets. Searches: "track net worth without bank access", "expense tracker offline India".</p>
+<p><b>Why now.</b> Privacy fatigue is real and AA adoption is slow; a zero-trust tool is a wedge. <b>Competitors:</b> Money View/Walnut (SMS-scraping, trust cost); Kubera (paid, cloud). Edge: radical local-first — the only finance tool that can prove it can't see your data (no server calls at all).</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>CSV import for HDFC/ICICI/SBI/Axis savings formats (+ generic mapper)</li><li>Auto-categorization rules engine (user-editable keyword→category)</li><li>Accounts ledger + running balances; manual assets (FDs, MF folios) entries</li><li>Net-worth-over-time chart; monthly category breakdown</li><li>PWA: installable, works fully offline; export/import full JSON backup</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Any server sync or accounts (v2 via Supabase opt-in E2E sync)</li><li>PDF statement parsing</li><li>Bill reminders, budgets</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Storage</td><td>(a) localStorage (5–10MB cap, fine for years of txns) · (b) IndexedDB (effectively unlimited, slightly more code)</td><td><span class="def">(b)</span> IndexedDB with localStorage fallback</td></tr>
+<tr><td>CSV parsing</td><td>(a) Papa Parse vendored (~50KB, battle-tested Indian bank quirks) · (b) hand-rolled parser (tiny, brittle)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>App shell</td><td>(a) Vite+vanilla TS PWA (lean, fast) · (b) React PWA (heavier, ecosystem)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages (both serve SW fine over HTTPS)</td><td><span class="def">Cloudflare Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">Browser only:
+[CSV file] → Papa Parse → normalize → categorize(rules)
+   → IndexedDB {accounts, transactions, rules, assets}
+Views: dashboard(net-worth series) · txn table · rules editor
+Service Worker → offline install; Export = JSON download</pre>
+<p><b>Data model.</b> <code>accounts(id,name,type)</code>; <code>txns(id,acct_id,date,amount,narrative,category_id?)</code>; <code>rules(pattern→category)</code>; <code>assets(id,label,value_ts[])</code>.</p>
+<p><b>API surface.</b> None. Zero network after first load — that's the product.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Vite + TypeScript + IndexedDB (idb helper) + Chart.js vendored; Cloudflare Pages. Repo: <code>/src/{db,import,rules,views}/* · /public/sw.js · /formats/{hdfc,icici,sbi,axis}.json</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: CSV format definitions from 4 banks' sample statements (anonymized); I verify column mappings against my real statements' headers</li><li>M2: import pipeline → normalized txns in IndexedDB; I review 20 imported rows vs original CSV</li><li>M3: rules editor + auto-categorization; I test 10 rules live</li><li>M4: accounts view + balances reconciliation check (import closing balance vs computed)</li><li>M5: net-worth chart incl. manual assets</li><li>M6: PWA service worker + offline verification (airplane-mode test)</li><li>M7: export/import backup roundtrip; I restore on second browser</li><li>M8: PostHog-free analytics? No — add opt-in local usage stats only; ship</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Open DevTools Network tab while using: ZERO external requests after load?</li><li>Import your real statement (redact nothing): do totals match the bank's stated closing balance?</li><li>Delete-and-restore backup: is anything lost?</li><li>Airplane mode: does everything still work?</li><li>Lighthouse PWA check passes?</li></ul>
+<p><b>Distribution hook.</b> Show HN ("I built a finance tracker that physically cannot phone home") + r/IndiaInvestments + r/privacy cross-post. Privacy angle earns organic HN traction; the proof-of-no-network demo GIF is the hook.</p>
+<div class="gray"><b>Gray area flag:</b> low — tool stores user data locally; never touch money or credentials. Add clear "not connected to any bank" messaging to dodge AA/RBI perception issues.</div>
+<p><b>Traffic & limits.</b> Zero backend; Cloudflare Pages unlimited static requests. The only limit is the user's device storage (IndexedDB ≈ GBs).</p><p class="meta">Complexity: Two-week · Honest time: 2–3 wks part-time · Effort-to-first-visit: HIGH (niche audience, strong single-channel fit)</p>
+</div>
+</details>
+<details class="card d-fin c-twk" id="i06" data-domain="fin" data-complex="twk">
+<summary><span class="num">06</span><span class="ttl">Bank Fee Radar</span><span class="tags"><b class="plate p-fin">Fintech</b><b class="plate p-2wk">Two-week</b></span><span class="plus"></span><span class="pitch">Comparison site for everything banks hide in Schedule-of-Charges PDFs: min-balance penalties, IMPS fees, card charges. Fee-first, not interest-rate-first.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> Banks advertise 7% savings interest, then charge ₹8,000/yr in AMB penalties and fee trivia buried in 40-page PDFs. User: anyone choosing a salary account or furious after a mystery deduction. Searches: "HDFC minimum balance penalty", "savings account hidden charges India" — high-intent, recurring.</p>
+<p><b>Why now.</b> RBI keeps nudging fee transparency; penalty-rage threads are evergreen on r/india. <b>Competitors:</b> Paisabazaar/BankBazaar (lead-gen machines that compare headline rates, not fees); banks' own PDFs (the problem). Edge: the only normalized fee comparison — every fee as structured data with citations to the source PDF page.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Top 12 banks × ~15 common fees (AMB penalty, NEFT/RTGS/IMPS, debit card annual, ATM-excess, cheque book, duplicate statement)</li><li>Side-by-side comparison table + "fee burden estimator" (pick your usage → est. annual cost)</li><li>Citation link per fee to bank's official SoC PDF</li><li>"Last verified" date per cell; per-bank SEO landing pages</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Current-account/business fees</li><li>Loan/credit-card comparisons (lead-gen swamp)</li><li>User accounts or crowdsourced fee reports (v2 idea)</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Data collection</td><td>(a) agents read each bank's published SoC PDF → curated JSON, human-verified (slow but defensible) · (b) crowdsource submissions (fast, unreliable)</td><td><span class="def">(a)</span>, crowd reports as v2 flag-not-fact</td></tr>
+<tr><td>Data store</td><td>(a) static JSON at build time · (b) Supabase (needed only for v2 crowdsourcing)</td><td><span class="def">(a)</span> v1</td></tr>
+<tr><td>Render strategy</td><td>(a) Astro SSG per-bank pages (SEO win) · (b) SPA (worse SEO)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages</td><td><span class="def">Cloudflare Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">[bank SoC PDFs] → agent extraction → fees.json {bank, acct_type,
+  fee_type, amount, conditions, source_url, verified_on}
+→ Astro SSG: /banks/[slug] pages + comparison view + estimator
+Update cycle: quarterly re-check cron reminds via GitHub issue</pre>
+<p><b>Data model.</b> <code>banks(slug,name)</code>; <code>fees(bank,category,label,amount_or_rule,conditions,source_pdf_url,last_verified)</code>.</p>
+<p><b>Traffic vs free tier.</b> Pure static; even 100k visits/mo = $0. Quarterly rebuilds trivial.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG + TypeScript. Repo: <code>/src/data/{banks,fees}.json · /src/pages/banks/[slug].astro · /src/pages/compare.astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: fee taxonomy (15 types); I approve definitions</li><li>M2: extract fees for 3 pilot banks; I verify every value against the cited PDF page</li><li>M3: remaining 9 banks; spot-verify 20% sample myself</li><li>M4: comparison table UI + estimator calculator</li><li>M5: per-bank SEO pages with FAQ schema</li><li>M6: quarterly verification cron → GitHub issue checklist; ship</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Open 5 random citation links: does each fee match its official PDF?</li><li>Estimator: enter realistic usage, does annual cost pass smell test vs your own account?</li><li>"Last verified" dates visible? Any stale >6 months?</li><li>No bank affiliations/affiliate links anywhere?</li></ul>
+<p><b>Distribution hook.</b> Seed r/india & r/IndiaInvestments fee-rage threads with the exact comparison being argued ("actually here are all 12 banks' AMB penalties"). Long-tail SEO per bank+fee query. Personal finance YouTubers need this table — pitch it as their video resource.</p>
+<div class="gray"><b>Gray area flag:</b> low-moderate. Keep strictly informational; refuse affiliate links forever or trust dies. Fees change often — stale data is the reputational risk, hence verify-dates everywhere.</div>
+<p class="meta">Complexity: Two-week · Honest time: 2–3 wks (extraction is the long pole) · Effort-to-first-visit: MED</p>
+</div>
+</details>
+<details class="card d-fin c-twk" id="i07" data-domain="fin" data-complex="twk">
+<summary><span class="num">07</span><span class="ttl">Small Savings Yield Board</span><span class="tags"><b class="plate p-fin">Fintech</b><b class="plate p-2wk">Two-week</b></span><span class="plus"></span><span class="pitch">PPF, SSY, NSC, SCSS, KVP rates vs the best bank FDs vs inflation — one auto-updating board, with 15 years of history.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> Small-savings rates are revised quarterly via a Ministry of Finance press note, then echoed (often wrongly) across finance media. The user: salaried + retired savers deciding where fresh money goes this quarter; parents tracking SSY. Searches: "PPF interest rate 2026", "SCSS vs FD" — massive, recurring every quarter.</p>
+<p><b>Why now.</b> Answers are scattered across stale articles. <b>Competitors:</b> Paisabazaar/ClearTax articles (stale within a quarter, no history); official NSI/MoF pages (authoritative but zero context). Edge: always-current board + historical rate charts + real (post-inflation) yield column nobody computes.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Current-quarter board: PPF, SSY, NSC(VIII), KVP, SCSS, PO-MIS, PO-TD(1–5y)</li><li>Comparison rows: top-5 bank FD rates (from banks' published pages) + CPI</li><li>Real-yield column (rate − CPI) + historical rate chart per instrument since 2010</li><li>Quarter-change email digest (opt-in)</li><li>Per-instrument SEO pages with FAQ schema</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Sukanya calculators beyond rate display</li><li>Advice ("which should you pick") — data only</li><li>State co-op bank rates</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Small-savings source</td><td>(a) MoF quarterly press notes on pib.gov.in (official, parseable) · (b) NSI website tables · (c) hand-curated JSON each quarter</td><td><span class="def">(a)</span> parsed by GitHub Action, human-check fallback (c)</td></tr>
+<tr><td>Bank FD source</td><td>(a) scrape 5 large banks' published FD pages weekly · (b) RBI DBR aggregate series (monthly, less current)</td><td><span class="def">(b)</span> v1 (robust), (a) in v1.1 for "best FD" freshness</td></tr>
+<tr><td>Email digests</td><td>(a) Brevo free 300 emails/day · (b) Resend free tier · (c) Buttondown free ≤? subscribers — check current limits</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Stack</td><td>(a) Astro SSG + Supabase (emails only) · (b) full-static, no emails ever</td><td><span class="def">(a)</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">GitHub Actions cron:
+  Q-start: fetch PIB press note → rates.json (+ diff alert)
+  Weekly: fetch RBI DBR FD series → fd.json; CPI → cpi.json
+Astro SSG board: rates × cpi → real yield; /history/[instrument]
+Supabase: digest_subscribers(email, instruments) → Brevo send on change</pre>
+<p><b>Data model.</b> <code>rates(instrument,quarter,rate)</code>; <code>subscribers(id,email,created)</code>. Supabase free: 500MB DB, 50k MAU — trivial here.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro + Supabase (free) + Brevo (free) + GitHub Actions. Repo: <code>/scripts/{pib,fdb,cpi}.mjs · /supabase/migrations/* · /src/pages/{index,[instrument]}.astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: backfill rates.json 2010→now from PIB archive; I verify last 4 quarters against news</li><li>M2: board page with real-yield math; I hand-check one quarter's CPI subtraction</li><li>M3: per-instrument history pages + FAQ schema</li><li>M4: Supabase schema + subscribe flow (double opt-in); I test signup→confirmation→digest myself</li><li>M5: Actions cron + failure alerts; simulate a rate change end-to-end</li><li>M6: ship before next quarterly revision date</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Verify current PPF/SSY rates against today's PIB release — exact?</li><li>Subscribe with your own email: double opt-in works? Unsubscribe link works?</li><li>Any "advice" language crept in? Should be pure data.</li><li>Supabase row counts tiny? No runaway table?</li></ul>
+<p><b>Distribution hook.</b> Time ship to the quarterly revision week — finance Twitter covers it every time; reply to the big threads with your live board. SEO pages capture "X interest rate today" forever. Pitch to r/IndiaInvestments wiki maintainers as the canonical link.</p>
+<div class="gray"><b>Gray area flag:</b> low. Rates are facts; add "not investment advice" footer. Email list = consent + unsubscribe mandatory (avoid spam-law issues).</div>
+<p><b>Traffic & limits.</b> ~2k visits/quarterly-peak vs Supabase free 500MB DB + Brevo 300 emails/day (digest list of a few hundred fits easily). Actions minutes: public repo, negligible.</p><p class="meta">Complexity: Two-week · Honest time: 1.5–2 wks · Effort-to-first-visit: MED (quarterly cycle does the work)</p>
+</div>
+</details>
+<details class="card d-civic c-twk" id="i08" data-domain="civic" data-complex="twk">
+<summary><span class="num">08</span><span class="ttl">MPLADS Eye</span><span class="tags"><b class="plate p-civic">Civic</b><b class="plate p-2wk">Two-week</b></span><span class="plus"></span><span class="pitch">Search your MP, get their MPLADS report card: funds allotted vs spent, works completed, gaps — from government's own data.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> Every MP controls ₹5 crore/year of development funds (MPLADS), and the government publishes every work sanctioned and completed. Nobody can read it: mplads.gov.in is a maze of state-wise report exports. Users: voters searching their MP before elections; journalists; the MPs' own social teams (surprisingly). Searches: "[MP name] mplads", "my mp fund utilization".</p>
+<p><b>Why now.</b> Election cycles guarantee recurring demand; scheme restarted in 2021 after a pause, data is flowing again. <b>Competitors:</b> official portal (data-rich, UX-hostile); Factly/PRSlite one-off articles (not searchable by voter). Edge: "your MP scorecard" with shareable card + utilization trend since 2014.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Dataset: LS MPs — recommended works, completed works, funds utilized vs released (current LS term)</li><li>MP search → scorecard page: utilization %, works count, sector split (roads/water/edu/health)</li><li>State leaderboard + bottom-10 view</li><li>Shareable MP card image; citations to official work IDs on every figure</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>MLA/State MLAs funds (different schemes per state)</li><li>Work-photo gallery scraping (v2)</li><li>Ratings/editorial judgment — only arithmetic from govt numbers</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Data source</td><td>(a) mplads.gov.in downloadable reports (official XLSX/PDF exports) · (b) data.gov.in MPLADS datasets (API-able subset) · (c) scrape portal search UI (fragile)</td><td><span class="def">(a)+(b)</span></td></tr>
+<tr><td>Storage</td><td>(a) build-time JSON, SSG pages · (b) Supabase for queryable DB (needed if adding work-level search v2)</td><td><span class="def">(a)</span> v1; Supabase when v2 lands</td></tr>
+<tr><td>Refresh</td><td>(a) GitHub Actions monthly re-export check · (b) manual quarterly</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages</td><td><span class="def">GitHub Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">[mplads.gov.in exports] → parse script → mps.json {mp_id, name,
+  state, consti, terms[], released_cr, utilized_cr, works:{sector:[n]}}
+Astro SSG: /mp/[slug] scorecards (543 pages) + /state/[slug]
+Actions cron monthly → new export? rebuild</pre>
+<p><b>Data model.</b> <code>mps(id,name,constituency,state)</code>; <code>works(mp_id,fy,sector,count,cost_cr,status)</code>; <code>funds(mp_id,fy,released,utilized)</code>. All static JSON v1.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG + Chart.js vendored. Repo: <code>/scripts/mplads-parser.mjs · /src/data/*.json · /src/pages/mp/[slug].astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: download & parse one state's exports end-to-end; I cross-check 5 MPs against the portal UI manually</li><li>M2: full-country backfill for current LS term; totals must match portal's national dashboard ±0</li><li>M3: MP scorecard template; I review 10 random MPs against intuition/news reports</li><li>M4: leaderboards + share cards</li><li>M5: monthly refresh cron with drift alert; ship pre-election-window</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Pick your own MP: do numbers match what you can find on mplads.gov.in manually?</li><li>Do all figures carry source links to official exports?</li><li>Neutral tone check: no "worst MP" shaming language — just numbers?</li><li>Card image renders constituency name correctly (no mojibake)?</li></ul>
+<p><b>Distribution hook.</b> Election-season goldmine: tag 20 politically-active Twitter accounts with their MPs' scorecards; district subreddits & WhatsApp politics groups spread scorecards natively. Journalists covering MPLADS misuse need exactly this lookup.</p>
+<div class="gray"><b>Gray area flag:</b> moderate optics risk, zero regulatory risk. Strictly publish govt arithmetic; never editorialize ("looted", "failed"). Defamation-safe framing = numbers + sources only.</div>
+<p><b>Traffic & limits.</b> Static SSG: election-day spikes cost $0 on Pages; monthly cron = 1–2 Actions jobs.</p><p class="meta">Complexity: Two-week · Honest time: 2–3 wks · Effort-to-first-visit: MED (peaks at elections)</p>
+</div>
+</details>
+<details class="card d-civic c-swk" id="i09" data-domain="civic" data-complex="swk">
+<summary><span class="num">09</span><span class="ttl">Sansad Watch</span><span class="tags"><b class="plate p-civic">Civic</b><b class="plate p-6wk">Six-week</b></span><span class="plus"></span><span class="pitch">Follow your MP: every question they asked in Parliament, bill they spoke on, attendance record — with email digests when Parliament is in session.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> MPs are evaluated once every five years on vibes. Their actual work record — parliamentary questions, debates, attendance — is published but unusable. Users: politically engaged citizens, journalists, civil-society researchers, NRIs following home-state politics.</p>
+<p><b>Why now.</b> sansad.in consolidated parliamentary digital library; ADR keeps publishing attendance/asset data; political content consumption is peaking. <b>Competitors:</b> PRS Legislative Research (gold-standard but wonk-oriented, no personal follow feature); ADR (assets/criminal records focus, not daily work). Edge: follow-your-MP product surface — alerts and digests nobody offers free.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Ingest: Lok Sabha + Rajya Sabha questions & answers, bill introductions/status (official sources)</li><li>MP profile pages: questions asked (with topics), debate mentions, session attendance where published</li><li>Follow flow: pick MP(s) → email digest during sessions (what your MP did this week)</li><li>Search across all Q&A text; topic tags</li><li>PostHog funnel: visit → follow → confirmed → open digest</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Committee proceedings (poor data availability)</li><li>Private members' bills deep-tracking</li><li>Any scoring/rating of MPs — pure record</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Primary source</td><td>(a) epar/search APIs & digital library of sansad.in (official) · (b) scrape Lok Sabha question lists PDFs (brittle) · (c) manual weekly curation (fallback)</td><td><span class="def">(a)</span>, (c) fallback if endpoints change</td></tr>
+<tr><td>Attendance data</td><td>(a) only where officially published per-session summaries · (b) ADR reports (periodic)</td><td><span class="def">(a)+(b)</span>, clearly dated</td></tr>
+<tr><td>DB/hosting</td><td>(a) Supabase free (500MB DB — Q&A text fits comfortably for years) · (b) Neon free · (c) SQLite+Turso free tier</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Digest emails</td><td>(a) Brevo 300/day free · (b) Resend free tier · (c) Buttondown</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Cron/jobs</td><td>GitHub Actions vs Cloudflare Workers cron (100k req/day free)</td><td><span class="def">GitHub Actions</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">GitHub Actions (daily during sessions):
+  fetch new Q&A/bills → normalize → Supabase
+  → tag topics → queue digest entries
+Astro SSG (public pages) + Supabase reads via edge functions
+Digest job (Fri): per-subscriber assemble → Brevo send
+PostHog free (1M events/mo): activation events</pre>
+<p><b>Data model.</b> <code>mps(id,name,ls_term,state,party)</code>; <code>questions(id,mp_id,date,type,text,topic[])</code>; <code>bills(id,title,status,timeline[])</code>; <code>followers(user_id,mp_id)</code>; <code>users(id,email,verified)</code>. Auth: Clerk free (50k MAU) or Supabase Auth — <b>default Supabase Auth</b> to keep one vendor.</p>
+<p><b>Traffic vs limits.</b> Target 1–5k visitors/session-week; static pages absorb it; Supabase free DB well under cap (~2GB text/year worst case — prune full texts older than 2 years to summaries).</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG + Supabase + GitHub Actions + Brevo + PostHog. Repo: <code>/supabase/migrations/* · /jobs/{ingest,digest}.mjs · /src/pages/mp/[slug].astro · /src/pages/search.astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: ingest pipeline for one session's Lok Sabha questions into Supabase; I verify 10 records against the official PDFs</li><li>M2: MP profile page rendering ingested data; I review my own MP end-to-end</li><li>M3: full-text search + topic tagging; spot-check tag quality on 20 questions</li><li>M4: auth + follow flow (Supabase Auth); I create account, follow 3 MPs, confirm rows</li><li>M5: Rajya Sabha ingest + RS profiles</li><li>M6: digest assembler + Brevo send; I receive a real digest for a live session week and audit it against source docs</li><li>M7: PostHog events + funnel dashboard; ship at a session start, not mid-break</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Your MP's question count this session matches what you find manually on the digital library?</li><li>Digest email: links resolve to real documents? No paraphrasing that changes meaning?</li><li>Unsubscribe works instantly?</li><li>Supabase usage dashboard: DB size and MAU trending sane after a month?</li><li>Neutrality audit: same template energy for every party's MPs?</li></ul>
+<p><b>Distribution hook.</b> Launch at session start with "your MP did X this week" posts tagging journalists; each MP-profile URL is linkable ammunition for political Twitter — journalists embed them routinely once they exist. Digest forwards inside political WhatsApp groups are the growth loop.</p>
+<div class="gray"><b>Gray area flag:</b> MODERATE optics. Publishing official records = safe; any scoring ("Productivity score") invites both legal heat and bias accusations. Stay a mirror, not a judge. Election-model restrictions apply during silence periods — schedule comms accordingly.</div>
+<p class="meta">Complexity: Six-week · Honest time: 4–6 wks · Effort-to-first-visit: HIGH (session-cycle dependent)</p>
+</div>
+</details>
+<details class="card d-civic c-twk" id="i10" data-domain="civic" data-complex="twk">
+<summary><span class="num">10</span><span class="ttl">RTI Copilot</span><span class="tags"><b class="plate p-civic">Civic</b><b class="plate p-2wk">Two-week</b></span><span class="plus"></span><span class="pitch">Answer 6 questions, get a correctly-addressed, properly-fee'd RTI application ready to file — plus deadline tracking. Free alternative to paid RTI services.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> RTI is India's most powerful accountability tool and most people never use it because format/address/fee rules feel arcane; paid services charge ₹200–500 per filing. User: citizens chasing passports, pension files, refund status, land records. Searches: "how to file RTI for passport delay" — high intent, huge volume.</p>
+<p><b>Why now.</b> Online filing (rtionline.gov.in) covers central ministries only; state RTIs still need postal applications with correct fee math. <b>Competitors:</b> rtionline.gov.in (central-only, no drafting help); OnlineRTI.com (paid concierge). Edge: free drafting + state-level fee/deadline correctness + template library by real scenario.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Scenario templates (top 15): passport delay, IT refund, pension, land records, exam answer sheet, PF withdrawal…</li><li>Guided form → generated application text (proper "information requested" framing that survives Sec-6 tests)</li><li>Fee & mode advisor: ₹10 IPO/Court-fee vs rtionline, per state; BPL exemption note</li><li>Deadline tracker: generates calendar-file (.ics) for 30-day response + first appeal date</li><li>CIC-decision citation per template ("this framing was upheld in CIC/…")</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Filing on user's behalf / postal handling</li><li>Second-appeal drafting (v2)</li><li>User accounts — tracker via localStorage + .ics export</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Template source</td><td>(a) curated from CIC published decisions + DoPT guides (defensible quality) · (b) LLM-generate at runtime (needs API = cost risk)</td><td><span class="def">(a)</span>, agents draft offline at build time</td></tr>
+<tr><td>State fee data</td><td>(a) hand-curated per-state JSON from state PIC websites · (b) scrape continuously (overkill)</td><td><span class="def">(a)</span> with last_verified dates</td></tr>
+<tr><td>Stack</td><td>(a) Astro SSG fully static · (b) Supabase if saving drafts (not needed v1)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages</td><td><span class="def">Cloudflare Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">templates.json {scenario, questions[], text_skeleton,
+  fee_rules{central,state}, cic_refs}
+Client: wizard → filled application text → print/PDF + .ics deadlines
+SSG SEO pages: /rti-for/[scenario] × 15</pre>
+<p><b>Data model.</b> Static JSON only. No backend, no PII collected.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG + vanilla TS wizard. Repo: <code>/src/data/{templates,states}.json · /src/pages/[scenario].astro · /src/components/Wizard.astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: draft 3 pilot templates; I review wording against DoPT guide + one CIC order each</li><li>M2: wizard engine (questions→text assembly); I generate a real application for myself</li><li>M3: state fee matrix (28 states + 8 UTs); I spot-check 6 against official state PIC sites</li><li>M4: remaining 12 templates; .ics generation verified in Google Calendar</li><li>M5: SEO pages + FAQ schema; ship + seed communities</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Generate a passport-delay RTI: would you confidently post this? Correct addressee & fee?</li><li>Pick 3 states in the fee advisor: match their official PIC websites?</li><li>.ics dates correct: 30 days from today, first-appeal +30 more?</li><li>No storage of user inputs anywhere (check network tab)?</li></ul>
+<p><b>Distribution hook.</b> Answer real Reddit/Twitter RTI questions with a link to the matching generator (genuine help, not spam). r/india RTI threads recur weekly. Long-tail SEO: "/rti-for/passport-delay" style pages map exactly to how people search.</p>
+<div class="gray"><b>Gray area flag:</b> low. You're helping exercise a legal right — not legal practice. Add "information only, not legal advice". Never promise outcomes.</div>
+<p><b>Traffic & limits.</b> Pure static, no accounts, no API — traffic is unbounded at $0.</p><p class="meta">Complexity: Two-week · Honest time: 2–3 wks (state matrix is tedious) · Effort-to-first-visit: MED</p>
+</div>
+</details>
+<details class="card d-civic c-wknd" id="i11" data-domain="civic" data-complex="wknd">
+<summary><span class="num">11</span><span class="ttl">State Budget Compare</span><span class="tags"><b class="plate p-civic">Civic</b><b class="plate p-wknd">Weekend</b></span><span class="plus"></span><span class="pitch">Pick any two states, see per-person spending on health, education and pensions, side by side, over a decade. State pride meets data.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> "Kerala model vs Gujarat model" arguments run on vibes. State budgets are published and cleaned by OpenBudgets India, but comparing requires spreadsheet skill. User: the politically-arguing internet, policy students, journalists. Searches: "kerala vs gujarat health spend", "state budget education comparison".</p>
+<p><b>Why now.</b> Every state budget season (varies by state) creates fresh demand. <b>Competitors:</b> OpenBudgets India itself (dataset host, not a comparison UX); RBI State Finances report (PDF for economists). Edge: per-capita normalization + head-to-head picker + share cards that settle arguments.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Major 15 states × health/education/pensions/infrastructure spend FY2015→latest</li><li>A/B state picker with absolute + per-capita + % of budget views</li><li>Trend lines + single-year bar comparison; share card export</li><li>Citations to each state's budget document & OpenBudgets source file</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>All-line-item explorer (100+ functions)</li><li>District-level data</li><li>Budget-vs-actuals analysis (v2 — data quality varies wildly)</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Data source</td><td>(a) OpenBudgets India state CSVs · (b) state finance department PDFs (authoritative, 15× parsing burden) · (c) RBI Handbook state tables (aggregate only)</td><td><span class="def">(a)</span>, cite original docs alongside</td></tr>
+<tr><td>Population base</td><td>(a) Census 2011 projected series (MoHFW/NCP projections) · (b) Census 2011 raw (stale)</td><td><span class="def">(a)</span>, methodology noted on-page</td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages</td><td><span class="def">Cloudflare Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">[OBI CSVs][population projections] → build script →
+spend.json {state, fy, function, amount_cr} (~15×10×4 rows)
+Astro SSG: /compare/[a]-vs-[b] prerendered top pairings +
+client-side picker for arbitrary pairs</pre>
+<p><b>Data model.</b> Single static JSON; no backend.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro + Chart.js vendored. Repo: <code>/scripts/build-spend.mjs · /src/data/spend.json · /src/pages/compare/[pair].astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: normalize 3 pilot states' health+edu series; I cross-check against each state's budget-at-a-glance PDF</li><li>M2: full 15-state matrix; totals sanity pass (no negative/missing years)</li><li>M3: A/B compare UI with three normalization toggles; I hand-verify one per-capita calc</li><li>M4: share cards + prerendered SEO pairs (top 20 rivalries); ship during a state budget week</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Pick two states you know: do the numbers match news reporting of their budgets?</li><li>Toggle per-capita: does the methodology note explain what changed?</li><li>Missing-year states degrade gracefully (gap hatched, not zero)?</li><li>Every chart carries source citation?</li></ul>
+<p><b>Distribution hook.</b> Post the top rivalry comparisons into every state-pride Twitter flame war (Kerala vs UP, TN vs KA…). r/india political threads weekly. Policy students & journalism schools link comparison tools — pitch to 3 profs.</p>
+<div class="gray"><b>Gray area flag:</b> none if purely comparative. Resist ranking tables ("worst state") — per-capita context debates are fine, shame-lists invite heat without value.</div>
+<p><b>Traffic & limits.</b> One static JSON (~600 rows); Pages free tier covers millions of visits/mo.</p><p class="meta">Complexity: Weekend · Honest time: 3–4 days · Effort-to-first-visit: MED (needs seeding into existing debates)</p>
+</div>
+</details>
+<details class="card d-civic c-twk" id="i12" data-domain="civic" data-complex="twk">
+<summary><span class="num">12</span><span class="ttl">India Votes Atlas</span><span class="tags"><b class="plate p-civic">Civic</b><b class="plate p-2wk">Two-week</b></span><span class="plus"></span><span class="pitch">Your constituency's full electoral history since 1952 — every election, margin, turnout, party flip — in one clean timeline.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> India has the world's richest freely-published election dataset and no pleasant way to browse it. ECI's site serves PDFs; Wikipedia serves tables. User: politically curious Indians, quiz setters, journalists, students. Searches: "[constituency] lok sabha history", "who won [place] in 1984".</p>
+<p><b>Why now.</b> TCPD's Lok Dhaba (Trivedi Centre for Political Data, Ashoka University) publishes clean CSVs of all Lok Sabha & Assembly elections — free for non-commercial use. <b>Competitors:</b> ECI official stats (PDF maze); Wikipedia (per-election tables, no constituency-centric view); Datanet India (paid). Edge: the constituency is the homepage — type where you're from, get your place's story.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>All Lok Sabha elections 1951→2024, constituency-level: winner, margin, turnout, runners-up</li><li>Constituency pages: timeline of every election + party-flip visualization</li><li>National explorer: year → state results map (SVG choropleth)</li><li>"On this day"-style trivia generator for shareable posts</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Candidate-level financial/criminal data (ADR's turf)</li><li>Assembly elections (v2 — doubles dataset size)</li><li>Prediction/forecast anything</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Dataset</td><td>(a) TCPD Lok Dhaba CSVs (cleaned, consistent codes, academic license) · (b) ECI official stats reports (authoritative, inconsistent formats per year) · (c) both, cross-checked</td><td><span class="def">(a)</span> primary with spot-checks vs (b)</td></tr>
+<tr><td>Maps</td><td>(a) static SVG choropleths generated at build (fast, offline-safe) · (b) Leaflet+GeoJSON tiles (interactive zoom, heavier) · (c) vendored MapLibre</td><td><span class="def">(a)</span>, (b) if interactivity demands</td></tr>
+<tr><td>Render strategy</td><td>(a) Astro SSG ~543 constituency pages · (b) client-side search over one JSON</td><td><span class="def">(a)+(b)</span> hybrid</td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages</td><td><span class="def">GitHub Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">[Lok Dhaba CSV] → normalize script →
+  constituencies.json {id,name,state,elections:[{yr,winner,party,
+    margin,votes,turnout}]}
+Astro SSG /loksabha/[constituency] × 543; build-time SVG maps per year
+Search: client-side index over names (fuzzy, ~10k entries)</pre>
+<p><b>Data model.</b> <code>constituencies(id,name,state,era_bounds)</code>; <code>results(pc_id,year,rank,candidate,party,votes)</code>. Note: delimitation changed boundaries in 1952/57/63/67/76/2008 — store era mappings honestly.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG + vanilla TS. Repo: <code>/scripts/normalize-lokdhaba.mjs · /src/data/* · /src/pages/pc/[slug].astro · /src/pages/year/[yr].astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: parse latest election cleanly; I verify 10 constituencies against ECI's official results</li><li>M2: full 1952→2024 backfill; era/boundary changes documented; I check my own constituency across decades</li><li>M3: constituency page template + timeline UI</li><li>M4: national SVG map per year; I eyeball-known outcomes (e.g., 1977, 1984 sweeps) match colors</li><li>M5: fuzzy search; mobile pass</li><li>M6: trivia card generator; ship outside peak election week to avoid rushing</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Your home constituency 2019 winner/margin matches ECI's official PDF?</li><li>Famous sweeps (1984 Congress, 1977 Janata) render as visually obvious landslides?</li><li>Boundary-change caveat visible when relevant?</li><li>TCPD attribution present (license requires it)?</li></ul>
+<p><b>Distribution hook.</b> Quiz-format posts ("Can you guess your seat before 1996?") on Twitter/Reddit; journalists doing retrospective pieces link constituency URLs; evergreen SEO on constituency-name queries which spike every election cycle.</p>
+<div class="gray"><b>Gray area flag:</b> low. Published results = facts. License note: TCPD data is for academic/non-commercial use — keep site non-monetized or seek permission; attribute visibly.</div>
+<p><b>Traffic & limits.</b> ~543 static pages + few-MB JSON; well inside Pages' 100GB/mo soft bandwidth even at 100k visits/mo.</p><p class="meta">Complexity: Two-week · Honest time: 2–3 wks · Effort-to-first-visit: LOW (evergreen + cyclical spikes)</p>
+</div>
+</details>
+<details class="card d-civic c-wknd" id="i13" data-domain="civic" data-complex="wknd">
+<summary><span class="num">13</span><span class="ttl">AQI Cards</span><span class="tags"><b class="plate p-civic">Civic</b><b class="plate p-wknd">Weekend</b></span><span class="plus"></span><span class="pitch">Beautiful, WhatsApp-status-ready air quality cards for every Indian city. The AQI share that doesn't look like a spreadsheet.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> Every winter, North India's air becomes a national emergency and everyone shares ugly screenshots of random AQI sites. User: Delhi/NCR + Mumbai + Kolkata residents posting about air; parents deciding on outdoor time; the "Delhi vs Mumbai" argument crowd.</p>
+<p><b>Why now.</b> Air quality is now a mainstream conversation with seasonal certainty (Oct–Feb). <b>Competitors:</b> aqi.in & BreezoMeter-style apps (utilitarian dashboards, no beautiful share artifact); CPCB's SAMEER app (functional only). Edge: the card IS the product — designed for status-sharing with a subtle watermark link = built-in growth loop.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>City page: current AQI + 24h trend + dominant pollutant, from CPCB data</li><li>Canvas-generated share card (city, AQI, band color, one-line context)</li><li>"Winter so far" strip: days in each severity band this season per city</li><li>Embeddable badge for blogs/schools</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Station-level maps</li><li>Health advice beyond standard band labels ("sensitive groups…") — avoid medical claims</li><li>Forecasting</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Data source</td><td>(a) CPCB via data.gov.in real-time AQI API (free key, official) · (b) OpenAQ free API (aggregates many sources, some Indian gaps) · (c) both with fallback chain</td><td><span class="def">(a)</span> primary → (b) fallback</td></tr>
+<tr><td>Freshness model</td><td>(a) client-side fetch via Cloudflare Worker proxy caching 10-min · (b) GitHub Actions refresh static JSON every 30 min</td><td><span class="def">(b)</span> — zero runtime cost surface, Pages-friendly</td></tr>
+<tr><td>Caching</td><td>Actions writes aqi.json to repo → Pages rebuild (~2 min lag acceptable)</td><td><span class="def">as left</span></td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages</td><td><span class="def">GitHub Pages</span> (cron already there)</td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">GitHub Actions (every 30min, Oct–Feb hourly): fetch CPCB/OpenAQ
+  → normalize ~50 cities → commit aqi.json
+Astro SSG /city/[slug] reads aqi.json client-side
+Card generator: canvas render → PNG download/share (Web Share API)</pre>
+<p><b>Data model.</b> <code>{city, ts, aqi, pm25, pm10, dominant}</code> ×50 rows per refresh.</p>
+<p><b>Traffic vs limits.</b> data.gov.in free key has daily quotas — 48 fetches/day × small payloads is safely inside; OpenAQ free similarly. Static site absorbs smog-day traffic spikes ($0).</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG + canvas card renderer. Repo: <code>/.github/workflows/aqi.yml · /scripts/fetch-aqi.mjs · /src/data/aqi.json · /src/pages/city/[slug].astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: register data.gov.in key; fetch live CPCB feed for 3 cities; I verify values against SAMEER app</li><li>M2: Actions cron writing normalized JSON; failure alerting tested by breaking endpoint temporarily</li><li>M3: city pages with trend sparkline; I compare trend shape against aqi.in</li><li>M4: card designer pass (typography!); I approve visual before wiring share buttons</li><li>M5: Web Share API + OG images; ship before October smog onset</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Current AQI on your city matches CPCB's official bulletin today?</li><li>Share card legible as a tiny WhatsApp status thumbnail?</li><li>If CPCB feed dies mid-winter, does fallback to OpenAQ actually work? (Test by simulating.)</li><li>Band colors match official CPCB categories (not custom rainbow)?</li></ul>
+<p><b>Distribution hook.</b> Seasonality does the marketing: ship by September, seed r/delhi & Twitter's first-smog-day posts. Every shared card carries the URL watermark — each user recruits more users during exactly the weeks attention peaks.</p>
+<div class="gray"><b>Gray area flag:</b> none — republishing official environmental monitoring data with attribution. Keep health text to CPCB's own band descriptors; no personal health advice.</div>
+<p class="meta">Complexity: Weekend · Honest time: 2–4 days · Effort-to-first-visit: LOW (seasonal spike guaranteed)</p>
+</div>
+</details>
+<details class="card d-civic c-twk" id="i14" data-domain="civic" data-complex="twk">
+<summary><span class="num">14</span><span class="ttl">Scheme Finder</span><span class="tags"><b class="plate p-civic">Civic</b><b class="plate p-2wk">Two-week</b></span><span class="plus"></span><span class="pitch">Answer 8 plain questions — age, income, state, occupation, gender, category — get the central + state schemes you may qualify for, with document checklists. In plain language.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> India runs hundreds of welfare schemes; eligibility is buried in circulars. myScheme.gov.in exists but is a bureaucratic filter wall with jargon. User: students, farmers, women, elderly and their helping relatives ("which scheme for my mother"). Searches: "sarkari yojana for girl child", "scheme for farmers loan waiver" — enormous long-tail.</p>
+<p><b>Why now.</b> Government digitization keeps adding schemes faster than awareness spreads; vernacular search demand is exploding. <b>Competitors:</b> myscheme.gov.in (official, exhaustive, cold); random "yojana listicle" blogs (stale SEO farms, no interactivity). Edge: plain-language quiz → shortlist → exact document checklist per scheme, shareable as a WhatsApp card to family.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Curated dataset: top 120 central schemes (eligibility rules as structured JSON)</li><li>Quiz UI → ranked eligible-maybe list with confidence labels (clearly worded)</li><li>Per-scheme page: who qualifies, documents needed, where to apply (official link), last_verified date</li><li>Hindi version of quiz + top pages</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Application processing or agent services ever</li><li>All ~3000 schemes (long tail later)</li><li>User accounts; results shareable via URL params only</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</td></tr>
+<tr><td>Data source</td><td>(a) curate from myscheme.gov.in catalog + ministry sites (public info, human-verified rules) · (b) scrape myScheme API if open (fragile dependency)</td><td><span class="def">(a)</span> with source citation per rule</td></tr>
+<tr><td>Eligibility engine</td><td>(a) simple rule JSON evaluated client-side · (b) rules engine lib (overkill)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>i18n</td><td>(a) Hindi only v1 · (b) full locale framework (premature)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Hosting/stack</td><td>Astro SSG on Cloudflare Pages; no backend needed</td><td><span class="def">as left</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">schemes.json {id,name,ministry,benefit,eligibility:[{field,
+  op,value}],docs[],apply_url,citations[],verified}
+Client quiz → evaluate rules → rank by strict-match count
+SSG /scheme/[slug] × 120 + /quiz wizard + hi/ mirror</pre>
+<p><b>Data model.</b> Rule ops limited to {age_min/max, gender, income_max, category, occupation, state, disability}. Deliberately simple = auditable.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG + TS. Repo: <code>/src/data/schemes/*.json (one file per ministry) · /src/lib/rules.ts · /src/pages/{quiz,scheme/[slug]}.astro</code>.</p>
+<h4>Agent build plan</h5><ol><li>M1: schema design + 10 pilot schemes; I verify every eligibility rule against the official scheme page myself</li><li>M2: quiz engine matching pilot set; I test 6 personas (farmer/student/senior…) and audit each result manually</li><li>M3: scale to 60 then 120 schemes in batches of 20 — I sample-verify 15% each batch</li><li>M4: per-scheme pages + document checklists</li><li>M5: Hindi translation pass (agents translate, I spot-check 10 strings)</li><li>M6: quarterly re-verification cron → issue checklist; ship</li></ol></div>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Pick a scheme you know well (e.g., SSY): does quiz include/exclude correctly for edge cases?</li><li>Every scheme page links the official government application portal?</li><li>"You may be eligible" hedging present — no guarantees?</li><li>last_verified dates ≤1 quarter old?</li></ul>
+<p><b>Distribution hook.</b> Long-tail SEO is the whole game: each scheme page targets its exact query cluster ("pm kisan status", "ladli behna eligibility"). YouTube comment sections under scheme-explainer videos are full of confused questions — helpful replies link specific pages. Share-card loop via family WhatsApp groups.</p>
+<div class="gray"><b>Gray area flag:</b> MODERATE optics. Never charge users, never offer "application help" (agent-services territory), never imply government affiliation. Clear disclaimer + .gov.in citations on everything keep it clean.</div>
+<p><b>Traffic & limits.</b> 120 SSG pages + client-side rules — no backend quotas exist; SEO spikes are free.</p><p class="meta">Complexity: Two-week · Honest time: 2–3 wks (curation dominates) · Effort-to-first-visit: HIGH effort, HIGH ceiling (SEO compounding)</p>
+</div>
+</details>
+<details class="card d-wild c-swk" id="i15" data-domain="wild" data-complex="swk">
+<summary><span class="num">15</span><span class="ttl">Free-Tier Atlas</span><span class="tags"><b class="plate p-wild">Wildcard</b><b class="plate p-6wk">Six-week</b></span><span class="plus"></span><span class="pitch">The IMDb of free tiers: every dev service's $0 limits, cliff warnings ("free until your app succeeds"), and a change-tracking feed that catches free-tier murders in the act.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> Every indie hacker has been burned: Supabase pauses projects, Vercel changes limits, an API quietly degrades. Free-tier info lives in scattered pricing pages that get edited without notice. User: indie hackers, students, startups choosing a stack; anyone who's ever been surprised by an invoice.</p>
+<p><b>Why now.</b> "Free tier is dead" discourse recurs monthly on HN; AI-era services churn pricing constantly. <b>Competitors:</b> freetier.co & itsfree.dev (static directories, no change tracking or cliff warnings); vendor pricing pages themselves (unversioned, unarchived). Edge: historical diffs + "cliff score" + email watchlists — infrastructure-of-record positioning, not another listicle directory.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Directory: 100 services × structured free-tier data (limits, credit-card-required?, hard-cliff behavior)</li><li>Nightly diff job on pricing pages → public changelog feed ("Vercel Hobby changed X on Aug 12")</li><li>Cliff-score rubric (pause behavior, overage billing vs shutdown)</li><li>Email watchlist: get notified when a service you depend on changes</li><li>Community submission queue (moderated)</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Credits/trial programs (too volatile)</li><li>API for the data (v2, once data trusted)</li><li>Sponsored placements ever — trust product</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Data model home</td><td>(a) Supabase Postgres (relational diffs, free 500MB) · (b) Neon · (c) static JSON+git history (diffs via commits, no backend)</td><td><span class="def">(c)→(a)</span> start git-based, migrate when submissions arrive</td></tr>
+<tr><td>Diff detection</td><td>(a) GitHub Actions nightly fetch → text-diff normalized pages · (b) headless-browser rendering (heavy, brittle)</td><td><span class="def">(a)</span>; escalate per-service only when needed</td></tr>
+<tr><td>Auth</td><td>(a) Clerk free 50k MAU · (b) Supabase Auth</td><td><span class="def">(b)</span> single-vendor simplicity</td></tr>
+<tr><td>Emails</td><td>Brevo 300/day vs Resend</td><td><span class="def">Brevo</span></td></tr>
+<tr><td>Hosting</td><td>Cloudflare Pages + Workers vs Vercel hobby (ironic cliff risk)</td><td><span class="def">Cloudflare</span> (eat own dog food)</td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">GitHub Actions nightly:
+  for each service: fetch pricing URL → normalize → hash
+  hash≠stored? snapshot diff → changelog table + notify watchers
+Astro SSR-lite/SSG hybrid reading Postgres
+Public: /[service] page (limits, cliff notes, history timeline)
+PostHog: search terms → tells you which services to add next</pre>
+<p><b>Data model.</b> <code>services(slug,name,category,url)</code>; <code>tiers(service_id,body_json,source_hash,fetched_at)</code>; <code>changes(service_id,diff_html,detected_at)</code>; <code>watchers(user_id,service_id)</code>; <code>submissions(...)</code>.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro + Supabase + GitHub Actions + Brevo + PostHog on Cloudflare Pages. Repo: <code>/data/services/*.yaml · /jobs/diff.mjs · /supabase/* · /src/pages/service/[slug].astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: schema + seed script for 25 hand-verified services; I audit all 25 against live pricing pages</li><li>M2: service page template with cliff-score display; I challenge scores on 5 known-tricky services</li><li>M3: nightly diff job + changelog feed; I force a fake change and see it detected end-to-end</li><li>M4: auth + watchlist emails; I subscribe and receive a real alert</li><li>M5: scale to 100 services (agents extract, I sample-audit 20%)</li><li>M6: community submissions with moderation queue; I submit junk and confirm it's rejected</li><li>M7: PostHog funnels + launch on HN</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Audit any 5 entries against their official pricing pages — current and correct?</li><li>Changelog shows real historical diffs with dates?</li><li>Watchlist email arrives within a day of a seeded change?</li><li>No affiliate/sponsored content anywhere?</li><li>Supabase + Actions usage within free caps after a month?</li></ul>
+<p><b>Distribution hook.</b> Show HN with a juicy changelog finding ("here are 9 free tiers that changed this month"). Every "is X still free?" Reddit thread becomes a link target. SEO on "[service] free tier" queries — verified above these rank and convert. The meta-joke (site itself on free tiers, documented publicly) is the launch story.</p>
+<div class="gray"><b>Gray area flag:</b> low. Publishing facts about public pricing pages is safe; keep diffs factual, never editorial ("X murdered their free tier" lives in blog posts, not the database).</div>
+<p><b>Traffic & limits.</b> Supabase free 500MB DB / 50k MAU covers years of diffs; KV/Actions within free caps; watchlist emails < Brevo 300/day until ~9k subscribers/week.</p><p class="meta">Complexity: Six-week · Honest time: 4–6 wks · Effort-to-first-visit: MED (dev-community channels respond fast to this genre)</p>
+</div>
+</details>
+<details class="card d-wild c-twk" id="i16" data-domain="wild" data-complex="twk">
+<summary><span class="num">16</span><span class="ttl">Mandi Price Watch</span><span class="tags"><b class="plate p-wild">Wildcard</b><b class="plate p-2wk">Two-week</b></span><span class="plus"></span><span class="pitch">Daily wholesale mandi prices for any commodity × market in India, with watchlists and email alerts — web-first, no app install, built on government's own feed.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> AGMARKNET publishes daily prices from 3,000+ mandis; the official portal is hostile (ASP.NET postbacks), and agri apps are install-heavy and ad-ridden. Users: small traders, FPOs, food-processors, farmers with smartphones, commodity watchers. Searches: "onion price lasalgaon today", "tomato rate bangalore mandi" — high volume, daily intent.</p>
+<p><b>Why now.</b> Food inflation is perennial news; data.gov.in's free AGMARKNET API is stable and documented. <b>Competitors:</b> agmarknet.gov.in (the data source itself, unusable UX); AgriApp/Kisan Suvidha (app-install funnels, ad monetized). Edge: zero-install web app + persistent watchlists + alert emails; sparkline history per mandi-commodity pair.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Daily sync of top ~20 commodities across all states via data.gov.in API</li><li>Search: commodity+mandi → current modal/min/max price + 90-day sparkline</li><li>Clerk auth → watchlists → threshold alerts by email (Brevo)</li><li>Per-commodity SEO pages ("onion price today") auto-refreshing</li><li>MSP reference line on charts where MSP exists</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Retail price tracking</li><li>SMS/WhatsApp alerts (cost traps)</li><li>Forecasting/prediction</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Data source</td><td>(a) data.gov.in AGMARKNET API, free registered key (verified live Aug 2026, resource 9ef84268-d588-465a-a308-a864a43d0070) · (b) scrape agmarknet.gov.in directly (fragile ASP.NET) · (c) community keyless mirrors (dependency risk)</td><td><span class="def">(a)</span>, mirror (c) as documented fallback</td></tr>
+<tr><td>Sync model</td><td>(a) GitHub Actions daily job → Supabase (history accumulates) · (b) on-demand proxy fetches (no history)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Auth</td><td>(a) Clerk free 50k MAU (fast UI) · (b) Supabase Auth (one vendor)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Hosting</td><td>Cloudflare Pages + Pages Functions vs Vercel hobby</td><td><span class="def">Cloudflare</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">GitHub Actions 6am IST: data.gov.in API (paginated, top commodities)
+  → upsert Supabase {date, state, district, market, commodity,
+     min, max, modal, arrivals}
+Pages Functions: /api/series?commodity&market reads DB
+Astro SSG: /commodity/[slug] SEO pages + client search
+Alert job daily: watchlists vs thresholds → Brevo digest</pre>
+<p><b>Data model.</b> <code>prices(date,market_id,commodity_id,min,max,modal,arrivals)</code> (~500 rows/day = ~180k/yr — trivial for Supabase free); <code>watches(user,commodity,market,max_price?)</code>; <code>alert_log</code>.</p>
+<p><b>Traffic vs limits.</b> data.gov.in keys allow generous per-day quotas; 1 scheduled fetch/day is safely inside. Brevo 300 emails/day covers thousands of weekly-alert subscribers.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro + Cloudflare Pages Functions + Supabase + Clerk + Brevo + GitHub Actions. Repo: <code>/jobs/sync.mjs · /functions/api/[[route]].ts · /supabase/migrations/* · /src/pages/commodity/[slug].astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: API integration pulling onion prices for Maharashtra; I verify against agmarknet.gov.in portal same-day</li><li>M2: daily Actions sync into Supabase; check row counts + idempotency (run twice, no dupes)</li><li>M3: search UX + series endpoint; I compare a 30-day chart against portal's own graph</li><li>M4: commodity SEO pages (SSG + ISR-style revalidation)</li><li>M5: Clerk auth + watchlist CRUD; I create 3 watches myself</li><li>M6: threshold alert job + Brevo; trigger a fake threshold crossing end-to-end</li><li>M7: PostHog events (search→watch→alert-open funnel); ship before sowing/marketing season peak</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Pick 3 markets you can verify: does today's price match the official portal?</li><li>Missed-sync behavior: does site show "last updated" honestly?</li><li>Alert email arrives once, not five times (idempotency)?</li><li>Clerk free-tier dashboard: MAU count sane?</li><li>No ads, no affiliate produce-buyer links?</li></ul>
+<p><b>Distribution hook.</b> Commodity+mandi queries are pure SEO gold mined daily by nobody good. Also seed in FPO/agri WhatsApp groups and r/IndianStockMarket during onion/tomato spikes when newsrooms hunt price charts. Every crisis (onion, tomato) = organic traffic tsunami.</p>
+<div class="gray"><b>Gray area flag:</b> low. Price information service, no trading/brokerage. Don't sell "price predictions" — that path leads to angry farmers and worse.</div>
+<p class="meta">Complexity: Two-week · Honest time: 2–3 wks · Effort-to-first-visit: HIGH effort, but crisis-driven spikes make ceiling high</p>
+</div>
+</details>
+<details class="card d-wild c-swk" id="i17" data-domain="wild" data-complex="swk">
+<summary><span class="num">17</span><span class="ttl">Scan Bhav</span><span class="tags"><b class="plate p-wild">Wildcard</b><b class="plate p-6wk">Six-week</b></span><span class="plus"></span><span class="pitch">Point your phone at any Indian packaged-food barcode, get a plain-language verdict — additives decoded by INS code, personal watch-ingredients flagged. Built on OpenFoodFacts' open database.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> Indian labels use INS-code additives and FSSAI categories nobody can decode; existing scanners are Western-centric or ad-farms. User: gym-goers checking protein claims, parents reading baby-food labels, diabetics watching sugar. Searches: "INS 621 side effects", "is this product healthy".</p>
+<p><b>Why now.</b> OpenFoodFacts India's catalog has real coverage now; FSSAI front-of-pack labelling debates keep nutrition top-of-mind. <b>Competitors:</b> Yuka (paid features, weak India catalog); OFF's own app (utilitarian global UX). Edge: India-first interpretation layer — INS explanations, "atta = maida" style claim callouts, shareable verdict cards Yuka never localized for here.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Barcode-scan PWA (camera API) + manual barcode entry → OFF lookup</li><li>Verdict panel: Nutri-Score when present + additive flags with plain-language INS notes</li><li>Personal avoid-list → personalized warnings (client-side)</li><li>Auth, scan history, product lists ("kitchen audit")</li><li>"Product missing?" one-tap contribution flow into OFF</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Our own health scoring (show Nutri-Score or raw facts only)</li><li>Medical/allergen advice — mandatory disclaimers</li><li>Price comparison</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Data source</td><td>(a) OpenFoodFacts REST API + dumps (ODbL: free, attribution + share-alike required) · (b) commercial barcode APIs (paid — rejected)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Barcode scanning</td><td>(a) vendored ZXing JS + getUserMedia · (b) native app (install friction, store costs)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Additive knowledge base</td><td>(a) curated ~150 INS-code JSON from FSSAI/public docs · (b) live Wikipedia fetches (fragile)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Stack</td><td>Vite PWA vs Astro hybrid; Supabase Auth vs Clerk (50k MAU free)</td><td><span class="def">Vite PWA + Supabase Auth</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">PWA client:
+  camera → JS decoder → barcode → OFF /api/v2/product/{code}
+    → merge additives.json → verdict view
+Supabase: users, scans(code,user,ts), lists(list_items)
+OFF contribution via their API from client
+PostHog: scan→verdict→save funnel (1M events/mo free)</pre>
+<p><b>Data model.</b> <code>scans(id,user_id,code,ts,verdict_snapshot)</code>; <code>lists(id,user_id,name)</code>; <code>list_products(list_id,code)</code>; <code>avoid_flags(user_id,ingredient)</code>.</p>
+<p><b>Traffic vs limits.</b> OFF API is free & rate-limited generously for non-bulk; client-side calls keep your server out of the path. Supabase free 500MB covers years of scan rows.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Vite + TS PWA on Cloudflare Pages; Supabase; vendored decoder. Repo: <code>/src/{scan,verdict,lists}/* · /public/additives.json · /supabase/* · /public/sw.js</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: manual-barcode lookup working against OFF sandbox; I verify 5 real Indian products' data quality</li><li>M2: camera scanning on Android Chrome + iPhone Safari; I test 10 barcodes in my kitchen</li><li>M3: additives.json curation pass 1 (~60 common codes); I fact-check 10 against FSSAI docs</li><li>M4: verdict UI + avoid-list personalization; I use it for a week of groceries</li><li>M5: auth + history + lists end-to-end</li><li>M6: missing-product contribution flow; I add one real product and see it on OFF</li><li>M7: PWA install + offline shell; PostHog funnel; ship to fitness communities</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Scan 5 products: do additive explanations match what you find on FSSAI/authoritative sources?</li><li>Verdicts never say "safe" or "dangerous" in absolute terms?</li><li>Camera permission flow degrades gracefully on desktop?</li><li>ODbL attribution visible? (License obligation.)</li><li>No ads/affiliate product links ever?</li></ul>
+<p><b>Distribution hook.</b> Fitness/nutrition Instagram Reels love scanner demos; r/IndianFitness and r/desiFitness threads on "protein powder tested" format fit perfectly. Verdict share-cards carry the watermark loop. Pitch 3 nutrition creators who already do label-rant content.</p>
+<div class="gray"><b>Gray area flag:</b> MODERATE health-adjacent risk. Never diagnose, never "safe/unsafe", always "as per label/Nutri-Score". ODbL share-alike means any derived dataset you publish must stay open — keep it open by design.</div>
+<p class="meta">Complexity: Six-week · Honest time: 4–6 wks · Effort-to-first-visit: MED</p>
+</div>
+</details>
+<details class="card d-wild c-wknd" id="i18" data-domain="wild" data-complex="wknd">
+<summary><span class="num">18</span><span class="ttl">Namma Transit Tables</span><span class="tags"><b class="plate p-wild">Wildcard</b><b class="plate p-wknd">Weekend</b></span><span class="plus"></span><span class="pitch">Fast, ad-free timetable browser for one Indian city's transit — first/last bus, headways, stop-to-stop — from open GTFS data. The site you open when Google Maps is overkill.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> Google Maps handles point-to-point but commuters want the timetable: when does the last airport bus leave, how frequent is route 500D at 9pm. City apps are bloated; agency PDFs are unreadable. User: daily commuters in one chosen city.</p>
+<p><b>Why now.</b> Indian agencies are publishing GTFS feeds (Kochi Water Metro, Mysore, some BMTC/metro efforts) and Mobility Database indexes them. <b>Competitors:</b> Google Maps (battery-hungry, timetable view weak); agency apps (per-city, poorly maintained). Edge: zero-install instant tables for ONE city done perfectly beats half-done national coverage.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Pick city with verifiable open feed (M1 gate below)</li><li>Route pages: stops sequence, first/last service, weekday/weekend headway chart</li><li>Stop pages: next departures by clock-time table (static schedule, not live GPS)</li><li>Fare table if present in feed</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Live vehicle positions (needs realtime feeds + servers)</li><li>Journey planner (Google does it)</li><li>Multiple cities until v1 wins its city</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Data source</td><td>(a) GTFS feed via Mobility Database registry (free, standardized) · (b) agency-published PDF timetables hand-digitized · <b>M1 KILL-GATE:</b> if no verified feed exists for target city, switch city or shelve idea</td><td><span class="def">(a)</span>, gate enforced before build continues</td></tr>
+<tr><td>GTFS processing</td><td>(a) build-time script converts GTFS → static JSON per route/stop · (b) query SQLite/WASM client-side (heavier)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages</td><td><span class="def">Cloudflare Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">[GTFS zip] → build script →
+ routes.json {route_id, name, trips:[{dep, arr, days}]}
+ stops.json {stop_id, name, routes[], departures_by_hour}
+Astro SSG /route/[id], /stop/[id]; client filter by day-type</pre>
+<p><b>Data model.</b> Two static JSON files per city (~1–5MB total). No backend.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG + vanilla TS. Repo: <code>/scripts/gtfs-parse.mjs · /src/data/city/*.json · /src/pages/{route,stop}/[slug].astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1 GATE: verify a downloadable, current GTFS feed for chosen city; document license; if fail → stop and report alternatives</li><li>M2: parse feed → JSONs; I verify 3 routes against agency's published timetable</li><li>M3: route + stop pages; I check my own commute times</li><li>M4: headway visualization + mobile pass; ship to city subreddit</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>First/last bus times match the official timetable for your route?</li><li>Sunday vs weekday schedules differ correctly?</li><li>Data freshness date shown on every page?</li><li>License attribution present?</li></ul>
+<p><b>Distribution hook.</b> Post "last bus cheat sheet" graphics on the city's subreddit and commuter WhatsApp groups; pin seasonal posts ("late-night New Year services"). Commuters bookmark utility sites permanently — retention compounds.</p>
+<div class="gray"><b>Gray area flag:</b> none. Timetable facts with attribution. Only risk: stale data — show feed version/date prominently and automate refresh checks weekly via Actions.</div>
+<p><b>Traffic & limits.</b> Two static JSON files per city; commuter traffic is trivial for Pages ($0).</p><p class="meta">Complexity: Weekend · Honest time: 2–4 days after M1 gate passes · Effort-to-first-visit: MED</p>
+</div>
+</details>
+<details class="card d-wild c-twk" id="i19" data-domain="wild" data-complex="twk">
+<summary><span class="num">19</span><span class="ttl">GitHub Wrapped Any Year</span><span class="tags"><b class="plate p-wild">Wildcard</b><b class="plate p-2wk">Two-week</b></span><span class="plus"></span><span class="pitch">Spotify-Wrapped for any GitHub account, any year, any time — not just December. Gorgeous shareable cards from public API data: your coding personality, streaks, midnight commits.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> GitHub's own year recap arrives once a year, only for your own account, and disappears. People want to peek at anyone's open-source story and want it in March too. Users: devs flexing on Twitter/X, recruiters, OSS maintainers doing retrospectives, tech YouTubers.</p>
+<p><b>Why now.</b> Wrapped-style content reliably goes viral; GitHub's Skyline was sunset, leaving a gap. <b>Competitors:</b> github.com/yearinreview (own-account only, annual); github-skyline (3D novelty, deprecated-ish). Edge: any username × any year × beautiful OG-image cards designed for sharing, plus org/team wraps.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Username + year input → stats via public GraphQL/REST API (unauthenticated quota or user-PAT flow)</li><li>Personality cards: night-owl %, weekend warrior, longest streak, top languages, PRs merged, review karma</li><li>Canvas-generated OG card with watermark; Web Share API</li><li>Caching layer so repeated lookups don't burn rate limits</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Private-repo anything (public data only)</li><li>Leaderboards comparing users (flame bait)</li><li>Email delivery — it's a lookup tool</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Data access</td><td>(a) unauthenticated REST 60 req/hr/IP + aggressive cache · (b) client-side "sign in with GitHub" OAuth → 5k req/hr (needs auth infra) · (c) both: anonymous limited, sign-in generous</td><td><span class="def">(c)</span> phased: (a) at launch, (b) when traffic demands</td></tr>
+<tr><td>Cache/compute edge</td><td>(a) Cloudflare Workers KV (free tier: 100k reads/day) · (b) Supabase cache table</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Stack</td><td>Astro + CF Pages Functions vs Vercel (ironic cliff risk again)</td><td><span class="def">Cloudflare Pages + Functions</span></td></tr>
+<tr><td>Auth (phase b)</td><td>Clerk vs CF Access vs raw GitHub OAuth app (free, native feel)</td><td><span class="def">GitHub OAuth app</span> — thematically perfect</td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">Client → /api/wrap?user&year (Pages Function)
+  → KV cache hit? return : fetch GitHub API (contributions,
+    events, repos) → compute metrics → cache 24h
+Client renders cards → canvas PNG → share/download</pre>
+<p><b>Data model.</b> KV key <code>wrap:{user}:{year}</code> → JSON snapshot. No DB needed v1.</p>
+<p><b>Traffic vs limits.</b> KV free: 100k reads/day, 1k writes/day — cache-first design keeps GitHub API calls tiny. Viral spike of 50k lookups/day stays $0 if hit-rate >95%.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG shell + CF Functions + Workers KV. Repo: <code>/functions/api/wrap.ts · /src/pages/index.astro · /src/lib/metrics.ts · /src/components/Card.astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: metrics engine for one hardcoded user/year; I sanity-check numbers against that profile's visible activity</li><li>M2: API route + KV caching; I hammer-refresh and confirm quota survives</li><li>M3: card design pass — I approve visuals before wiring (this is the product)</li><li>M4: landing page + OG meta per wrap URL; mobile pass</li><li>M5: rate-limit guardrails + graceful "sign in for more" upsell; ship on a Tuesday, not Friday</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Generate your own wrap: do the numbers pass eyeball-check against your GitHub profile?</li><li>Someone else's wrap: no private info leaks?</li><li>Share card looks good as a tweet thumbnail?</li><li>KV usage dashboard after a Reddit spike — still inside free tier?</li></ul>
+<p><b>Distribution hook.</b> The product is its own distribution: every shared card advertises it. Seed by wrapping 20 notable OSS maintainers and tweeting their cards AT them (they retweet). December is bonus season; the any-year angle owns the other 11 months.</p>
+<div class="gray"><b>Gray area flag:</b> low-moderate. Public API data + attribution to GitHub; respect trademark rules (don't imply official GitHub product — name it carefully). Privacy fine: public data only.</div>
+<p class="meta">Complexity: Two-week · Honest time: ~2 wks · Effort-to-first-visit: LOW (built-in virality)</p>
+</div>
+</details>
+<details class="card d-wild c-twk" id="i20" data-domain="wild" data-complex="twk">
+<summary><span class="num">20</span><span class="ttl">Gov Uptime Watch</span><span class="tags"><b class="plate p-wild">Wildcard</b><b class="plate p-2wk">Two-week</b></span><span class="plus"></span><span class="pitch">Independent public status page for India's critical government portals — UIDAI, IRCTC, income tax, passport. When they fall, the receipts are already here.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> When UIDAI or the e-filing portal goes down mid-deadline, Twitter erupts and nobody can tell "down for everyone vs just me" for gov sites. User: every citizen racing a deadline, journalists covering digital-gov failures, developers integrating gov APIs.</p>
+<p><b>Why now.</b> Gov digital-first push means outages now affect crores; no independent historical record exists. <b>Competitors:</b> downdetector-style sites (crowd-reports only, sparse for Indian gov portals, no history); nothing else. Edge: synthetic checks + permanent public history + outage RSS = citable record.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Watchlist of ~30 high-stakes portals (UIDAI, incometax.gov.in, passportindia, IRCTC, state RTOs…)</li><li>GitHub Actions cron: HTTP check every 15–60 min (polite: single GET, real UA, timeout)</li><li>Public status pages per site: 90-day uptime bars, incident log</li><li>RSS feed + status badges embeddable anywhere</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Deep transaction tests (login flows etc.) — never</li><li>Alerting subscribers v1 (RSS only; email in v1.1 via Brevo)</li><li>Paid SLA monitoring features</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Check runner</td><td>(a) GitHub Actions on public repo (free minutes, scheduled workflows) · (b) Cloudflare Workers cron triggers (free 5 min-granularity) · (c) self-host on Oracle free VM (ops burden)</td><td><span class="def">(a)+(b)</span> — Actions primary, Worker fallback</td></tr>
+<tr><td>History store</td><td>(a) commit JSON per check to repo (auditable, git-blameable) · (b) Supabase table (queryable) · (c) Cloudflare D1/KV</td><td><span class="def">(a)</span> — git IS the audit log; 30 sites × ~96 checks/day ≈ 3k tiny files/mo, fine</td></tr>
+<tr><td>Pages</td><td>Astro SSG rebuilt after each check run</td><td><span class="def">as left</span></td></tr>
+<tr><td>Hosting</td><td>GitHub Pages (same repo as runners — simplest story)</td><td><span class="def">GitHub Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">Actions matrix job (15-min schedule):
+  for each site: curl HEAD/GET, 10s timeout → append result JSON
+  commit + rebuild SSG
+Status page /site/[slug]: 90-day bar strip (green/amber/red),
+ incident auto-log when ≥2 consecutive failures
+RSS generated at build</pre>
+<p><b>Data model.</b> <code>sites(slug,name,url,criticality)</code>; <code>results/{site}/{date}.json [{ts,code,ms,ok}]</code>. Derived uptime % computed at build.</p>
+<p><b>Traffic vs limits.</b> Public repo Actions = unlimited-ish minutes (standard runners, fair use); outbound requests trivial. Site traffic static.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG + GitHub Actions + vanilla TS. Repo: <code>/.github/workflows/check.yml · /scripts/check.mjs · /data/sites.yaml · /src/pages/site/[slug].astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: check script + 5 pilot sites running hourly; I verify a known-good and a deliberately-broken URL behave correctly</li><li>M2: 90-day bar UI from committed results; I audit rendering against raw JSON</li><li>M3: full watchlist curation (~30 sites) with rationale notes; I approve the list</li><li>M4: incident detection + RSS + embeddable badge; I subscribe and validate feed in a reader</li><li>M5: false-positive tuning (retries before flagging); document methodology publicly; ship</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Cross-check one red incident: was the site actually down? (Ask on Twitter if needed.)</li><li>False-alarm rate sane after retries?</li><li>Methodology page honest about limits (single region, HTTP-level only)?</li><li>Check cadence polite (no hammering — confirm intervals ≥15min)?</li></ul>
+<p><b>Distribution hook.</b> Be the link every outage thread needs: monitor keyword searches ("is uidai down") via SEO pages that answer instantly. When a big portal falls, tweet the live status URL into the trending conversation — journalists cite it. RSS gets embedded in community dashboards.</p>
+<div class="gray"><b>Gray area flag:</b> low but real. Only lightweight public-portal health checks (like any browser visit), respectful rates, no auth bypassing, no scraping content. NIC-hosted sites deserve extra politeness — keep intervals conservative and publish methodology.</div>
+<p class="meta">Complexity: Two-week · Honest time: 1.5–2 wks · Effort-to-first-visit: MED (event-driven spikes)</p>
+</div>
+</details>
+<details class="card d-wild c-twk" id="i21" data-domain="wild" data-complex="twk">
+<summary><span class="num">21</span><span class="ttl">NCERT Quiz Forge</span><span class="tags"><b class="plate p-wild">Wildcard</b><b class="plate p-2wk">Two-week</b></span><span class="plus"></span><span class="pitch">Chapter-wise quizzes and spaced-repetition flashcards for NCERT textbooks — free forever, no coaching upsell, works offline once loaded.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> Every CBSE student and competitive-exam aspirant (UPSC foundation years) studies NCERTs, and every quiz app wraps them in paywalls and ads. User: Class 6–12 students, parents hunting practice material, UPSC prep beginners. Searches: "class 10 science chapter 1 mcq", "NCERT based quiz free".</p>
+<p><b>Why now.</b> NCERT keeps PDFs freely downloadable (ncert.nic.in); NEP-driven curriculum revisions create fresh demand for updated material. <b>Competitors:</b> Doubtnut/Toppr/Testbook (freemium funnels with aggressive upsells); quizlet-style generic tools (no NCERT alignment). Edge: 100% free, chapter-perfect organization, offline PWA for low-bandwidth India — and no ads poisoning trust.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Pilot subject: Class 9–10 Science (2 books, ~26 chapters)</li><li>~25 MCQs per chapter + key-term flashcards, stored as static JSON</li><li>Quiz UI: instant feedback, explanations citing the textbook section</li><li>Spaced repetition (SM-2 lite) via localStorage per user device</li><li>PWA offline mode; progress export/import</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>All subjects/all classes (expand only after pilot loved)</li><li>User accounts/cloud sync (device-local first)</li><li>Video/notes content</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Content pipeline</td><td>(a) agents draft Q&A from NCERT PDFs at build time → human-reviewed JSON (fast, needs my review pass) · (b) crowdsource teacher submissions later</td><td><span class="def">(a)</span>, teacher submissions as growth lever in v2</td></tr>
+<tr><td>Copyright posture</td><td>(a) original questions ABOUT the material (facts aren't copyrightable) · (b) reproducing book text verbatim (risky)</td><td><span class="def">(a)</span> — link to official chapters, quote sparingly</td></tr>
+<tr><td>SRS storage</td><td>(a) localStorage (simple, device-bound) · (b) Supabase sync (defer to v2)</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Hosting</td><td>Cloudflare Pages vs GitHub Pages</td><td><span class="def">Cloudflare Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">[NCERT PDF] → agent drafting pipeline → review queue →
+ content/{class}/{subject}/{chapter}.json
+Astro SSG /quiz/[cls]/[subj]/[ch] × 26 pages
+Client: quiz engine + SM-2 scheduler over localStorage
+SW precaches visited chapters for offline</pre>
+<p><b>Data model.</b> <code>{chapter, mcqs:[{q,options,answer,explain_ref}], cards:[{term,def}]}</code>; client <code>progress{card_id→{ease,interval,due}}</code>.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG + TS PWA. Repo: <code>/content/**.json · /src/pages/quiz/** · /src/lib/srs.ts · /public/sw.js</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: agent drafts Chapter 1 MCQs+cards; I review every item against the actual textbook — quality bar set here</li><li>M2: refine prompt/pipeline until draft quality ≥80% acceptable without edits; document the recipe</li><li>M3: scale remaining chapters of both books in batches; I sample-audit 20% per batch</li><li>M4: quiz UI + explanation display; I play 3 full quizzes myself</li><li>M5: SRS scheduler; I verify due-cards math on paper</li><li>M6: PWA offline + progress export; ship before exam season window</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Read 15 random questions against the textbook: any factual errors? Any answer ambiguity?</li><li>Explanations reference real sections?</li><li>Offline mode actually serves a chapter you visited before (airplane test)?</li><li>No ads, no "premium" nag anywhere?</li></ul>
+<p><b>Distribution hook.</b> Parent/teacher Telegram & WhatsApp study groups are voracious shareers; r/CBSE and r/upsc threads ask for exactly this weekly. SEO long-tail per chapter is enormous ("class 10 science mcq online test"). Pitch 5 study-influencer Instagram pages a free collab.</p>
+<div class="gray"><b>Gray area flag:</b> moderate IP care needed. Facts and original questions are fine; don't reproduce chapters. NCERT allows educational use of its materials but verify current policy; keep attribution + official-source links everywhere.</div>
+<p><b>Traffic & limits.</b> Static content + localStorage progress; no backend — exam-season spikes cost nothing. SW precache stays under storage budgets per chapter.</p><p class="meta">Complexity: Two-week · Honest time: 2–3 wks (content QA dominates) · Effort-to-first-visit: HIGH effort, compounding SEO ceiling</p>
+</div>
+</details>
+<details class="card d-wild c-wknd" id="i22" data-domain="wild" data-complex="wknd">
+<summary><span class="num">22</span><span class="ttl">Akshar Type Trainer</span><span class="tags"><b class="plate p-wild">Wildcard</b><b class="plate p-wknd">Weekend</b></span><span class="plus"></span><span class="pitch">Monkeytype, but for Hindi, Marathi, Tamil and Bengali — proper InScript-layout typing practice with WPM/accuracy stats that most Indic tutors never get right.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> Government jobs (SSC, court clerks, state exams) test vernacular typing speed, and existing Indic tutors are Windows-98-era software or ad-clogged sites. User: exam candidates needing qualifying typing tests, plus anyone who types to family in their mother tongue.</p>
+<p><b>Why now.</b> Typing-test culture is huge in India (millions take qualifying tests) while the best modern tutors (Monkeytype) ignore Indic scripts. <b>Competitors:</b> typingbaba/indiatype-style sites (ad-farms, dated UX); legacy desktop tutors. Edge: modern keyboard-first UX, real metrics, zero ads — the "finally a good one" effect.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Languages: Hindi + Marathi (Devanagari), Tamil, Bengali</li><li>InScript virtual keyboard hint layer + physical-keyboard practice</li><li>Word-drill mode from curated per-language wordlists (1–2k common words)</li><li>WPM (correct chars/min), accuracy, error heatmap by key</li><li>Local history chart; no accounts</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Transliteration modes (phonetic/Roman→Indic)</li><li>More languages until core four are polished</li><li>Certificates/exam simulation claims</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Text input handling</td><td>(a) compare against precomposed Unicode strings · (b) normalize NFC both sides (essential for conjuncts)</td><td><span class="def">(b)</span> — bug farm otherwise</td></tr>
+<tr><td>Wordlists</td><td>(a) curate from open frequency lists (e.g., Leipzig corpora, free) · (b) hand-typed lists</td><td><span class="def">(a)</span>, human-cleaned</td></tr>
+<tr><td>Keyboard hints</td><td>(a) static SVG InScript layout per language · (b) canvas-drawn dynamic</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages</td><td><span class="def">GitHub Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">wordlists/{lang}.json → client drill generator
+keydown → NFC-normalize compare → char states (ok/wrong/skipped)
+stats module: wpm, acc, per-key errors → localStorage history
+SVG keyboard highlights expected key</pre>
+<p><b>Data model.</b> Static wordlists; <code>history{date,lang,wpm,acc}</code> in localStorage.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Vite vanilla TS, no framework needed. Repo: <code>/public/lists/* · /src/{drill,stats,kbd}/*.ts</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: Devanagari drill engine with NFC comparison; I type-test and hunt conjunct-matras bugs myself</li><li>M2: WPM/accuracy math verified against manual counting on a 60s run</li><li>M3: Tamil + Bengali engines (script-specific edge cases); native-speaker friend validates one session</li><li>M4: key-error heatmap + history chart; I review my own weak keys</li><li>M5: polish pass (font rendering across OSes!), ship before major exam-notification cycles</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Type a full paragraph in Hindi: any character counted wrong incorrectly (esp. ि vs ी, conjuncts)?</li><li>WPM figure plausible vs your actual speed?</li><li>Renders correctly on Windows Chrome AND Android (Indic font shaping differs)?</li><li>No ads anywhere?</li></ul>
+<p><b>Distribution hook.</b> Exam-prep YouTube channels and Telegram groups share typing-practice links constantly — pitch yours as the modern alternative. SEO: "hindi typing practice online", "inscript typing test" have steady volume. r/india posts about vernacular typing surface periodically; seed there.</p>
+<div class="gray"><b>Gray area flag:</b> none. Pure skill tool. Don't claim "government exam approved".</div>
+<p><b>Traffic & limits.</b> Wordlists are KB-scale static files; unlimited free traffic.</p><p class="meta">Complexity: Weekend · Honest time: 2–4 days · Effort-to-first-visit: MED</p>
+</div>
+</details>
+<details class="card d-wild c-wknd" id="i23" data-domain="wild" data-complex="wknd">
+<summary><span class="num">23</span><span class="ttl">Monsoon Almanac</span><span class="tags"><b class="plate p-wild">Wildcard</b><b class="plate p-wknd">Weekend</b></span><span class="plus"></span><span class="pitch">Historical weather normals for any Indian district — when does the rain actually arrive, how late was it last year, what's a "normal" June really. Climate change, made local.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> Every monsoon, news says "rain 30% deficient" but nobody can check what that means for their district over time. Farmers, gardeners, wedding planners, and the climate-curious all reason from memory. Searches: "monsoon arrival date kerala", "raingfall my district last 10 years".</p>
+<p><b>Why now.</b> Climate anomaly discourse grows yearly; IMD data became more accessible (IMD Pune data portal + Open-Meteo's free historical archive API). <b>Competitors:</b> IMD's own site (bulletins for meteorologists); Open-Meteo (raw developer API). Edge: district-first UX answering "when to sow / when did rains fail before" in three clicks with charts worth sharing.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>~150 districts: monsoon onset/withdrawal estimates per year (2015→now) computed from daily rainfall series</li><li>"Normal vs this year" cumulative rainfall chart per district</li><li>Streak facts: longest dry spell in June, wettest week on record locally</li><li>Methodology page honest about gridded-data caveats</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Forecasting (never — IMD owns forecasts)</li><li>Crop advice (advisory territory)</li><li>All ~780 districts (expand later)</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Rainfall data</td><td>(a) Open-Meteo Historical Weather API (free non-commercial, ERA5 gridded) · (b) IMD Pune gridded datasets (authoritative, .GRIB parsing burden) · (c) data.gov.in rainfall datasets (coarser)</td><td><span class="def">(a)</span> at build time → static JSON; cite both sources</td></tr>
+<tr><td>Onset definition</td><td>(a) simplified local rule (e.g., first 3-day ≥25mm spell after May 20) · (b) replicate IMD's exact onset criterion (complex)</td><td><span class="def">(a)</span>, clearly documented as an estimate</td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages</td><td><span class="def">Cloudflare Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">Build script: Open-Meteo archive API × 150 districts × daily precip
+  → onset/withdrawal calc → normals.json (~150×10 rows)
+Astro SSG /district/[slug]: cumulative chart + year-strip viz
+Annual refresh each Oct post-monsoon via Actions</pre>
+<p><b>Data model.</b> <code>{district, years:[{onset, withdrawal, jun_sep_total}], normal_curve[122]}`. Static only.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG + Chart.js vendored. Repo: <code>/scripts/fetch-weather.mjs · /src/data/districts/*.json · /src/pages/district/[slug].astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: pull one district's 10-year daily series; I sanity-check against news reports of known flood/drought years</li><li>M2: onset algorithm + validation against IMD's published Kerala onset dates (the official anchor)</li><li>M3: scale to 150 districts; outlier scan (impossible dates flagged)</li><li>M4: district pages + cumulative chart; I compare my home district's feel against the chart</li><li>M5: methodology page + refresh cron; ship just before June onset season</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Kerala onset estimates within a few days of IMD's official announcements each year?</li><li>Charts clearly labeled "estimated from gridded data", not official IMD?</li><li>No crop-advice language anywhere?</li><li>District search finds transliterated variants?</li></ul>
+<p><b>Distribution hook.</b> Monsoon arrival is a national media moment every June — publish "estimated onset map" thread timed to it. Farming YouTube comment sections & r/india monsoon threads are link targets. District pages accumulate evergreen SEO ("[district] rainfall history").</p>
+<div class="gray"><b>Gray area flag:</b> low-moderate. Show data, never agricultural recommendations ("you should sow now" = advisory risk). Attribution to IMD/ERA5 mandatory.</div>
+<p><b>Traffic & limits.</b> Build-time Open-Meteo calls (free non-commercial): 150 districts × 1 request/year refresh — far inside quotas; serving is static.</p><p class="meta">Complexity: Weekend · Honest time: 3–4 days · Effort-to-first-visit: MED (June spike)</p>
+</div>
+</details>
+<details class="card d-wild c-wknd" id="i24" data-domain="wild" data-complex="wknd">
+<summary><span class="num">24</span><span class="ttl">Agent Cost Compass</span><span class="tags"><b class="plate p-wild">Wildcard</b><b class="plate p-wknd">Weekend</b></span><span class="plus"></span><span class="pitch">Paste your agent's token pattern, see what it costs per run across 15 LLM providers — with a public changelog catching every quiet price hike. Built for people exactly like Aman.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> Agent builders (a booming tribe) juggle pricing across OpenAI/Anthropic/Google/open models, priced in confusing per-million-token tiers that change monthly. Nobody can answer "what would this workload cost on Gemini Flash vs Haiku?" quickly. Searches: "llm api price comparison", "claude vs gpt cost per token".</p>
+<p><b>Why now.</b> Agentic workloads multiply token consumption 100× over chat; price wars mean constant changes worth tracking. <b>Competitors:</b> artificialanalysis / llm-price trackers (developer tables, no workload calculator); provider pricing pages (scattered). Edge: input your agent's shape (tokens in/out/calls per run) → per-provider run-cost + monthly projection + change-alerts feed.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Curated pricing table: ~20 flagship + cheap-tier models, updated via verified diffs</li><li>Workload calculator: avg tokens in/out, runs/day → cost per run & per month per model</li><li>"Cheapest capable model for X" filter rows (context window, capability tier tags)</li><li>Pricing changelog page + RSS (diff-detected)</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Quality/benchmarks (ArtificialAnalysis owns that)</li><li>Self-hosting GPU cost math</li><li>User accounts — pure tool</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Pricing data</td><td>(a) agents parse provider pricing pages weekly via Actions diff · (b) manual monthly curation · (c) scrape aggregator APIs (dependency)</td><td><span class="def">(a)+(b)</span> — automated diff flags, human confirms before publish</td></tr>
+<tr><td>Data store</td><td>(a) static JSON + git history (the changelog IS commits) · (b) Supabase</td><td><span class="def">(a)</span></td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages</td><td><span class="def">GitHub Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">Actions weekly: fetch pricing pages → normalize → hash
+  changed? open PR with diff → I approve → prices.json commit
+Client calculator: {tin, tout, runs} × rates.json → table+chart
+Changelog page renders git-derived diffs</pre>
+<p><b>Data model.</b> <code>{provider, model, ctx, tin_per_m, tout_per_m, updated}</code>. Static file, ~25 rows.</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG + vanilla TS. Repo: <code>/data/prices.json · /.github/workflows/diff.yml · /src/pages/{index,changelog}.astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1: seed prices.json for 10 models; I verify every rate against its official pricing page TODAY</li><li>M2: calculator UI; I hand-compute 3 cases and match</li><li>M3: remaining models + capability/context filters</li><li>M4: weekly diff workflow → PR flow; I plant a fake price and confirm the PR appears</li><li>M5: changelog page + RSS; ship to builder communities</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Pick 5 random models: do rates match official pages right now?</li><li>Calculator math passes hand-check on one case?</li><li>Each row shows last-updated date?</li><li>RSS works in a feed reader?</li></ul>
+<p><b>Distribution hook.</b> Post the calculator on r/AI_Agents, r/LocalLLaMA, HN ("Show HN") — this crowd argues about token costs daily. Every price-change event is a content moment ("Anthropic quietly raised output tokens 20% — here's who's cheapest now"). Builder newsletters link such tools readily.</p>
+<div class="gray"><b>Gray area flag:</b> none. Published list prices, attributed. Keep "cheapest for X" factual (capability tags sourced from providers' own claims).</div>
+<p><b>Traffic & limits.</b> prices.json ~25 rows; calculator is client-side; weekly diff = 20 fetches/wk via Actions. Unlimited $0 traffic.</p><p class="meta">Complexity: Weekend · Honest time: 2–4 days · Effort-to-first-visit: LOW (builder channels respond fast)</p>
+</div>
+</details>
+<details class="card d-wild c-twk" id="i25" data-domain="wild" data-complex="twk">
+<summary><span class="num">25</span><span class="ttl">DPIIT Startup Explorer</span><span class="tags"><b class="plate p-wild">Wildcard</b><b class="plate p-2wk">Two-week</b></span><span class="plus"></span><span class="pitch">Browse India's DPIIT-recognized startups by city, sector and year — the "who's building what in Indore?" lookup that founders, recruiters and journalists keep improvising in spreadsheets.</span></summary>
+<div class="bd">
+<p><b>Problem & user.</b> DPIIT has recognized 150,000+ startups; ecosystem maps exist only for the top 5%. Founders scouting competitors/communities, recruiters, journalists, and policy students all need sliceable views. Searches: "startups in pune list", "dpiit recognized companies [sector]".</p>
+<p><b>Why now.</b> Startup India keeps publishing recognition data; regional-ecosystem pride content is rising (tier-2 narrative). <b>Competitors:</b> Tracxn/Crunchbase (paid, global-first); startupindia.gov.in directory (search-hostile, no visualization). Edge: free, city-first UX with shareable "ecosystem cards" — tier-2 city pages are uncontested SEO territory.</p>
+<div class="two"><div><h5>v1 scope</h5><ul><li>Dataset from Startup India's public recognition lists (name, entity, sector, city, state, date)</li><li>Browse/filter: city → sectors timeline; sector → geography spread</li><li>City pages: count-by-year growth chart, top sectors, notable names</li><li>Shareable ecosystem stat cards per city</li></ul></div><div><h5>Explicitly out of scope v1</h5><ul><li>Funding data (needs paid sources)</li><li>Founder PII beyond public company name</li><li>Claims of official affiliation with DPIIT</li></ul></div></div>
+<table class="alt">
+<tr><th>Decision</th><th>Options & tradeoffs</th><th>Default</th></tr>
+<tr><td>Data source</td><td>(a) Startup India published recognition dataset / field-verified lists on startupindia.gov.in (public info; verify current availability as M1 gate) · (b) data.gov.in startup datasets · (c) manual curation for pilot cities only</td><td><span class="def">(a)+(b)</span>, gate at M1 like idea #18</td></tr>
+<tr><td>Data quality layer</td><td>(a) normalize city/sector spellings + dedupe (the real work) · (b) publish raw only (weak value)</td><td><span class="def">(a)</span> with documented rules</td></tr>
+<tr><td>Stack</td><td>Astro SSG static JSON · Supabase only if search grows heavy</td><td><span class="def">static SSG</span></td></tr>
+<tr><td>Hosting</td><td>GitHub Pages vs Cloudflare Pages</td><td><span class="def">Cloudflare Pages</span></td></tr>
+</table>
+<h4>System design</h4>
+<pre class="arch">[recognition lists] → clean script (city/sector normalization,
+ dedupe) → startups.json (~150k rows slimmed to aggregates +
+ browsable subsets)
+Astro SSG: /city/[slug] × ~80 cities, /sector/[slug] × ~30
+Search: client-side index over names (top cities first)</pre>
+<p><b>Data model.</b> <code>{name, sector_std, city_std, state, recognized_on}</code>; aggregate JSONs precomputed per page. Full dataset kept zipped + downloadable (transparency = links).</p>
+<h4>Stack · hosting · repo layout</h4>
+<p>Astro SSG + Chart.js vendored. Repo: <code>/scripts/clean.mjs · /src/data/* · /src/pages/{city,sector}/[slug].astro</code>.</p>
+<h4>Agent build plan</h4>
+<ol><li>M1 GATE: confirm downloadable recognition data; if unavailable, pivot to (c) curated pilot (10 cities) or shelve — decision documented</li><li>M2: cleaning pipeline; I audit 30 random rows against the source lists</li><li>M3: city pages for 8 pilot cities; I sanity-check counts against news claims ("X has N startups")</li><li>M4: scale to full dataset + sector pages</li><li>M5: ecosystem share cards + downloadable-data page; ship into a funding-news cycle</li></ol>
+<h4>Reviewer checklist (non-coder)</h4>
+<ul><li>Your city's listed startups: recognizable names present? Obvious missing ones noted?</li><li>Duplicate entities caught (same name different spelling)?</li><li>No founder personal data beyond company registration facts?</li><li>"Unofficial, not affiliated with DPIIT" disclaimer visible?</li></ul>
+<p><b>Distribution hook.</b> Tier-2 city pride is an under-served content genre: post each pilot city's ecosystem card in that city's subreddits/LinkedIn groups; local media loves citing "Indore has X recognized startups". Recruiters and E-cell college communities are natural repeat linkers. SEO on "[city] startups list" is nearly uncontested.</p>
+<div class="gray"><b>Gray area flag:</b> low-moderate. Only publish facts already public via government listings; no scraping behind login walls; clear non-affiliation disclaimer. Privacy: company-level facts only.</div>
+<p><b>Traffic & limits.</b> Aggregates precomputed at build; full dataset served as one downloadable zip; static hosting scales free.</p><p class="meta">Complexity: Two-week · Honest time: ~2 wks after M1 gate · Effort-to-first-visit: MED</p>
+</div>
+</details>
+</section>
+</main>
+</div>
+<footer>Catalog generated Aug 2026 · part of अ Man Learns Things · all hosting on free tiers (GitHub/Cloudflare Pages, Supabase/Clerk free) · verify current limits before each build.</footer>
+<script>
+(function(){
+  var fd=[].slice.call(document.querySelectorAll('.fd')),fc=[].slice.call(document.querySelectorAll('.fc'));
+  function apply(){
+    var d=fd.filter(function(c){return c.checked}).map(function(c){return c.value});
+    var c=fc.filter(function(c){return c.checked}).map(function(c){return c.value});
+    var cards=document.querySelectorAll('details.card'),links=document.querySelectorAll('.toc a'),shown=0;
+    cards.forEach(function(el){
+      var ok=d.indexOf(el.getAttribute('data-domain'))>-1&&c.indexOf(el.getAttribute('data-complex'))>-1;
+      el.classList.toggle('hidden',!ok);if(ok)shown++;
+    });
+    links.forEach(function(a){
+      var li=a.parentNode,ok=d.indexOf(a.getAttribute('data-d'))>-1;
+      var card=document.querySelector(a.getAttribute('href'));
+      if(card&&!card.classList.contains('hidden')&&ok){li.classList.remove('hidden')}else{li.classList.add('hidden')}
+    });
+    var h=document.getElementById('countline');if(h)h.textContent=shown+' of 25 ideas shown';
+  }
+  fd.concat(fc).forEach(function(c){c.addEventListener('change',apply)});
+})();
+</script>
+</body>
+</html>
