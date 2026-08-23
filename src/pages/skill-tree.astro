@@ -2,6 +2,7 @@
 // Radial constellation skill web — numbered nodes + external key.
 // Labels live OUTSIDE the canvas (in the key) so nothing can collide or shrink
 // into unreadability. design.md §5 contract.
+import Layout from "../layouts/Layout.astro";
 import skills from "../data/skills.json";
 
 const statusOrder = { learning: 0, learned: 1, locked: 2 };
@@ -87,6 +88,7 @@ for (const node of skills.nodes) {
 }
 ---
 
+<Layout title="Skill Tree · अ Man Learns Things">
 <div class="web">
   <p class="fig-convention">
     constellation map · dot colors = phase lines below · solid chords = dependencies between lines ·
@@ -200,3 +202,4 @@ for (const node of skills.nodes) {
   document.getElementById("zoomout")?.addEventListener("click", () => { scale = Math.max(0.4, scale - 0.25); apply(); });
   document.getElementById("zoomreset")?.addEventListener("click", fitToWidth);
 </script>
+</Layout>
