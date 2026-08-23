@@ -5,6 +5,27 @@
 
 ---
 
+## 2026-08-23 · Gauntlet loop: atlas fits every screen (builder vs critic)
+
+**Done:**
+- Ran a gauntlet loop with roadmap.sh/frontend as the bar.
+- Builder round 1: root cause was `repeat(7, minmax(196px,1fr))` needing 1474px
+  inside a site capped at 1060px - desktop ALWAYS overflowed. Replaced with
+  auto-fit wrap (4+3 columns), deleted snap-pan entirely, compacted chrome.
+- Critic round 1: FAIL - needs-footnotes at 9.9px and progress counts at
+  10.2px below the 12px legibility floor while carrying real information.
+- Builder round 2: bumped both to 0.75rem, roundel to 0.78rem.
+- Critic round 2: PASS (width math verified at 1440/1024/768/390; no panning;
+  no regressions).
+
+**Learned:**
+- The bug was arithmetic, not aesthetics: min column width x 7 > container.
+  One line of math beats an hour of visual tweaking.
+- A harsh separate critic caught a real defect (tiny load-bearing text) that
+  the builder - and I - considered done.
+
+---
+
 ## 2026-08-23 · Skill Map v4: Columnar Atlas replaces the constellation
 
 **Done:**
