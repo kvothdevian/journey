@@ -269,13 +269,6 @@ nav[aria-label="Main"] a[aria-current="page"] {
   border: 3px solid var(--paper-raised);
   outline: 3px solid var(--ink);
 }
-.web-lbl {
-  position: absolute; transform: translateX(-50%);
-  width: 148px; text-align: center;
-  font-size: 0.72rem; font-weight: 600; line-height: 1.25;
-  color: var(--ink); z-index: 2;
-}
-.web-lbl.locked { color: var(--muted); opacity: .75; }
 .web-zoom {
   position: absolute; right: 12px; top: 12px;
   display: flex; flex-direction: column; gap: 4px; z-index: 5;
@@ -298,6 +291,13 @@ nav[aria-label="Main"] a[aria-current="page"] {
 .learned-dot { background: #1F9D6E; border: 2.5px solid var(--ink); }
 .learning-dot { background: #E8890C; border: 2.5px solid var(--ink); }
 .locked-ring { background: var(--paper-raised); border: 2.5px dashed var(--muted); }
+.key-num {
+  font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
+  color: var(--muted); margin-right: 0.45rem;
+}
+.web-key li.learned .key-num { color: #1F9D6E; }
+.web-key li.learning .key-num { color: #E8890C; }
+.web-key-title { margin-bottom: 0.25rem; }
 .web-key { margin-top: 1rem; display: grid; gap: .45rem; }
 .web-key details {
   border: 1.5px solid var(--line-strong); border-radius: 9px;
