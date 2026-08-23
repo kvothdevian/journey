@@ -5,6 +5,24 @@
 
 ---
 
+## 2026-08-22 · Skill web v3: numbered nodes + external key
+
+**Done:**
+- Deleted all 44 floating labels and the collision-resolution pass entirely.
+- Nodes now carry numbers inside them (r15 ink dot + status ring + mono number);
+  hover tooltip shows name + status.
+- Station Index below the map lists every numbered skill per phase at full size -
+  readable at any zoom, screen-reader friendly.
+- design.md contract updated: floating graph labels forbidden; numbered-node +
+  external-key is the pattern for dense graphs.
+
+**Learned:**
+- Third strike on this page taught the real lesson: dense graphs stay readable
+  by moving text OUT of the canvas, not by fighting collisions inside it.
+- Audit what a user SEES (rendered size, contrast), not just that elements exist.
+
+---
+
 ## 2026-08-22 · Follow-up: constellation label collisions resolved
 
 **Done:**
